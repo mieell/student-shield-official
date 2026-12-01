@@ -279,7 +279,7 @@ $selectedSection = (string) set_value('section');
                             <div class="registration-input-icon pointer-events-none">
                                 <i class="fas fa-phone-alt text-white/50 group-focus-within/input:text-gold transition-colors text-[15px]"></i>
                             </div>
-                            <input type="tel" name="parent_contact" id="parent_contact" required maxlength="32" aria-describedby="guardian-contact-help" value="<?= set_value('parent_contact') ?>"
+                            <input type="tel" inputmode="tel" name="parent_contact" id="parent_contact" required maxlength="32" aria-describedby="guardian-contact-help" value="<?= set_value('parent_contact') ?>"
                                    class="w-full pl-11 pr-4 input-dark registration-control rounded-xl text-[15px] font-semibold outline-none tabular-nums"
                                    placeholder="09123456789">
                         </div>
@@ -685,6 +685,22 @@ $selectedSection = (string) set_value('section');
     registrationForm.addEventListener('change', () => { registrationConfirmed = false; });
 
     const guardianPhone = document.getElementById('parent_contact');
+    const invalidPhoneCharacters = /[^0-9+\s\p{Z}\p{Cf}\p{Pd}\u2212\u2043()]/gu;
+
+    guardianPhone.addEventListener('beforeinput', (event) => {
+        if (event.inputType === 'insertText' && event.data && !event.data.replace(invalidPhoneCharacters, '')) {
+            event.preventDefault();
+        }
+    });
+    guardianPhone.addEventListener('input', () => {
+        const value = guardianPhone.value;
+        const filtered = value.replace(invalidPhoneCharacters, '');
+        if (filtered === value) return;
+
+        const caret = value.slice(0, guardianPhone.selectionStart).replace(invalidPhoneCharacters, '').length;
+        guardianPhone.value = filtered;
+        guardianPhone.setSelectionRange(caret, caret);
+    });
     const guardianPhoneError = document.getElementById('guardian-contact-error');
 
     function validateGuardianPhone() {
