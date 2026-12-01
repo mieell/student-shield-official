@@ -21,12 +21,9 @@
             <button type="button" id="stayLoggedInBtn" class="flex-1 bg-[#096328] hover:bg-[#0D7B34] text-white font-bold py-3 px-4 rounded-xl border border-emerald-500/30 transition-all duration-200 shadow-lg cursor-pointer">
                 Stay Logged In
             </button>
-            <form action="<?= base_url('logout') ?>" method="POST" class="inline flex-1">
-                <?= csrf_field() ?>
-                <button type="submit" class="w-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white font-semibold py-3 px-4 rounded-xl border border-white/15 transition-all duration-200 cursor-pointer">
-                    Sign Out Now
-                </button>
-            </form>
+            <button type="button" id="idleSignOutBtn" class="flex-1 bg-white/10 hover:bg-white/20 text-white/80 hover:text-white font-semibold py-3 px-4 rounded-xl border border-white/15 transition-all duration-200 cursor-pointer">
+                Sign Out Now
+            </button>
         </div>
     </div>
 </div>
@@ -47,6 +44,29 @@
     const card = document.getElementById('idleModalCard');
     const countdownEl = document.getElementById('idleCountdownText');
     const stayBtn = document.getElementById('stayLoggedInBtn');
+    const signOutBtn = document.getElementById('idleSignOutBtn');
+
+    function triggerLogout() {
+        const existingForm = document.querySelector('form[action*="/logout"]');
+        if (existingForm) {
+            existingForm.submit();
+            return;
+        }
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = "<?= base_url('logout') ?>";
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = "<?= csrf_token() ?>";
+        csrfInput.value = document.querySelector('meta[name="csrf-token"]')?.content || "<?= csrf_hash() ?>";
+        form.appendChild(csrfInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    if (signOutBtn) {
+        signOutBtn.addEventListener('click', triggerLogout);
+    }
 
     function resetIdleTimer() {
         if (warningActive) return; // Do not reset via ambient mouse moves once warning is up
@@ -72,7 +92,7 @@
             if (secondsRemaining <= 0) {
                 clearInterval(countdownInterval);
                 // Perform automated logout
-                window.location.href = "<?= base_url('logout') ?>";
+                triggerLogout();
             }
         }, 1000);
     }
@@ -109,7 +129,7 @@
                 if (res.ok) {
                     hideWarningModal();
                 } else {
-                    window.location.href = "<?= base_url('logout') ?>";
+                    triggerLogout();
                 }
             })
             .catch(() => {

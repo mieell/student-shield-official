@@ -21,11 +21,14 @@
                     <span id="spInitials">ST</span>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-heading font-bold flex items-center gap-2">
+                    <h2 class="text-2xl font-heading font-bold flex flex-wrap items-center gap-2">
                         <span id="spName">Loading...</span>
                         <span id="spCriticalBadge"
                             class="hidden px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-100 border border-red-500/30">High
                             Risk Pattern</span>
+                        <span id="spReportingLockedBadge"
+                            class="hidden px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-400/25 text-amber-100 border border-amber-300/40">Reporting
+                            Locked</span>
                     </h2>
                     <div class="flex flex-wrap gap-4 mt-2 text-white/80 text-sm font-medium">
                         <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#EAB308]" fill="none"
@@ -87,6 +90,19 @@
                 </div>
             </div>
 
+
+            <section class="dashboard-card bg-white p-5 rounded-xl border border-gray-200" aria-labelledby="reportingAccessHeading">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 id="reportingAccessHeading" class="text-lg font-bold text-gray-900">Incident reporting access</h3>
+                        <p id="spReportingLockNote" class="text-sm text-gray-600 mt-1">Loading reporting access status...</p>
+                    </div>
+                    <button type="button" id="spReportingLockBtn" disabled class="hidden px-4 py-2 min-h-[40px] rounded-lg text-xs font-bold transition-colors cursor-pointer">
+                        Unlock reporting
+                    </button>
+                </div>
+                <p id="spReportingLockStatus" class="text-sm mt-2" role="status" aria-live="polite"></p>
+            </section>
 
             <section class="dashboard-card bg-white p-5 rounded-xl border border-gray-200" aria-labelledby="guardianSafetyHeading">
                 <h3 id="guardianSafetyHeading" class="text-lg font-bold text-gray-900">Guardian alert routing</h3>
@@ -171,6 +187,68 @@
     var guardianProfileId = null;
     var guardianSafetyCsrf = '';
     var guardianSettingsLoaded = false;
+    var profileReportingLocked = false;
+    var profileStrikeCount = 0;
+
+    function syncProfileReportingLockUi() {
+        var badge = document.getElementById('spReportingLockedBadge');
+        var note = document.getElementById('spReportingLockNote');
+        var btn = document.getElementById('spReportingLockBtn');
+        if (badge) badge.classList.toggle('hidden', !profileReportingLocked);
+        if (note) {
+            var strikeText = profileStrikeCount > 0 ? ' (' + profileStrikeCount + '/3 active false-report strikes)' : '';
+            note.textContent = profileReportingLocked
+                ? 'Bullying incident reporting is currently locked for this student' + strikeText + '. Safe Space remains available.'
+                : 'Bullying incident reporting is active for this student' + strikeText + '.';
+        }
+        if (btn) {
+            btn.classList.remove('hidden');
+            btn.disabled = !guardianProfileId || !guardianSafetyCsrf;
+            if (profileReportingLocked) {
+                btn.textContent = 'Unlock reporting';
+                btn.className = 'px-4 py-2 min-h-[40px] rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer';
+            } else {
+                btn.textContent = 'Pause reporting';
+                btn.className = 'px-4 py-2 min-h-[40px] rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition-colors cursor-pointer';
+            }
+        }
+    }
+
+    document.getElementById('spReportingLockBtn').addEventListener('click', async function () {
+        if (!guardianProfileId || !guardianSafetyCsrf) return;
+        var targetId = guardianProfileId;
+        var nextLocked = profileReportingLocked ? '0' : '1';
+        var btn = this;
+        var status = document.getElementById('spReportingLockStatus');
+        btn.disabled = true;
+        status.textContent = 'Updating reporting access...';
+        try {
+            var body = new FormData();
+            body.set('<?= csrf_token() ?>', guardianSafetyCsrf);
+            body.set('locked', nextLocked);
+            var res = await fetch("<?= base_url('admin/students') ?>/" + targetId + '/reporting-lock', {
+                method: 'POST',
+                body: body,
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+            });
+            var data = await res.json();
+            if (data.csrf) guardianSafetyCsrf = data.csrf;
+            if (guardianProfileId !== targetId) return;
+            status.textContent = data.error || data.message || '';
+            if (res.ok && data.status === 'success') {
+                profileReportingLocked = Number(data.is_locked) === 1;
+                syncProfileReportingLockUi();
+                if (typeof fetchLiveIncidents === 'function') {
+                    previousIncidentsDataString = '';
+                    fetchLiveIncidents();
+                }
+            }
+        } catch (err) {
+            if (guardianProfileId === targetId) status.textContent = 'Unable to update reporting access. Try again.';
+        } finally {
+            if (guardianProfileId === targetId) btn.disabled = false;
+        }
+    });
     document.getElementById('spUnsafeGuardian').addEventListener('change', function () {
         document.getElementById('spAlternateFields').hidden = !this.checked;
     });
@@ -214,6 +292,13 @@
         document.getElementById('spAlternateFields').hidden = true;
         document.getElementById('spGuardianSaveStatus').textContent = '';
         document.getElementById('spGuardianRouteNote').textContent = 'Loading contact settings...';
+        profileReportingLocked = false;
+        profileStrikeCount = 0;
+        document.getElementById('spReportingLockedBadge').classList.add('hidden');
+        document.getElementById('spReportingLockBtn').classList.add('hidden');
+        document.getElementById('spReportingLockBtn').disabled = true;
+        document.getElementById('spReportingLockNote').textContent = 'Loading reporting access status...';
+        document.getElementById('spReportingLockStatus').textContent = '';
 
         document.getElementById('studentProfileModal').classList.remove('hidden');
         document.getElementById('studentProfileModal').classList.add('flex');
@@ -267,6 +352,9 @@
                     document.getElementById('spAlternateApproved').checked = !!settings.verified_by && !!settings.verified_at;
                 }
                 var u = data.user;
+                profileReportingLocked = Number(u.is_locked) === 1;
+                profileStrikeCount = Number(data.false_report_strikes || 0);
+                syncProfileReportingLockUi();
                 document.getElementById('spName').innerText = u.name;
 
                 // Get initials
@@ -314,7 +402,12 @@
             })
             .catch(function (err) {
                 console.error('Profile API Error:', err);
-                document.getElementById('spHistoryFeed').innerHTML = '<div class="text-center py-6 text-red-500 text-xs font-mono break-all px-4">' + err.message + '</div>';
+                var feed = document.getElementById('spHistoryFeed');
+                feed.replaceChildren();
+                var errDiv = document.createElement('div');
+                errDiv.className = 'text-center py-6 text-red-500 text-xs font-mono break-all px-4';
+                errDiv.textContent = err && err.message ? err.message : 'Unable to load profile data.';
+                feed.appendChild(errDiv);
             });
     }
 
@@ -579,17 +672,22 @@
                     '</div>';
             } else {
                 var inc = item.data;
+                var incRole = 'Involved';
+                if (Number(inc.reporter_student_id) === Number(guardianProfileId)) incRole = 'Reporter';
+                else if (Number(inc.victim_student_id) === Number(guardianProfileId)) incRole = 'Victim';
+                else if (Number(inc.bully_student_id) === Number(guardianProfileId)) incRole = 'Accused';
+                var incStatusLabel = String(inc.status || 'pending_review').replace(/_/g, ' ');
                 html += '<div class="relative pl-6 pb-6 border-l-2 border-gray-100 last:border-0 last:pb-0">' +
                     '<div class="absolute -left-[6px] top-1 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-white"></div>' +
                     '<div class="bg-blue-50/50 rounded-xl p-4 border border-blue-100 shadow-sm">' +
                     '<div class="flex justify-between items-start mb-2">' +
-                    '<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 border border-blue-200">Incident Associated</span>' +
+                    '<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 border border-blue-200">Incident · ' + escapeProfileText(incRole) + '</span>' +
                     '<span class="text-xs text-gray-500 font-medium">' + dateStr + '</span>' +
                     '</div>' +
                     '<p class="text-sm font-semibold text-gray-800 mb-1">Bullying Report</p>' +
-                    '<p class="text-xs text-gray-600">This student was marked as involved in this reported incident.</p>' +
+                    '<p class="text-xs text-gray-600">Recorded role: ' + escapeProfileText(incRole) + '.</p>' +
                     '<div class="mt-3 flex justify-end">' +
-                    '<span class="text-[10px] uppercase font-bold tracking-wider text-blue-600">ID: #' + inc.id + ' - ' + inc.status.replace('_', ' ') + '</span>' +
+                    '<span class="text-[10px] uppercase font-bold tracking-wider text-blue-600">ID: #' + escapeProfileText(inc.id) + ' - ' + escapeProfileText(incStatusLabel) + '</span>' +
                     '</div>' +
                     '</div>' +
                     '</div>';

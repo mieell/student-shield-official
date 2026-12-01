@@ -19,7 +19,7 @@ class AuthFilter implements FilterInterface
     public function before(RequestInterface $request, $arguments = null)
     {
         $path = trim($request->getUri()->getPath(), '/');
-        $staff = preg_match('#^(admin|counselor|principal)(/|$)#', $path) === 1;
+        $staff = preg_match('#^(admin|counselor|principal|staff)(/|$)#', $path) === 1;
         $json = str_contains($path, '/api/') || $request->isAJAX() || str_contains($request->getHeaderLine('Accept'), 'json');
         if (!session()->get('isLoggedIn')) {
             $cookie = $staff ? '' : ($_COOKIE['student_remember'] ?? '');
@@ -56,6 +56,9 @@ class AuthFilter implements FilterInterface
         if (!$user || !RoleAccess::enabled($user) || (int) $user['role'] !== (int) session()->get('role')
             || (int) ($user['auth_version'] ?? 1) !== (int) session()->get('auth_version')) {
             session()->destroy();
+            if (!$json) {
+                return redirect()->to($staff ? '/admin/login' : '/login')->with('error', 'Account access changed. Please log in again.');
+            }
             return service('response')->setStatusCode(401)->setJSON(['status' => 'error', 'message' => 'Account access changed. Please log in again.']);
         }
         session()->set(['last_activity' => time(), 'name' => $user['name']]);

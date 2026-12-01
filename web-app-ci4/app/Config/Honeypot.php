@@ -24,7 +24,7 @@ class Honeypot extends BaseConfig
     /**
      * Honeypot HTML Template
      */
-    public string $template = '<label>{label}</label><input type="text" name="{name}" value="">';
+    public string $template = '<label>{label}</label><input type="text" name="{name}" value="" autocomplete="new-password" tabindex="-1" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">';
 
     /**
      * Honeypot container

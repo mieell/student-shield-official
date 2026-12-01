@@ -20,6 +20,7 @@ final class RoleAccess
     public static function allows(int $role, string $path): bool
     {
         $path = trim($path, '/');
+        if ($path === 'session/ping') return in_array($role, [0, 1, 2, 3], true);
         if (in_array($path, ['staff/profile', 'staff/password', 'staff/settings'], true)) return in_array($role, [1, 2, 3], true);
         if ($path === 'admin/dashboard') return in_array($role, [1, 2, 3], true); // Dispatches to the role's home.
         if (in_array($path, ['admin/pending-registrations', 'admin/audit-logs', 'admin/audit-logs/export'], true)) return in_array($role, [1, 2], true);
@@ -36,7 +37,7 @@ final class RoleAccess
             '#^admin/incident/((resolve|verify|reject|undo|delete|restore)/[0-9]+|(delete|restore)-multiple)$#',
             '#^admin/case-summary/([0-9]+(?:/(note|status|meeting/(start|cancel)))?|note/delete/[0-9]+)$#',
             '#^admin/(approve-student|reject-student)/[0-9]+$#',
-            '#^admin/students/[0-9]+/guardian-safety$#',
+            '#^admin/students/[0-9]+/(?:guardian-safety|reporting-lock)$#',
         ];
         foreach ($counselor as $pattern) if (preg_match($pattern, $path)) return $role === 1;
         if (preg_match('#^student/(dashboard|vent(?:/submit)?|api/meeting/status|meeting/(request|cancel-request))$#', $path)

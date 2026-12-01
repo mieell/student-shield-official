@@ -67,6 +67,17 @@ class CaseSummaryController extends BaseController
             return $this->response->setStatusCode(404)->setJSON(['error' => 'Student not found']);
         }
 
+        $guardianSafety = \App\Libraries\GuardianAlertRouting::settings($db, (int) $studentId);
+        $guardianRoute = \App\Libraries\GuardianAlertRouting::resolve($student, $guardianSafety);
+        if ($guardianSafety === null || !empty($guardianSafety['unsafe_guardian'])) {
+            $student['parent_phone'] = $guardianRoute['phone'];
+            $student['parent_email'] = $guardianRoute['email'];
+            $student['guardian_unsafe'] = true;
+        } else {
+            $student['guardian_unsafe'] = false;
+        }
+        $student['is_locked'] = !empty($student['is_locked']) ? 1 : 0;
+
         $encrypter = \Config\Services::encrypter();
 
         // 1. Vent logs (risk + emotion data)
@@ -78,12 +89,13 @@ class CaseSummaryController extends BaseController
 
         foreach ($vents as &$vent) {
             try {
-                if (ctype_xdigit($vent['raw_text']) && strlen($vent['raw_text']) > 32) {
+                if (is_string($vent['raw_text'] ?? null) && ctype_xdigit($vent['raw_text']) && strlen($vent['raw_text']) > 32) {
                     $vent['raw_text'] = $encrypter->decrypt(hex2bin($vent['raw_text']));
                 }
             } catch (\Exception $e) {
             }
         }
+        unset($vent);
 
         // 2. Risk timeline data
         $riskTimeline = [];
@@ -144,41 +156,56 @@ class CaseSummaryController extends BaseController
                 ->orWhere('victim_student_id', $studentId)
                 ->orWhere('bully_student_id', $studentId)
             ->groupEnd()
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('bully_reports.created_at', 'DESC')
             ->get()->getResultArray();
+
+        // Batch-fetch latest reviewer name across reviewed/resolved incidents (eliminates N+1)
+        $reviewerByReportId = [];
+        $reviewedReportIds = [];
+        foreach ($bullyReports as $r) {
+            if (in_array($r['status'] ?? '', ['verified', 'rejected_fake', 'resolved', 'Resolved'], true)) {
+                $reviewedReportIds[] = (int) $r['id'];
+            }
+        }
+        if ($reviewedReportIds !== []) {
+            try {
+                if ($db->tableExists('audit_logs')) {
+                    $auditRows = $db->table('audit_logs')
+                        ->select('audit_logs.entity_id, users.name')
+                        ->join('users', 'users.id = audit_logs.user_id', 'left')
+                        ->where('audit_logs.entity_type', 'incident')
+                        ->whereIn('audit_logs.entity_id', $reviewedReportIds)
+                        ->whereIn('audit_logs.action', ['VERIFY_AND_ALERT', 'VERIFY_INCIDENT', 'REJECT_FAKE', 'RESOLVE'])
+                        ->orderBy('audit_logs.created_at', 'DESC')
+                        ->orderBy('audit_logs.id', 'DESC')
+                        ->get()->getResultArray();
+                    foreach ($auditRows as $auditRow) {
+                        $eid = (int) $auditRow['entity_id'];
+                        if (!isset($reviewerByReportId[$eid]) && !empty($auditRow['name'])) {
+                            $reviewerByReportId[$eid] = $auditRow['name'];
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                log_message('warning', 'Failed to fetch reviewers from audit_logs: ' . $e->getMessage());
+            }
+        }
 
         foreach ($bullyReports as &$report) {
             try {
-                if (ctype_xdigit($report['incident_details']) && strlen($report['incident_details']) > 32) {
+                if (is_string($report['incident_details'] ?? null) && ctype_xdigit($report['incident_details']) && strlen($report['incident_details']) > 32) {
                     $report['incident_details'] = $encrypter->decrypt(hex2bin($report['incident_details']));
                 }
             } catch (\Exception $e) {
             }
-
-            // Fetch the staff member who verified/rejected this report
-            $report['reviewed_by_name'] = null;
-            if (in_array($report['status'], ['verified', 'rejected_fake'])) {
-                try {
-                    if ($db->tableExists('audit_logs')) {
-                        $audit = $db->table('audit_logs')
-                            ->select('users.name')
-                            ->join('users', 'users.id = audit_logs.user_id', 'left')
-                            ->where('audit_logs.entity_type', 'incident')
-                            ->where('audit_logs.entity_id', $report['id'])
-                            ->whereIn('audit_logs.action', ['VERIFY_AND_ALERT', 'VERIFY_INCIDENT', 'REJECT_FAKE'])
-                            ->orderBy('audit_logs.created_at', 'DESC')
-                            ->limit(1)
-                            ->get()->getRow();
-                        
-                        if ($audit) {
-                            $report['reviewed_by_name'] = $audit->name;
-                        }
-                    }
-                } catch (\Exception $e) {
-                    log_message('warning', 'Failed to fetch reviewer from audit_logs: ' . $e->getMessage());
-                }
-            }
+            $report['reviewed_by_name'] = $reviewerByReportId[(int) $report['id']] ?? null;
         }
+        unset($report);
+
+        $falseReportStrikes = count(array_filter(
+            $bullyReports,
+            static fn ($r) => (int) ($r['reporter_student_id'] ?? 0) === (int) $studentId && ($r['status'] ?? '') === 'rejected_fake'
+        ));
 
         $bullyStats = [
             'total'       => count($bullyReports),
@@ -332,26 +359,29 @@ class CaseSummaryController extends BaseController
         // Sort timeline descending
         usort($timeline, fn($a, $b) => (\App\Libraries\ManilaTime::unix($b['date'] ?? '') ?? 0) <=> (\App\Libraries\ManilaTime::unix($a['date'] ?? '') ?? 0));
 
-        return $this->response->setJSON([
-            'student'        => $student,
-            'riskTimeline'   => $riskTimeline,
-            'riskCounts'     => $riskCounts,
-            'highestRisk'    => $highestRisk,
-            'highestRiskDate' => $highestRiskDate,
-            'currentRisk'    => $currentRisk,
-            'emotionCounts'  => $emotionCounts,
-            'vents'          => $vents,
-            'bullyReports'   => $bullyReports,
-            'bullyStats'     => $bullyStats,
-            'smsLogs'        => $smsLogs,
-            'emailLogs'      => $emailLogs,
-            'notes'          => $notes,
-            'statusHistory'  => $statusHistory,
-            'currentStatus'  => $currentStatus,
-            'timeline'       => $timeline,
-            'totalVents'     => count($vents),
-            'totalNotifications' => count($smsLogs) + count($emailLogs),
-            'generatedAt'    => \App\Libraries\ManilaTime::now(),
+        return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON([
+            'student'             => $student,
+            'guardian_route_note' => $guardianRoute['note'],
+            'falseReportStrikes'  => $falseReportStrikes,
+            'csrf'                => csrf_hash(),
+            'riskTimeline'        => $riskTimeline,
+            'riskCounts'          => $riskCounts,
+            'highestRisk'         => $highestRisk,
+            'highestRiskDate'     => $highestRiskDate,
+            'currentRisk'         => $currentRisk,
+            'emotionCounts'       => $emotionCounts,
+            'vents'               => $vents,
+            'bullyReports'        => $bullyReports,
+            'bullyStats'          => $bullyStats,
+            'smsLogs'             => $smsLogs,
+            'emailLogs'           => $emailLogs,
+            'notes'               => $notes,
+            'statusHistory'       => $statusHistory,
+            'currentStatus'       => $currentStatus,
+            'timeline'            => $timeline,
+            'totalVents'          => count($vents),
+            'totalNotifications'  => count($smsLogs) + count($emailLogs),
+            'generatedAt'         => \App\Libraries\ManilaTime::now(),
         ]);
     }
 
@@ -364,14 +394,21 @@ class CaseSummaryController extends BaseController
             return $this->response->setStatusCode(401)->setJSON(['error' => 'Unauthorized']);
         }
 
-        $noteType = $this->request->getPost('note_type') ?? 'general';
-        $content  = $this->request->getPost('content');
+        $noteType = (string) ($this->request->getPost('note_type') ?? 'general');
+        $validNoteTypes = ['observation', 'recommendation', 'intervention', 'follow_up', 'general'];
+        if (!in_array($noteType, $validNoteTypes, true)) {
+            return $this->response->setStatusCode(400)->setJSON(['error' => 'Invalid note type']);
+        }
+        $content = trim((string) ($this->request->getPost('content') ?? ''));
 
-        if (empty($content)) {
+        if ($content === '') {
             return $this->response->setStatusCode(400)->setJSON(['error' => 'Note content is required']);
         }
 
         $db = \Config\Database::connect();
+        if (!$this->getStudentInfo($db, $studentId)) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => 'Student not found']);
+        }
         $db->table('counselor_notes')->insert([
             'student_id'   => (int) $studentId,
             'counselor_id' => (int) session()->get('user_id'),
@@ -444,7 +481,7 @@ class CaseSummaryController extends BaseController
     private function getStudentInfo($db, $studentId): ?array
     {
         $user = $db->table('users')
-            ->select('users.id, users.name, users.role_id AS role,
+            ->select('users.id, users.name, users.role_id AS role, users.is_locked,
                       users.student_id, users.section, users.adviser_name,
                       users.grade_level, users.parent_phone, users.parent_email')
             ->where('users.id', $studentId)

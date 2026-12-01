@@ -1,6 +1,7 @@
 <?php
 $contactAccount = $contactAccount ?? [];
 $editingContacts = isset($contactAccount['id']);
+$activeContactType = ((int) ($contactAccount['role'] ?? 0) === 0) ? 'student' : 'staff';
 $contactFields = [
     ['parent_phone', 'student', 'Parent/guardian phone (SMS)', 'tel'],
     ['parent_email', 'student', 'Parent/guardian email', 'email'],
@@ -10,16 +11,17 @@ $contactFields = [
 ?>
 <?php foreach ($contactFields as [$field, $contactRole, $contactLabel, $type]):
     $value = (string) ($contactAccount[$field] ?? '');
+    $isInactive = $contactRole !== $activeContactType;
 ?>
-<div data-account-contact="<?= $contactRole ?>">
+<div data-account-contact="<?= $contactRole ?>"<?= $isInactive ? ' hidden' : '' ?>>
     <label>
     <span><span data-contact-label><?= esc($contactLabel) ?></span> <small data-contact-status <?= $value === '' ? 'hidden' : '' ?>>Unverified</small></span>
     <input data-contact-value name="<?= $field ?>" type="<?= $type ?>" maxlength="<?= $type === 'tel' ? 20 : 255 ?>" autocomplete="off"
-           value="<?= esc($value, 'attr') ?>" placeholder="<?= $type === 'tel' ? '09123456789 or +639123456789' : 'name@example.com' ?>">
+           value="<?= esc($value, 'attr') ?>" placeholder="<?= $type === 'tel' ? '09123456789 or +639123456789' : 'name@example.com' ?>"<?= $isInactive ? ' disabled' : '' ?>>
     </label>
     <?php if ($editingContacts): ?>
-    <input data-contact-removal type="hidden" name="remove_<?= $field ?>" value="0">
-    <button data-remove-contact type="button" class="secondary contact-remove" <?= $value === '' ? 'hidden' : '' ?>>Remove saved <?= $type === 'tel' ? 'phone' : 'email' ?></button>
+    <input data-contact-removal type="hidden" name="remove_<?= $field ?>" value="0"<?= $isInactive ? ' disabled' : '' ?>>
+    <button data-remove-contact type="button" class="secondary contact-remove" <?= $value === '' ? 'hidden' : '' ?><?= $isInactive ? ' disabled' : '' ?>>Remove saved <?= $type === 'tel' ? 'phone' : 'email' ?></button>
     <?php endif; ?>
 </div>
 <?php endforeach; ?>

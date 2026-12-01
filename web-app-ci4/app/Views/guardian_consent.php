@@ -274,6 +274,7 @@
 document.querySelectorAll('main form').forEach(form => {
     let clickedSubmitter = null;
     form.querySelectorAll('button').forEach(btn => {
+        btn.dataset.originalText = btn.textContent;
         btn.addEventListener('click', () => { clickedSubmitter = btn; });
     });
     form.addEventListener('submit', event => {
@@ -288,6 +289,7 @@ document.querySelectorAll('main form').forEach(form => {
             hidden.type = 'hidden';
             hidden.name = submitter.name;
             hidden.value = submitter.value;
+            hidden.dataset.submitterClone = '1';
             form.appendChild(hidden);
         }
         form.querySelectorAll('button').forEach(btn => {
@@ -298,6 +300,21 @@ document.querySelectorAll('main form').forEach(form => {
         if (submitter) {
             submitter.textContent = 'Submitting...';
         }
+    });
+});
+
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('main form').forEach(form => {
+        delete form.dataset.submitting;
+        form.querySelectorAll('input[data-submitter-clone="1"]').forEach(el => el.remove());
+        form.querySelectorAll('button').forEach(btn => {
+            btn.disabled = false;
+            btn.style.opacity = '';
+            btn.style.cursor = '';
+            if (btn.dataset.originalText !== undefined) {
+                btn.textContent = btn.dataset.originalText;
+            }
+        });
     });
 });
 </script>

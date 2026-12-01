@@ -742,6 +742,34 @@ $pageDescriptions = [
                 </div>
             </div>
 
+            <?php if (!empty($locked_reporters)): ?>
+            <div id="lockedReportersPanel" class="px-6 py-4 bg-red-50/80 border-b border-red-200 flex flex-col gap-3" role="region" aria-label="Reporting-locked student accounts">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-bold text-red-900">Reporting-locked student accounts (<?= count($locked_reporters) ?>)</h3>
+                        <p class="text-xs text-red-800/80">These students cannot submit bullying reports after repeated false-report strikes. Restore access once guidance follow-up is complete.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <?php foreach ($locked_reporters as $lockedStudent): ?>
+                    <div class="flex flex-wrap items-center gap-2.5 bg-white border border-red-200 rounded-xl px-3.5 py-2 shadow-sm">
+                        <button type="button" onclick="openStudentProfile(<?= (int) $lockedStudent['id'] ?>)" class="text-left group">
+                            <span class="text-xs font-bold text-gray-900 group-hover:text-primary group-hover:underline block"><?= esc($lockedStudent['name'] ?? ('Student #' . (int) $lockedStudent['id'])) ?></span>
+                            <span class="text-[11px] text-red-700 font-medium block"><?= (int) ($lockedStudent['strike_count'] ?? 0) ?>/3 active false-report strikes</span>
+                        </button>
+                        <form action="<?= base_url('admin/students/' . (int) $lockedStudent['id'] . '/reporting-lock') ?>" method="POST" class="inline">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="locked" value="0">
+                            <button type="submit" onclick="return confirm('Restore bullying incident reporting access for this student?');" class="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition-colors min-h-[36px]">
+                                Unlock reporting
+                            </button>
+                        </form>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
+
             <div class="overflow-x-auto custom-scrollbar flex flex-col">
                 <div
                     class="staff-filter-bar px-6 py-2 flex justify-between items-center bg-white border-b border-gray-100 flex-wrap gap-2">
@@ -759,8 +787,9 @@ $pageDescriptions = [
                         <select id="filterStatusIncidents" aria-label="Filter incident status"
                             class="text-sm px-3 py-1.5 border border-gray-200 rounded-lg outline-none focus:border-[#E04B3F]">
                             <option value="all">All Statuses</option>
-                            <option value="resolved">Resolved</option>
                             <option value="unresolved">Action Required</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="rejected">Rejected / False</option>
                             <option value="archived">Archived Records</option>
                         </select>
                         <input type="date" id="filterDateIncidents" aria-label="Filter incident date"
@@ -793,6 +822,7 @@ $pageDescriptions = [
                         </tr>
                     </tbody>
                 </table>
+                <p id="incidentsNoFilterMatches" hidden class="px-6 py-8 text-center text-sm text-gray-500">No incident reports match the selected filters.</p>
             </div>
         </div>
 
@@ -1256,11 +1286,15 @@ $pageDescriptions = [
         function toggleIncidentsView(isArchived) {
             showArchivedIncidents = isArchived;
             previousIncidentsDataString = "";
+            const selectAll = document.getElementById('selectAllIncidents');
+            if (selectAll) selectAll.checked = false;
+            document.querySelectorAll('.incident-checkbox:checked').forEach(cb => { cb.checked = false; });
+            toggleDeleteBtn('.incident-checkbox', '.delete-btn-incidents');
             fetchLiveIncidents();
 
             let form = document.getElementById('bulkDeleteIncidentsForm');
             let btn = document.querySelector('.delete-btn-incidents');
-            if (!btn) return;
+            if (!btn || !form) return;
             if (isArchived) {
                 form.action = "<?= base_url('admin/incident/restore-multiple') ?>";
                 btn.innerHTML = "⟲ Restore Selected";
@@ -1489,17 +1523,19 @@ $pageDescriptions = [
 
                     const rawDate = formatPHIsoDate(dateObj);
                     const ventStatus = isResolved ? "resolved" : "unresolved";
+                    const studentName = String(vent.name || 'Unknown');
+                    const studentInitial = studentName.charAt(0).toUpperCase() || '?';
                     html += `<tr data-entry-id="${vent.id}" data-status="${ventStatus}" data-date="${rawDate}" data-risk="${escapeHtml(vent.risk_level)}" data-submitted-ms="${dateObj.getTime()}" class="transition-all duration-300 transform hover:-translate-y-[1px] ${bgColor} ${animClass}" ${animDelay}>
                             <td data-label="Select" class="px-4 py-4 whitespace-nowrap text-center relative z-10">
-                                <label class="staff-entry-select"><input type="checkbox" name="vent_ids[]" value="${vent.id}" aria-label="Select entry by ${escapeHtml(vent.name)}" class="vent-checkbox rounded border-gray-300 text-primary h-4 w-4"></label>
+                                <label class="staff-entry-select"><input type="checkbox" name="vent_ids[]" value="${vent.id}" aria-label="Select entry by ${escapeHtml(studentName)}" class="vent-checkbox rounded border-gray-300 text-primary h-4 w-4"></label>
                             </td>
                             <td data-label="Student" class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center cursor-pointer group" onclick="event.stopPropagation(); openStudentProfile(${vent.user_id})">
                                     <div class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs mr-3 group-hover:bg-primary group-hover:text-white transition-colors">
-                                        ${escapeHtml(vent.name.charAt(0))}
+                                        ${escapeHtml(studentInitial)}
                                     </div>
                                     <div>
-                                        <span class="staff-student-name text-sm font-medium text-gray-900 block group-hover:text-primary transition-colors hover:underline">${escapeHtml(vent.name)}</span>
+                                        <span class="staff-student-name text-sm font-medium text-gray-900 block group-hover:text-primary transition-colors hover:underline">${escapeHtml(studentName)}</span>
                                         ${vent.section ? `<span class="text-[11px] text-gray-600 font-bold block mt-0.5">Section: <span class="font-normal text-gray-600">${escapeHtml(vent.section)}</span></span>` : ''}
                                         ${vent.student_id ? `<span class="staff-student-number">${escapeHtml(vent.student_id)}</span>` : ''}
                                         ${contactDetails.trim() ? `<details class="staff-student-details" onclick="event.stopPropagation()"><summary>Student details</summary><div>${contactDetails}</div></details>` : ''}
@@ -1552,7 +1588,7 @@ $pageDescriptions = [
                                 <div class="staff-action-row">
                                 <button type="button" class="staff-review-button" onclick="openVentModal(${vent.id})">Review entry</button>
                                 <details class="staff-entry-actions">
-                                    <summary aria-label="More actions for entry by ${escapeHtml(vent.name)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary>
+                                    <summary aria-label="More actions for entry by ${escapeHtml(studentName)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary>
                                     <div class="staff-entry-action-menu">
                                 ${!isResolved && !showArchivedVents ? `
                                     <form action="<?= base_url('admin/vent/resolve/') ?>${vent.id}" method="POST" class="block w-full mb-1">
@@ -1665,12 +1701,15 @@ $pageDescriptions = [
                     } else {
                         data.forEach((incident, index) => {
                             window.incidentsDataMap[incident.id] = incident;
-                            let textSnippet = incident.description.length > 55 ? incident.description.substring(0, 55) + '...' : incident.description;
+                            const rawDescription = String(incident.description || '');
+                            let textSnippet = rawDescription.length > 55 ? rawDescription.substring(0, 55) + '...' : rawDescription;
                             let statusBadge = '';
                             let isPending = incident.status === 'pending_review';
                             let isVerified = incident.status === 'verified';
                             let isRejected = incident.status === 'rejected_fake';
                             let isResolved = incident.status === 'resolved' || incident.status === 'Resolved';
+                            let reporterLocked = Number(incident.reporter_is_locked) === 1;
+                            let reporterStrikes = Number(incident.reporter_strike_count || 0);
 
                             if (isVerified) {
                                 statusBadge = `<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-green-200 block">✓ Verified</span>`;
@@ -1684,6 +1723,16 @@ $pageDescriptions = [
 
                             let reporterName = incident.name ? incident.name : 'Anonymous';
                             let perpetratorName = incident.perpetrator_name ? incident.perpetrator_name : 'Unknown';
+                            let victimSubtitle = (incident.reporter_type === 'bystander' && incident.victim_name)
+                                ? `<span class="text-xs text-gray-500 block mt-0.5">Targeted: ${escapeHtml(incident.victim_name)}</span>`
+                                : '';
+                            let lockBadges = '';
+                            if (reporterLocked) {
+                                lockBadges += `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800 border border-red-200">Reporting Locked</span>`;
+                            }
+                            if (reporterStrikes > 0) {
+                                lockBadges += `<span class="mt-1 ml-1 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">${reporterStrikes}/3 strikes</span>`;
+                            }
 
                             const dateObj = parsePHDate(incident.created_at);
                             const dayName = formatPHDate(dateObj, { weekday: 'short' });
@@ -1693,21 +1742,27 @@ $pageDescriptions = [
 
                             let evidenceBadge = incident.evidence_file ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">📎 Evidence Attached</span>` : '';
 
-                            const rawDate = formatPHIsoDate(dateObj); const incidentStatus = isResolved ? "resolved" : "unresolved"; html += `<tr data-entry-id="${incident.id}" data-status="${incidentStatus}" data-date="${rawDate}" class="transition-colors duration-200 ${bgColor}">
+                            const rawDate = formatPHIsoDate(dateObj);
+                            const incidentStatus = isResolved ? "resolved" : (isRejected ? "rejected" : "unresolved");
+                            html += `<tr data-entry-id="${incident.id}" data-status="${incidentStatus}" data-date="${rawDate}" class="transition-colors duration-200 ${bgColor}">
                             <td data-label="Select" class="px-3 py-3.5 text-center">
                                 <input type="checkbox" name="incident_ids[]" value="${incident.id}" class="incident-checkbox rounded border-gray-300 text-primary h-4 w-4">
                             </td>
                             <td data-label="Date" class="px-3 py-3.5 xl:px-4 whitespace-nowrap text-sm text-gray-600">${dateStr}</td>
                             <td data-label="Reporter" class="px-3 py-3.5 xl:px-4">
-                                <div ${incident.reporter_id ? `class="cursor-pointer group" onclick="event.stopPropagation(); openStudentProfile(${incident.reporter_id})"` : ''}>
+                                <div ${incident.reporter_id ? `class="cursor-pointer group" onclick="event.stopPropagation(); openStudentProfile(${Number(incident.reporter_id)})"` : ''}>
                                     <span class="text-sm font-medium text-gray-900 block ${incident.reporter_id ? 'group-hover:text-primary transition-colors hover:underline' : ''}">${escapeHtml(reporterName)}</span>
-                                    ${incident.parent_phone ? `<span class="text-xs text-gray-600 block whitespace-nowrap">📞 ${escapeHtml(incident.parent_phone)}</span>` : ''}
+                                    ${lockBadges ? `<div class="flex flex-wrap items-center gap-1">${lockBadges}</div>` : ''}
+                                    ${incident.parent_phone ? `<span class="text-xs text-gray-600 block whitespace-nowrap mt-0.5">📞 ${escapeHtml(incident.parent_phone)}</span>` : ''}
                                     ${incident.parent_email ? `<span class="text-xs text-gray-600 block break-words">✉️ ${escapeHtml(incident.parent_email)}</span>` : ''}
                                 </div>
                             </td>
-                            <td data-label="Person named" class="px-3 py-3.5 xl:px-4 text-sm text-gray-800">${escapeHtml(perpetratorName)}</td>
+                            <td data-label="Person named" class="px-3 py-3.5 xl:px-4 text-sm text-gray-800">
+                                ${incident.bully_student_id ? `<button type="button" onclick="event.stopPropagation(); openStudentProfile(${Number(incident.bully_student_id)})" class="text-left font-medium text-gray-900 hover:text-primary hover:underline">${escapeHtml(perpetratorName)}</button>` : escapeHtml(perpetratorName)}
+                                ${victimSubtitle}
+                            </td>
                             <td data-label="Type" class="px-3 py-3.5 xl:px-4 text-sm text-gray-600 font-semibold">
-                                Bullying Report
+                                ${incident.reporter_type === 'bystander' ? 'Bystander Report' : 'Bullying Report'}
                                 ${evidenceBadge ? '<br>' + evidenceBadge : ''}
                             </td>
                             <td data-label="Description" class="px-3 py-3.5 xl:px-4 min-w-[160px] max-w-[240px] cursor-pointer group" onclick="openIncidentModal(${incident.id})">
@@ -1745,7 +1800,7 @@ $pageDescriptions = [
                                     <form action="<?= base_url('admin/incident/undo/') ?>${incident.id}" method="POST">
                                         <?= csrf_field() ?>
                                         <button type="submit" onclick="return confirm('Undo verification and reset to Pending Review? (Note: alerts already sent cannot be unsent)');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
-                                            ↩ Undo (Nagkamali?)
+                                            ↩ Undo decision
                                         </button>
                                     </form>
                                 ` : ''}
@@ -1755,8 +1810,8 @@ $pageDescriptions = [
                                     </span>
                                     <form action="<?= base_url('admin/incident/undo/') ?>${incident.id}" method="POST">
                                         <?= csrf_field() ?>
-                                        <button type="submit" onclick="return confirm('Undo rejection and reset to Pending Review so you can re-evaluate?');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
-                                            ↩ Undo (Nagkamali?)
+                                        <button type="submit" onclick="return confirm('Undo rejection and reset to Pending Review so you can re-evaluate? If active strikes drop below 3, the reporting lock will be cleared automatically.');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
+                                            ↩ Undo decision
                                         </button>
                                     </form>
                                 ` : ''}
@@ -1765,6 +1820,15 @@ $pageDescriptions = [
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                         Resolved
                                     </span>
+                                ` : ''}
+                                ${reporterLocked && incident.reporter_id ? `
+                                    <form action="<?= base_url('admin/students/') ?>${Number(incident.reporter_id)}/reporting-lock" method="POST">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="locked" value="0">
+                                        <button type="submit" onclick="return confirm('Restore bullying incident reporting access for this student?');" class="incident-unlock-btn w-full text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-lg transition-colors border border-emerald-200">
+                                            🔓 Unlock reporting
+                                        </button>
+                                    </form>
                                 ` : ''}
 
                                 <hr class="border-gray-200 my-0.5">
@@ -1779,7 +1843,7 @@ $pageDescriptions = [
                                 ` : `
                                 <form action="<?= base_url('admin/incident/delete/') ?>${incident.id}" method="POST">
                                     <?= csrf_field() ?>
-                                    <button type="submit" onclick="return confirm('Archive this incident report?');" class="w-full text-xs font-semibold text-gray-500 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-lg transition-colors">
+                                    <button type="submit" onclick="return confirm('Archive this incident report?');" class="incident-archive-btn w-full text-xs font-semibold text-gray-500 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 px-3 py-1.5 rounded-lg transition-colors">
                                         Archive
                                     </button>
                                 </form>
@@ -1952,6 +2016,10 @@ $pageDescriptions = [
         }
 
         function closeDetailModal() {
+            const videoPreview = document.getElementById('evidenceVideoPreview');
+            if (videoPreview) {
+                try { videoPreview.pause(); } catch (e) {}
+            }
             document.getElementById('detailModal').classList.add('hidden');
             document.getElementById('detailModal').classList.remove('flex');
         }
@@ -1987,10 +2055,28 @@ $pageDescriptions = [
             const perp = inc.perpetrator_name || 'Unknown';
             const dateObj = parsePHDate(inc.created_at);
             const dateStr = formatPHDate(dateObj, { weekday: 'long', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-            const isRes = inc.status === 'Resolved' || inc.status === 'resolved' || inc.status === 'verified';
-            const badgeClass = isRes ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700 border-blue-200';
+            let statusLabel = 'Pending Review';
+            let badgeClass = 'bg-yellow-100 text-yellow-800 border-yellow-200';
+            if (inc.status === 'resolved' || inc.status === 'Resolved') {
+                statusLabel = 'Resolved';
+                badgeClass = 'bg-green-100 text-green-700 border-green-200';
+            } else if (inc.status === 'verified') {
+                statusLabel = 'Verified';
+                badgeClass = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+            } else if (inc.status === 'rejected_fake') {
+                statusLabel = 'Rejected / False Report';
+                badgeClass = 'bg-red-100 text-red-700 border-red-200';
+            }
+            const senderLines = [`Reporter: ${reporter}`];
+            if (inc.reporter_type === 'bystander' && inc.victim_name) {
+                senderLines.push(`Targeted Student: ${inc.victim_name}`);
+            }
+            senderLines.push(`Person Named: ${perp}`);
+            if (Number(inc.reporter_is_locked) === 1) {
+                senderLines.push('Reporting Status: Locked');
+            }
 
-            openDetailModal('Bullying Incident Report', `Reporter: ${reporter}\nAccused: ${perp}`, dateStr, inc.description, isRes ? 'Resolved' : 'Action Required', badgeClass);
+            openDetailModal('Bullying Incident Report', senderLines.join('\n'), dateStr, inc.description || '', statusLabel, badgeClass);
 
             if (inc.evidence_file) {
                 const evidenceContainer = document.getElementById('modalEvidenceContainer');
@@ -2010,7 +2096,7 @@ $pageDescriptions = [
                 imgPreview.removeAttribute('src');
 
                 const ext = inc.evidence_file.split('.').pop().toLowerCase();
-                if (['mp4', 'mov', 'webm'].includes(ext)) {
+                if (['mp4', 'mov', 'webm', 'avi', 'mkv'].includes(ext)) {
                     videoPreview.src = fileUrl;
                     videoPreview.classList.remove('hidden');
                 } else {
@@ -2052,27 +2138,36 @@ $pageDescriptions = [
         }
 
         $(document).ready(function () {
-            // Checkbox logic
+            function visibleVentsCheckboxes() {
+                return $('#ventsTableBody tr[data-status]:not([hidden]):not(.tbl-row-hidden) .vent-checkbox');
+            }
+            function visibleIncidentsCheckboxes() {
+                return $('#incidentsTableBody tr[data-status]:not([hidden]):not(.tbl-row-hidden) .incident-checkbox');
+            }
+
+            // Checkbox logic — scoped strictly to currently visible rows so filtered bulk actions never touch hidden entries
             $(document).on('change', '#selectAllVents', function () {
-                $('.vent-checkbox').prop('checked', $(this).prop('checked'));
+                const checked = $(this).prop('checked');
+                $('.vent-checkbox').prop('checked', false);
+                visibleVentsCheckboxes().prop('checked', checked);
                 toggleDeleteBtn('.vent-checkbox', '.delete-btn-vents');
             });
             $(document).on('change', '.vent-checkbox', function () {
                 toggleDeleteBtn('.vent-checkbox', '.delete-btn-vents');
-                if ($('.vent-checkbox:checked').length !== $('.vent-checkbox').length) {
-                    $('#selectAllVents').prop('checked', false);
-                }
+                const visible = visibleVentsCheckboxes();
+                $('#selectAllVents').prop('checked', visible.length > 0 && visible.filter(':checked').length === visible.length);
             });
 
             $(document).on('change', '#selectAllIncidents', function () {
-                $('.incident-checkbox').prop('checked', $(this).prop('checked'));
+                const checked = $(this).prop('checked');
+                $('.incident-checkbox').prop('checked', false);
+                visibleIncidentsCheckboxes().prop('checked', checked);
                 toggleDeleteBtn('.incident-checkbox', '.delete-btn-incidents');
             });
             $(document).on('change', '.incident-checkbox', function () {
                 toggleDeleteBtn('.incident-checkbox', '.delete-btn-incidents');
-                if ($('.incident-checkbox:checked').length !== $('.incident-checkbox').length) {
-                    $('#selectAllIncidents').prop('checked', false);
-                }
+                const visible = visibleIncidentsCheckboxes();
+                $('#selectAllIncidents').prop('checked', visible.length > 0 && visible.filter(':checked').length === visible.length);
             });
 
             const waitingFilter = $('#filterWaitingVents');
@@ -2104,27 +2199,50 @@ $pageDescriptions = [
                     const matchesWaiting = !waitingDays || (row.dataset.status === 'unresolved' && Number(row.dataset.submittedMs) <= waitingCutoff);
                     row.hidden = !(matchesSearch && matchesStatus && matchesDate && matchesRisk && matchesWaiting);
                     row.style.removeProperty('display');
-                    if (!row.hidden) matchCount++;
+                    if (row.hidden) {
+                        const cb = row.querySelector('.vent-checkbox');
+                        if (cb) cb.checked = false;
+                    } else {
+                        matchCount++;
+                    }
                 });
                 const emptyMessage = document.getElementById('ventsNoFilterMatches');
                 if (emptyMessage) emptyMessage.hidden = rows.length === 0 || matchCount > 0;
                 collapseRows('ventsTableBody', 5, 7, 'section-vents');
+                document.querySelectorAll('#ventsTableBody tr.tbl-row-hidden .vent-checkbox').forEach(cb => { cb.checked = false; });
+                const visible = visibleVentsCheckboxes();
+                $('#selectAllVents').prop('checked', visible.length > 0 && visible.filter(':checked').length === visible.length);
+                toggleDeleteBtn('.vent-checkbox', '.delete-btn-vents');
             };
 
             window.applyIncidentsFilter = function () {
                 let searchValue = ($('#searchIncidents').val() || '').toLowerCase();
                 let statusValue = $('#filterStatusIncidents').val();
                 let dateValue = $('#filterDateIncidents').val();
+                const rows = document.querySelectorAll('#incidentsTableBody tr[data-status]');
+                let matchCount = 0;
 
-                $('#incidentsTableBody tr[data-status]').each(function () {
-                    let matchesSearch = $(this).text().toLowerCase().indexOf(searchValue) > -1;
-                    let matchesStatus = statusValue === 'all' || statusValue === 'archived' || $(this).attr('data-status') === statusValue;
-                    let matchesDate = !dateValue || $(this).attr('data-date') === dateValue;
+                rows.forEach(row => {
+                    let matchesSearch = row.textContent.toLowerCase().indexOf(searchValue) > -1;
+                    let matchesStatus = statusValue === 'all' || statusValue === 'archived' || row.getAttribute('data-status') === statusValue;
+                    let matchesDate = !dateValue || row.getAttribute('data-date') === dateValue;
 
-                    this.hidden = !(matchesSearch && matchesStatus && matchesDate);
-                    this.style.removeProperty('display');
+                    row.hidden = !(matchesSearch && matchesStatus && matchesDate);
+                    row.style.removeProperty('display');
+                    if (row.hidden) {
+                        const cb = row.querySelector('.incident-checkbox');
+                        if (cb) cb.checked = false;
+                    } else {
+                        matchCount++;
+                    }
                 });
+                const emptyIncidents = document.getElementById('incidentsNoFilterMatches');
+                if (emptyIncidents) emptyIncidents.hidden = rows.length === 0 || matchCount > 0;
                 collapseRows('incidentsTableBody', 5, 8, 'section-incidents');
+                document.querySelectorAll('#incidentsTableBody tr.tbl-row-hidden .incident-checkbox').forEach(cb => { cb.checked = false; });
+                const visible = visibleIncidentsCheckboxes();
+                $('#selectAllIncidents').prop('checked', visible.length > 0 && visible.filter(':checked').length === visible.length);
+                toggleDeleteBtn('.incident-checkbox', '.delete-btn-incidents');
             };
 
             // Restore filter & sort state from localStorage if exists
@@ -2148,7 +2266,13 @@ $pageDescriptions = [
             document.querySelectorAll('#section-vents [data-quick-options]').forEach(select => {
                 select.dispatchEvent(new Event('change', {bubbles: true}));
             });
-            if (localStorage.getItem('incidentsFilterStatus')) $('#filterStatusIncidents').val(localStorage.getItem('incidentsFilterStatus'));
+            if (localStorage.getItem('incidentsFilterStatus')) {
+                const incSelect = document.getElementById('filterStatusIncidents');
+                if (incSelect) {
+                    incSelect.value = localStorage.getItem('incidentsFilterStatus');
+                    incSelect.dispatchEvent(new Event('change', {bubbles: true}));
+                }
+            }
             if (localStorage.getItem('incidentsFilterDate')) $('#filterDateIncidents').val(localStorage.getItem('incidentsFilterDate'));
 
             $('#sortVents').on('change', function () {
@@ -2192,16 +2316,17 @@ $pageDescriptions = [
             });
 
             // Fetch immediately upon load for 0-lag experience
-            // If localStorage has 'archived' filter, switch view before first fetch
-            if (localStorage.getItem('incidentsFilterStatus') === 'archived') {
-                showArchivedIncidents = true;
-            }
+            // If localStorage has 'archived' filter, sync bulk action form & view cleanly
             if ($('#filterStatusVents').val() === 'archived') {
                 toggleVentsView(true);
             } else {
                 fetchLiveVents();
             }
-            fetchLiveIncidents();
+            if ($('#filterStatusIncidents').val() === 'archived') {
+                toggleIncidentsView(true);
+            } else {
+                fetchLiveIncidents();
+            }
             fetchAlertLogs();
 
             // Refresh the current page automatically; no manual pause state.
@@ -2217,9 +2342,12 @@ $pageDescriptions = [
         });
 
         function submitBulkDeleteVents() {
-            if (!confirm('Archive selected vents?')) return;
-            const checkboxes = document.querySelectorAll('.vent-checkbox:checked');
+            const checkboxes = document.querySelectorAll('#ventsTableBody tr[data-status]:not([hidden]):not(.tbl-row-hidden) .vent-checkbox:checked');
             if (checkboxes.length === 0) return;
+            const promptText = showArchivedVents
+                ? `Restore ${checkboxes.length} selected vent(s) to the active dashboard?`
+                : `Archive ${checkboxes.length} selected vent(s)?`;
+            if (!confirm(promptText)) return;
             const container = document.getElementById('bulkDeleteVentsInputs');
             container.replaceChildren();
             checkboxes.forEach(cb => {
@@ -2233,9 +2361,12 @@ $pageDescriptions = [
         }
 
         function submitBulkDeleteIncidents() {
-            if (!confirm('Archive selected incident reports?')) return;
-            const checkboxes = document.querySelectorAll('.incident-checkbox:checked');
+            const checkboxes = document.querySelectorAll('#incidentsTableBody tr[data-status]:not([hidden]):not(.tbl-row-hidden) .incident-checkbox:checked');
             if (checkboxes.length === 0) return;
+            const promptText = showArchivedIncidents
+                ? `Restore ${checkboxes.length} selected incident report(s) to the active dashboard?`
+                : `Archive ${checkboxes.length} selected incident report(s)?`;
+            if (!confirm(promptText)) return;
             const container = document.getElementById('bulkDeleteIncidentsInputs');
             container.replaceChildren();
             checkboxes.forEach(cb => {

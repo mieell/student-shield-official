@@ -391,8 +391,29 @@ class AuthController extends BaseController
         if (!session()->get('isLoggedIn')) {
             return $this->response->setStatusCode(401)->setJSON(['status' => 'expired']);
         }
+        $last = (int) session()->get('last_activity');
+        if ($last && time() - $last > 900) {
+            \App\Libraries\AuditTrail::record('SESSION_IDLE_TIMEOUT', 'system', (int) session()->get('user_id'));
+            session()->destroy();
+            return $this->response->setStatusCode(401)->setJSON(['status' => 'expired']);
+        }
+        $userId = (int) session()->get('user_id');
+        try {
+            $user = \Config\Database::connect()->table('users')
+                ->select('users.*, users.role_id AS role')
+                ->where('id', $userId)
+                ->get()->getRowArray();
+        } catch (\Throwable $e) {
+            return $this->response->setStatusCode(503)->setJSON(['status' => 'error']);
+        }
+        if (!$user || !\App\Libraries\RoleAccess::enabled($user)
+            || (int) $user['role'] !== (int) session()->get('role')
+            || (int) ($user['auth_version'] ?? 1) !== (int) session()->get('auth_version')) {
+            session()->destroy();
+            return $this->response->setStatusCode(401)->setJSON(['status' => 'expired']);
+        }
         session()->set('last_activity', time());
-        return $this->response->setJSON(['status' => 'active', 'timestamp' => time()]);
+        return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON(['status' => 'active', 'timestamp' => time()]);
     }
 
     public function logout()
@@ -637,7 +658,12 @@ class AuthController extends BaseController
         }
 
         try {
-            $inserted = $db->table('users')->insert([
+            $userFields = [];
+            try {
+                $userFields = $db->getFieldNames('users');
+            } catch (\Throwable $fieldError) {
+            }
+            $insertRow = [
                 'name' => $name,
                 'role_id' => 0,
                 'password_hash' => password_hash($password, PASSWORD_BCRYPT),
@@ -649,10 +675,18 @@ class AuthController extends BaseController
                 'section' => $section,
                 'parent_phone' => $parentPhone,
                 'parent_email' => $parentEmail,
-            ] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['created_at']));
-            if (!$inserted) throw new \RuntimeException('Student account insert failed');
+            ] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['created_at']);
+            if (in_array('role', $userFields, true)) {
+                $insertRow['role'] = 0;
+            }
+            $inserted = $db->table('users')->insert($insertRow);
+            if (!$inserted) {
+                $dbErr = $db->error();
+                throw new \RuntimeException('Student account insert failed: ' . ($dbErr['message'] ?? 'unknown error'));
+            }
             $userId = (int) $db->insertID();
         } catch (\Throwable $e) {
+            log_message('error', 'Student registration insert failed: {message}', ['message' => $e->getMessage()]);
             return $this->registrationFailure('Registration could not be completed with those details. If you already have an account, please sign in or contact the guidance office.');
         }
 

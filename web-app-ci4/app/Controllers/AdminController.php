@@ -14,6 +14,7 @@ class AdminController extends BaseController
         'GUARDIAN_CONSENT_LINK_GENERATED',
         'GUARDIAN_CONSENT_EMAIL_SENT',
         'AUTO_LOCK_ACCOUNT',
+        'UNLOCK_ACCOUNT',
     ];
 
     public function initController(\CodeIgniter\HTTP\RequestInterface $request, \CodeIgniter\HTTP\ResponseInterface $response, \Psr\Log\LoggerInterface $logger)
@@ -44,16 +45,38 @@ class AdminController extends BaseController
         // Each workspace loads its records through the existing staff-only API.
         $data = [];
 
-        // Fetch pending virtual meeting requests
+        // Fetch pending virtual meeting requests (exclude orphaned student_id IS NULL rows)
         $pendingMeetingsCount = 0;
         if ($db->tableExists('virtual_meetings')) {
-            $pendingMeetingsCount = $db->table('virtual_meetings')
-                                       ->where('status', 'requested')
-                                       ->countAllResults();
+            $pendingMeetingsCount = $db->table('virtual_meetings vm')
+                ->join('users u', 'u.id = vm.student_id AND u.role_id = 0')
+                ->where('vm.status', 'requested')
+                ->countAllResults();
         }
         $data['pending_meetings_count'] = $pendingMeetingsCount;
         $data['dashboard_page'] = $page;
 
+        if ($page === 'incidents') {
+            $lockedReporters = [];
+            try {
+                $lockedReporters = $db->table('users')
+                    ->select('id, name, student_id, grade_level, section')
+                    ->where('role_id', 0)
+                    ->where('is_locked', 1)
+                    ->orderBy('name', 'ASC')
+                    ->get()->getResultArray();
+                if ($lockedReporters !== [] && $db->tableExists('bully_reports')) {
+                    $strikeCounts = $this->activeStrikeCountsByStudent($db, array_column($lockedReporters, 'id'));
+                    foreach ($lockedReporters as &$lockedStudent) {
+                        $lockedStudent['strike_count'] = $strikeCounts[(int) $lockedStudent['id']] ?? 0;
+                    }
+                    unset($lockedStudent);
+                }
+            } catch (\Throwable $e) {
+                log_message('warning', 'Locked reporter summary skipped: {message}', ['message' => $e->getMessage()]);
+            }
+            $data['locked_reporters'] = $lockedReporters;
+        }
 
         return view('admin_dashboard', $data);
     }
@@ -143,7 +166,10 @@ class AdminController extends BaseController
                 $auditModel->groupStart()
                     ->like('audit_logs.action', $filterSearch)
                     ->orLike('audit_logs.entity_type', $filterSearch)
-                    ->orLike('users.name', $filterSearch);
+                    ->orGroupStart()
+                        ->where('users.role_id !=', 0)
+                        ->like('users.name', $filterSearch)
+                    ->groupEnd();
                 if (!$isCounselorView) {
                     $auditModel->orLike('audit_logs.ip_address', $filterSearch);
                 }
@@ -235,7 +261,7 @@ class AdminController extends BaseController
             $query->where('vent_logs.deleted_at IS NULL');
         }
 
-        $vents = $query->orderBy('created_at', 'DESC')
+        $vents = $query->orderBy('vent_logs.created_at', 'DESC')
             ->limit(500)
             ->get()->getResultArray();
 
@@ -303,23 +329,71 @@ class AdminController extends BaseController
 
         $db = \Config\Database::connect();
         $isArchived = $this->request->getGet('archived') == '1';
+        $hasBullyCol = $this->tableHasColumn($db, 'bully_reports', 'bully_student_id');
+        $hasVictimCol = $this->tableHasColumn($db, 'bully_reports', 'victim_student_id');
+        $hasDeletedCol = $this->tableHasColumn($db, 'bully_reports', 'deleted_at');
 
-        $query = $db->table('bully_reports')
-            ->select('bully_reports.*, bully_reports.incident_details as description, bully_reports.reporter_student_id as reporter_id, users.name, users.parent_phone, users.parent_email')
-            ->join('users', 'users.id = bully_reports.reporter_student_id', 'left');
-
-        if ($isArchived) {
-            $query->where('bully_reports.deleted_at IS NOT NULL');
-        } else {
-            $query->where('bully_reports.deleted_at IS NULL');
+        $select = 'bully_reports.*, bully_reports.incident_details as description, bully_reports.reporter_student_id as reporter_id, users.name, users.parent_phone, users.parent_email, users.is_locked as reporter_is_locked';
+        if ($hasBullyCol) {
+            $select .= ', accused.name as accused_name';
+        }
+        if ($hasVictimCol) {
+            $select .= ', victim.name as victim_name';
         }
 
-        $incidents = $query->orderBy('created_at', 'DESC')
+        $query = $db->table('bully_reports')
+            ->select($select)
+            ->join('users', 'users.id = bully_reports.reporter_student_id', 'left');
+
+        if ($hasBullyCol) {
+            $query->join('users accused', 'accused.id = bully_reports.bully_student_id', 'left');
+        }
+        if ($hasVictimCol) {
+            $query->join('users victim', 'victim.id = bully_reports.victim_student_id', 'left');
+        }
+
+        if ($hasDeletedCol) {
+            if ($isArchived) {
+                $query->where('bully_reports.deleted_at IS NOT NULL');
+            } else {
+                $query->where('bully_reports.deleted_at IS NULL');
+            }
+        }
+
+        $incidents = $query->orderBy('bully_reports.created_at', 'DESC')
             ->limit(500)
             ->get()->getResultArray();
 
         $this->decryptRowsField($incidents, 'description');
         $this->redactUnsafeGuardianContacts($incidents, 'reporter_student_id', $db);
+        $strikeCounts = $this->activeStrikeCountsByStudent($db, array_column($incidents, 'reporter_student_id'));
+
+        foreach ($incidents as &$incident) {
+            $descText = is_string($incident['description'] ?? null) ? $incident['description'] : '';
+            $accused = trim((string) ($incident['accused_name'] ?? ''));
+            if ($accused === '' && preg_match('/^REPORTED AGGRESSOR\(S\):\s*(.+)$/mi', $descText, $match)) {
+                $parsed = trim($match[1]);
+                if ($parsed !== '' && strcasecmp($parsed, 'N/A') !== 0) {
+                    $accused = $parsed;
+                }
+            }
+            $incident['perpetrator_name'] = $accused !== '' ? $accused : null;
+
+            $victim = trim((string) ($incident['victim_name'] ?? ''));
+            if ($victim === '' && preg_match('/^TARGETED STUDENT:\s*(.+)$/mi', $descText, $match)) {
+                $parsed = trim($match[1]);
+                if ($parsed !== '' && strcasecmp($parsed, 'Self') !== 0) {
+                    $victim = $parsed;
+                }
+            }
+            $incident['victim_name'] = $victim !== '' ? $victim : null;
+
+            $reporterId = (int) ($incident['reporter_student_id'] ?? 0);
+            $incident['reporter_is_locked'] = !empty($incident['reporter_is_locked']) ? 1 : 0;
+            $incident['reporter_strike_count'] = $reporterId > 0 ? ($strikeCounts[$reporterId] ?? 0) : 0;
+            unset($incident['incident_details'], $incident['accused_name']);
+        }
+        unset($incident);
 
         return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON($incidents);
     }
@@ -349,19 +423,31 @@ class AdminController extends BaseController
     {
         if (!$this->guardStaffAccess()) return $this->forbidden();
         $db = \Config\Database::connect();
+        \App\Libraries\ManilaTime::syncDatabaseSession($db);
+        $hasDeletedCol = $this->tableHasColumn($db, 'bully_reports', 'deleted_at');
 
-        // Update status to verified
-        $db->table('bully_reports')->where('id', $id)->update([
-            'status' => 'verified',
-            'updated_at' => \App\Libraries\ManilaTime::now()
-        ]);
-        $this->logAudit('VERIFY_AND_ALERT', 'incident', (int) $id);
-
-        // Fetch the full report record
-        $report = $db->table('bully_reports')->where('id', $id)->get()->getRow();
+        // Fetch the full report record first
+        $reportQuery = $db->table('bully_reports')->where('id', (int) $id);
+        if ($hasDeletedCol) {
+            $reportQuery->where('deleted_at IS NULL');
+        }
+        $report = $reportQuery->get()->getRow();
         if (!$report) {
             return redirect()->to('/admin/incidents')->with('error', "Report #$id not found.");
         }
+
+        // Guard against duplicate verification / duplicate parent alerts
+        $updateQuery = $db->table('bully_reports')
+            ->where('id', (int) $id)
+            ->where('status', 'pending_review');
+        if ($hasDeletedCol) {
+            $updateQuery->where('deleted_at IS NULL');
+        }
+        $updateQuery->update(['status' => 'verified'] + \App\Libraries\ManilaTime::stampFields($db, 'bully_reports', ['updated_at']));
+        if ($db->affectedRows() !== 1) {
+            return redirect()->to('/admin/incidents')->with('error', "Incident Report #$id is already reviewed and cannot be verified again.");
+        }
+        $this->logAudit('VERIFY_AND_ALERT', 'incident', (int) $id);
 
         // --- Execute Automated Parent SMS & Email Blast (Stage 2) ---
         $smsAccepted = 0;
@@ -406,37 +492,55 @@ class AdminController extends BaseController
     {
         if (!$this->guardStaffAccess()) return $this->forbidden();
         $db = \Config\Database::connect();
+        \App\Libraries\ManilaTime::syncDatabaseSession($db);
+        $hasDeletedCol = $this->tableHasColumn($db, 'bully_reports', 'deleted_at');
 
-        // Fetch the report to identify the reporter
-        $report = $db->table('bully_reports')->where('id', $id)->get()->getRow();
+        // Fetch the active report to identify the reporter
+        $reportQuery = $db->table('bully_reports')->where('id', (int) $id);
+        if ($hasDeletedCol) {
+            $reportQuery->where('deleted_at IS NULL');
+        }
+        $report = $reportQuery->get()->getRow();
+        if (!$report) {
+            return redirect()->to('/admin/incidents')->with('error', "Report #$id not found.");
+        }
 
-        $db->table('bully_reports')->where('id', $id)->update([
-            'status' => 'rejected_fake',
-            'updated_at' => \App\Libraries\ManilaTime::now()
-        ]);
+        $updateQuery = $db->table('bully_reports')
+            ->where('id', (int) $id)
+            ->where('status', 'pending_review');
+        if ($hasDeletedCol) {
+            $updateQuery->where('deleted_at IS NULL');
+        }
+        $updateQuery->update(['status' => 'rejected_fake'] + \App\Libraries\ManilaTime::stampFields($db, 'bully_reports', ['updated_at']));
+        if ($db->affectedRows() !== 1) {
+            return redirect()->to('/admin/incidents')->with('error', "Incident Report #$id is already reviewed and cannot be rejected again.");
+        }
         $this->logAudit('REJECT_FAKE', 'incident', (int) $id);
 
         // ── Strike System Enforcement ──
         $strikeMsg = '';
-        if ($report && !empty($report->reporter_student_id)) {
-            $reporterId = $report->reporter_student_id;
+        if (!empty($report->reporter_student_id)) {
+            $reporterId = (int) $report->reporter_student_id;
 
-            // Count total false reports by this student
-            $totalStrikes = (int) $db->table('bully_reports')
+            // Count total active false reports by this student
+            $strikeQuery = $db->table('bully_reports')
                 ->where('reporter_student_id', $reporterId)
-                ->where('status', 'rejected_fake')
-                ->where('deleted_at IS NULL')
-                ->countAllResults();
+                ->where('status', 'rejected_fake');
+            if ($hasDeletedCol) {
+                $strikeQuery->where('deleted_at IS NULL');
+            }
+            $totalStrikes = (int) $strikeQuery->countAllResults();
 
             if ($totalStrikes === 2) {
                 // ── Strike 2: Notify parent/guardian ──
                 $student = $db->table('users')
                     ->select('users.name, users.parent_phone, users.parent_email')
                     ->where('users.id', $reporterId)
+                    ->where('users.role_id', 0)
                     ->get()->getRow();
 
                 if ($student) {
-                    $this->routeGuardianContact($db, $student, (int) $reporterId);
+                    $this->routeGuardianContact($db, $student, $reporterId);
                     $parentMsg = "SVBSM Guidance Notice: Your child ({$student->name}) has received a 2nd warning for filing false incident reports on the StudentShield system. One more violation will result in temporary suspension of their reporting privileges. Please discuss responsible use of the school's safety tools with your child.";
                     if (!empty($student->parent_phone))
                         $this->sendLocalSms($student->parent_phone,
@@ -449,20 +553,20 @@ class AdminController extends BaseController
 
             } elseif ($totalStrikes >= 3) {
                 // ── Strike 3: Auto-lock the student's reporting privileges ──
-                $db->table('users')->where('id', $reporterId)->update([
-                    'is_locked' => 1,
-                    'updated_at' => \App\Libraries\ManilaTime::now()
-                ]);
-                $this->logAudit('AUTO_LOCK_ACCOUNT', 'user', (int) $reporterId);
+                $db->table('users')->where('id', $reporterId)->where('role_id', 0)->update(
+                    ['is_locked' => 1] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['updated_at'])
+                );
+                $this->logAudit('AUTO_LOCK_ACCOUNT', 'user', $reporterId);
 
                 // Notify parent about suspension
                 $student = $db->table('users')
                     ->select('users.name, users.parent_phone, users.parent_email')
                     ->where('users.id', $reporterId)
+                    ->where('users.role_id', 0)
                     ->get()->getRow();
 
                 if ($student) {
-                    $this->routeGuardianContact($db, $student, (int) $reporterId);
+                    $this->routeGuardianContact($db, $student, $reporterId);
                     $lockMsg = "SVBSM Guidance Alert: Your child ({$student->name}) has had their incident reporting privileges temporarily suspended due to 3 confirmed false reports. To restore access, please visit the Guidance Office for a disciplinary meeting.";
                     if (!empty($student->parent_phone))
                         $this->sendLocalSms($student->parent_phone,
@@ -471,7 +575,7 @@ class AdminController extends BaseController
                     if (!empty($student->parent_email))
                         $this->sendLocalEmail($student->parent_email, $lockMsg);
                 }
-                $strikeMsg = " [STRIKE 3/3 — Account LOCKED]";
+                $strikeMsg = " [STRIKE 3/3 — Reporting LOCKED]";
 
             } else {
                 $strikeMsg = " [STRIKE {$totalStrikes}/3]";
@@ -483,18 +587,128 @@ class AdminController extends BaseController
 
     /**
      * Undo a verification or rejection — resets the report back to pending_review.
-     * This lets counselors fix accidental button clicks.
+     * If undoing a false-report rejection brings active strikes below 3, lifts the reporting lock.
      */
     public function undoIncident($id)
     {
         if (!$this->guardStaffAccess()) return $this->forbidden();
         $db = \Config\Database::connect();
-        $db->table('bully_reports')->where('id', $id)->update([
-            'status' => 'pending_review',
-            'updated_at' => \App\Libraries\ManilaTime::now()
-        ]);
+        \App\Libraries\ManilaTime::syncDatabaseSession($db);
+        $hasDeletedCol = $this->tableHasColumn($db, 'bully_reports', 'deleted_at');
+
+        $reportQuery = $db->table('bully_reports')->where('id', (int) $id);
+        if ($hasDeletedCol) {
+            $reportQuery->where('deleted_at IS NULL');
+        }
+        $report = $reportQuery->get()->getRow();
+        if (!$report || !in_array((string) $report->status, ['verified', 'rejected_fake'], true)) {
+            return redirect()->to('/admin/incidents')->with('error', "Only an active verified or rejected report can be reset to Pending Review.");
+        }
+
+        $previousStatus = (string) $report->status;
+        $updateQuery = $db->table('bully_reports')
+            ->where('id', (int) $id)
+            ->where('status', $previousStatus);
+        if ($hasDeletedCol) {
+            $updateQuery->where('deleted_at IS NULL');
+        }
+        $updateQuery->update(['status' => 'pending_review'] + \App\Libraries\ManilaTime::stampFields($db, 'bully_reports', ['updated_at']));
+        if ($db->affectedRows() !== 1) {
+            return redirect()->to('/admin/incidents')->with('error', "Incident Report #$id could not be reset. Refresh the list and try again.");
+        }
         $this->logAudit('UNDO_TO_PENDING', 'incident', (int) $id);
-        return redirect()->to('/admin/incidents')->with('message', "Incident Report #$id has been reset to Pending Review.");
+
+        $unlockNote = '';
+        if ($previousStatus === 'rejected_fake' && !empty($report->reporter_student_id)) {
+            $reporterId = (int) $report->reporter_student_id;
+            $strikeQuery = $db->table('bully_reports')
+                ->where('reporter_student_id', $reporterId)
+                ->where('status', 'rejected_fake');
+            if ($hasDeletedCol) {
+                $strikeQuery->where('deleted_at IS NULL');
+            }
+            $remainingStrikes = (int) $strikeQuery->countAllResults();
+            if ($remainingStrikes < 3) {
+                $reporter = $db->table('users')
+                    ->select('id, is_locked')
+                    ->where('id', $reporterId)
+                    ->where('role_id', 0)
+                    ->get()->getRowArray();
+                if ($reporter && !empty($reporter['is_locked'])) {
+                    $db->table('users')->where('id', $reporterId)->where('role_id', 0)->update(
+                        ['is_locked' => 0] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['updated_at'])
+                    );
+                    $this->logAudit('AUTO_UNLOCK_REPORTING', 'student', $reporterId);
+                    $unlockNote = ' Student reporting privileges were automatically restored (active strikes are now below 3).';
+                }
+            }
+        }
+
+        return redirect()->to('/admin/incidents')->with('message', "Incident Report #$id has been reset to Pending Review.{$unlockNote}");
+    }
+
+    /**
+     * Counselor-only endpoint to lift or apply a student's incident reporting lock (users.is_locked).
+     */
+    public function updateReportingLock($studentId)
+    {
+        if (!$this->guardStaffAccess()) return $this->forbidden();
+        $wantsJson = $this->request->isAJAX() || str_contains($this->request->getHeaderLine('Accept'), 'json');
+        $locked = $this->request->getPost('locked');
+        if (!in_array($locked, ['0', '1'], true)) {
+            if ($wantsJson) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'status' => 'error',
+                    'error' => 'Specify whether incident reporting should be locked or unlocked.',
+                    'csrf' => csrf_hash(),
+                ]);
+            }
+            return redirect()->to('/admin/incidents')->with('error', 'Invalid reporting lock request.');
+        }
+
+        $targetId = (int) $studentId;
+        $db = \Config\Database::connect();
+        \App\Libraries\ManilaTime::syncDatabaseSession($db);
+        $student = $db->table('users')
+            ->select('id, name, is_locked')
+            ->where('id', $targetId)
+            ->where('role_id', 0)
+            ->get()->getRowArray();
+        if (!$student) {
+            if ($wantsJson) {
+                return $this->response->setStatusCode(404)->setJSON([
+                    'status' => 'error',
+                    'error' => 'Student not found.',
+                    'csrf' => csrf_hash(),
+                ]);
+            }
+            return redirect()->to('/admin/incidents')->with('error', 'Student account not found.');
+        }
+
+        $nextLocked = (int) $locked;
+        $db->table('users')
+            ->where('id', $targetId)
+            ->where('role_id', 0)
+            ->update(['is_locked' => $nextLocked] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['updated_at']));
+
+        $this->logAudit($nextLocked === 0 ? 'UNLOCK_REPORTING' : 'LOCK_REPORTING', 'student', $targetId);
+        $studentName = (string) ($student['name'] ?? ('Student #' . $targetId));
+        $message = $nextLocked === 0
+            ? "Incident reporting access restored for {$studentName}."
+            : "Incident reporting access paused for {$studentName}.";
+
+        if ($wantsJson) {
+            return $this->response
+                ->setHeader('Cache-Control', 'private, no-store')
+                ->setJSON([
+                    'status' => 'success',
+                    'is_locked' => $nextLocked,
+                    'message' => $message,
+                    'csrf' => csrf_hash(),
+                ]);
+        }
+
+        return redirect()->to('/admin/incidents')->with('message', $message);
     }
 
     private function sendLocalSms($phone, $message, string $eventKey)
@@ -654,10 +868,18 @@ class AdminController extends BaseController
             return $this->response->setStatusCode(404)->setJSON(['error' => 'User not found']);
         }
 
-        // Remove sensitive info
+        // Remove sensitive info & apply unsafe guardian contact redaction
         unset($user['password_hash']);
         $guardianSafety = \App\Libraries\GuardianAlertRouting::settings($db, (int) $id);
         $guardianRoute = \App\Libraries\GuardianAlertRouting::resolve($user, $guardianSafety);
+        if ($guardianSafety === null || !empty($guardianSafety['unsafe_guardian'])) {
+            $user['parent_phone'] = $guardianRoute['phone'];
+            $user['parent_email'] = $guardianRoute['email'];
+            $user['guardian_unsafe'] = true;
+        } else {
+            $user['guardian_unsafe'] = false;
+        }
+        $user['is_locked'] = !empty($user['is_locked']) ? 1 : 0;
 
 
         // Fetch the latest entries, then present the chart in chronological order.
@@ -702,17 +924,29 @@ class AdminController extends BaseController
             ];
         }
 
-        // 3. Fetch Involved Incidents
-        $incidents = $db->table('bully_reports')
-            ->select('id, status, created_at, reporter_student_id, victim_student_id, bully_student_id')
-            ->groupStart()
+        // 3. Fetch Involved Incidents (active records only)
+        $hasIncidentDeleted = $this->tableHasColumn($db, 'bully_reports', 'deleted_at');
+        $hasBullyStudentId = $this->tableHasColumn($db, 'bully_reports', 'bully_student_id');
+        $incidentsQuery = $db->table('bully_reports')
+            ->select($hasBullyStudentId
+                ? 'id, status, created_at, reporter_student_id, victim_student_id, bully_student_id'
+                : 'id, status, created_at, reporter_student_id, victim_student_id');
+        if ($hasIncidentDeleted) {
+            $incidentsQuery->where('deleted_at IS NULL');
+        }
+        $incidentsQuery->groupStart()
             ->where('reporter_student_id', $id)
-            ->orWhere('victim_student_id', $id)
-            ->orWhere('bully_student_id', $id)
-            ->groupEnd()
+            ->orWhere('victim_student_id', $id);
+        if ($hasBullyStudentId) {
+            $incidentsQuery->orWhere('bully_student_id', $id);
+        }
+        $incidents = $incidentsQuery->groupEnd()
             ->orderBy('created_at', 'DESC')
             ->limit(15)
             ->get()->getResultArray();
+
+        $strikeCounts = $this->activeStrikeCountsByStudent($db, [(int) $id]);
+        $falseReportStrikes = $strikeCounts[(int) $id] ?? 0;
 
         // Derive the most-recent trajectory for the counselor badge
         $latestVent = !empty($vents) ? end($vents) : null;
@@ -720,15 +954,16 @@ class AdminController extends BaseController
         $currentEscalationProb   = (float)($latestVent['escalation_probability'] ?? 0.0);
 
         return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON([
-            'user'               => $user,
-            'guardian_safety'    => $guardianSafety,
-            'guardian_route_note' => $guardianRoute['note'],
-            'csrf' => csrf_hash(),
-            'timeline'           => $timelineData,
-            'vents'              => array_reverse($vents),
-            'incidents'          => $incidents,
-            'current_trajectory' => $currentTrajectory,
-            'escalation_prob'    => $currentEscalationProb,
+            'user'                 => $user,
+            'guardian_safety'      => $guardianSafety,
+            'guardian_route_note'  => $guardianRoute['note'],
+            'false_report_strikes' => $falseReportStrikes,
+            'csrf'                 => csrf_hash(),
+            'timeline'             => $timelineData,
+            'vents'                => array_reverse($vents),
+            'incidents'            => $incidents,
+            'current_trajectory'   => $currentTrajectory,
+            'escalation_prob'      => $currentEscalationProb,
         ]);
     }
 
@@ -813,6 +1048,13 @@ class AdminController extends BaseController
     {
         if (!$this->hasRole(1)) return $this->forbidden();
         if (strtoupper($this->request->getMethod()) !== 'POST') return $this->response->setStatusCode(405);
+        $wantsJson = $this->request->isAJAX() || str_contains($this->request->getHeaderLine('Accept'), 'json');
+        $errorResponse = function (int $code, string $message) use ($wantsJson) {
+            if ($wantsJson) {
+                return $this->response->setStatusCode($code)->setJSON(['status' => 'error', 'message' => $message]);
+            }
+            return redirect()->to('/admin/pending-registrations')->with('error', $message);
+        };
         $db = \Config\Database::connect();
         if ($status === 'approved') {
             $db->transBegin();
@@ -821,11 +1063,11 @@ class AdminController extends BaseController
                 $consent = $db->table('guardian_consents')->where('user_id', $id)->where('response', 'accepted')->get()->getRowArray();
                 if (!$user || !$consent) {
                     $db->transRollback();
-                    return $this->response->setStatusCode(409)->setJSON(['status' => 'error', 'message' => 'A pending registration needs accepted guardian consent before approval.']);
+                    return $errorResponse(409, 'A pending registration needs accepted guardian consent before approval.');
                 }
             } catch (\Throwable $e) {
                 $db->transRollback();
-                return $this->response->setStatusCode(503)->setJSON(['status' => 'error', 'message' => 'Guardian consent could not be checked.']);
+                return $errorResponse(503, 'Guardian consent could not be checked.');
             }
         }
         $userUpdate = [
@@ -838,14 +1080,41 @@ class AdminController extends BaseController
             ->update($userUpdate);
         if ($db->affectedRows() !== 1 || ($status === 'approved' && (!$db->transStatus() || !$db->transCommit()))) {
             if ($status === 'approved') $db->transRollback();
-            return $this->response->setStatusCode(409)->setJSON(['status' => 'error', 'message' => 'Registration could not be updated.']);
+            return $errorResponse(409, 'Registration could not be updated.');
         }
         \App\Libraries\GuardianConsent::clearTokens($id);
         $this->logAudit($status === 'approved' ? 'STUDENT_APPROVED' : 'STUDENT_REGISTRATION_REJECTED', 'user', $id);
-        if ($this->request->isAJAX() || str_contains($this->request->getHeaderLine('Accept'), 'json')) {
+        if ($wantsJson) {
             return $this->response->setJSON(['status' => 'success', 'message' => 'Registration ' . $status . '.']);
         }
         return redirect()->to('/admin/pending-registrations')->with('success', 'Registration ' . $status . '.');
+    }
+
+    /**
+     * Batch-count active false-report strikes per student ID to avoid N+1 queries.
+     *
+     * @param array<int|string|null> $studentIds
+     * @return array<int, int>
+     */
+    private function activeStrikeCountsByStudent($db, array $studentIds): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $studentIds), static fn (int $v) => $v > 0)));
+        if ($ids === []) {
+            return [];
+        }
+        $query = $db->table('bully_reports')
+            ->select('reporter_student_id, COUNT(*) AS strike_count')
+            ->whereIn('reporter_student_id', $ids)
+            ->where('status', 'rejected_fake');
+        if ($this->tableHasColumn($db, 'bully_reports', 'deleted_at')) {
+            $query->where('deleted_at IS NULL');
+        }
+        $rows = $query->groupBy('reporter_student_id')->get()->getResultArray();
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(int) $row['reporter_student_id']] = (int) $row['strike_count'];
+        }
+        return $counts;
     }
 
     private function tableHasColumn($db, string $table, string $column): bool

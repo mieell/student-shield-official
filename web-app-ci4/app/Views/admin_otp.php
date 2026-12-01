@@ -251,7 +251,7 @@
         // Handle pasting a full 6-digit code
         input.addEventListener('paste', (e) => {
             e.preventDefault();
-            const pastedData = e.clipboardData.getData('text').slice(0, 6).replace(/\D/g, '');
+            const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
             for (let i = 0; i < pastedData.length; i++) {
                 if (i < inputs.length) {
                     inputs[i].value = pastedData[i];
@@ -276,6 +276,19 @@
         text.innerText = 'Verifying...';
         icon.classList.add('hidden');
         spinner.classList.remove('hidden');
+    });
+
+    window.addEventListener('pageshow', function() {
+        const btn = document.getElementById('submitBtn');
+        const text = document.getElementById('btnText');
+        const icon = document.getElementById('btnIcon');
+        const spinner = document.getElementById('btnSpinner');
+        if (!btn) return;
+        btn.disabled = false;
+        btn.classList.remove('opacity-80', 'cursor-wait');
+        if (text) text.innerText = 'Verify & Secure Login';
+        if (icon) icon.classList.remove('hidden');
+        if (spinner) spinner.classList.add('hidden');
     });
 </script>
 

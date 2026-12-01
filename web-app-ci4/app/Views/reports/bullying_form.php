@@ -409,7 +409,21 @@
             icon.classList.add('hidden');
             spinner.classList.remove('hidden');
         });
+
+        window.addEventListener('pageshow', function () {
+            const btn = document.getElementById('submitBtn');
+            const text = document.getElementById('btnText');
+            const icon = document.getElementById('btnIcon');
+            const spinner = document.getElementById('btnSpinner');
+            if (!btn) return;
+            btn.disabled = false;
+            btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            if (text) text.innerText = 'Submit report securely';
+            if (icon) icon.classList.remove('hidden');
+            if (spinner) spinner.classList.add('hidden');
+        });
     </script>
     <script src="<?= base_url('js/student-directory.js?v=' . filemtime(FCPATH . 'js/student-directory.js')) ?>"></script>
+    <?= view('partials/session_idle_modal') ?>
 </body>
 </html>

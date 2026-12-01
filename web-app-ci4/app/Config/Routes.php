@@ -25,7 +25,6 @@ $routes->match(['GET', 'POST'], '/admin/login/authenticate', 'AuthController::au
 $routes->get('/admin/otp', 'AuthController::otpView');
 $routes->post('/admin/verify-otp', 'AuthController::verifyOtp');
 $routes->post('/admin/resend-otp', 'AuthController::resendOtp');
-$routes->get('/session/ping', 'AuthController::pingSession');
 $routes->match(['GET', 'POST'], '/logout', 'AuthController::logout');
 $routes->match(['GET', 'POST'], '/admin/logout', 'AuthController::logout');
 
@@ -39,6 +38,7 @@ $routes->get('/counselor/(:any)', static function ($path) {
 
 // Protected Routes
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('/session/ping', 'AuthController::pingSession');
     $routes->get('/staff/settings', 'StaffAccountController::settings');
     $routes->get('/staff/profile', 'StaffAccountController::profile');
     $routes->post('/staff/profile', 'StaffAccountController::updateProfile');
@@ -59,6 +59,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('/admin/api/alerts', 'AdminController::fetchAlertLogs');
     $routes->get('/admin/api/student-profile/(:num)', 'AdminController::getStudentProfile/$1');
     $routes->post('/admin/students/(:num)/guardian-safety', 'GuardianSafetyController::update/$1');
+    $routes->post('/admin/students/(:num)/reporting-lock', 'AdminController::updateReportingLock/$1');
     $routes->get('/admin/evidence/(:segment)', 'AdminController::evidence/$1');
 
     // Case Summary Report Module

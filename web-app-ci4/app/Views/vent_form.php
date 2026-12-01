@@ -465,7 +465,18 @@
                     throw new Error('session_expired'); // stop the chain
                 }
                 if (!r.ok) {
-                    return r.text().then(t => { throw new Error('Server error ' + r.status + ': ' + t.substring(0, 100)); });
+                    return r.text().then(t => {
+                        let parsedMsg = '';
+                        try {
+                            const parsed = JSON.parse(t);
+                            if (parsed && typeof parsed.message === 'string') {
+                                parsedMsg = parsed.message.trim();
+                            }
+                        } catch (_) {}
+                        const err = new Error(parsedMsg || 'Could not send your check-in. Please try again.');
+                        err.isServerMessage = true;
+                        throw err;
+                    });
                 }
                 return r.json();
             })
@@ -523,8 +534,8 @@
                 btn.classList.remove('opacity-90', 'cursor-wait');
                 let userMsg = err instanceof SyntaxError
                     ? 'Server error. Your vent was not sent. Please try again.'
-                    : (err.message && err.message.startsWith('Server error')
-                        ? err.message.replace(/^Server error \d+:\s*/, '').trim() || 'Server error. Please try again.'
+                    : (err && err.isServerMessage && err.message
+                        ? err.message
                         : 'Network error. Please check your connection and try again.');
                 showVentErrorToast(userMsg);
             });
@@ -571,5 +582,6 @@
         });
 
     </script>
+    <?= view('partials/session_idle_modal') ?>
 </body>
 </html>

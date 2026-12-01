@@ -243,7 +243,7 @@
                         <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i class="fas fa-exclamation text-red-400 text-sm"></i>
                         </div>
-                        <p class="text-[13px] sm:text-[14px] font-bold text-red-200 leading-snug tracking-tight pt-1 pr-1"><?= session()->getFlashdata('error') ?></p>
+                        <p class="text-[13px] sm:text-[14px] font-bold text-red-200 leading-snug tracking-tight pt-1 pr-1"><?= esc(session()->getFlashdata('error')) ?></p>
                     </div>
                 </div>
             <?php endif; ?>
@@ -440,6 +440,19 @@
         text.innerText = 'Authenticating...';
         icon.classList.add('hidden');
         spinner.classList.remove('hidden');
+    });
+
+    window.addEventListener('pageshow', function() {
+        const btn = document.getElementById('submitBtn');
+        const text = document.getElementById('btnText');
+        const icon = document.getElementById('btnIcon');
+        const spinner = document.getElementById('btnSpinner');
+        if (!btn) return;
+        btn.disabled = false;
+        btn.classList.remove('opacity-80', 'cursor-wait', 'scale-[0.98]');
+        if (text) text.innerText = 'Sign in';
+        if (icon) icon.classList.remove('hidden');
+        if (spinner) spinner.classList.add('hidden');
     });
 </script>
 </body>

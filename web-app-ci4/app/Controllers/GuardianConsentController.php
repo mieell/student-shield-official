@@ -157,7 +157,7 @@ class GuardianConsentController extends BaseController
                 'Email (Guardian Consent)',
                 (string) $recipientEmail,
                 'StudentShield: Guardian registration consent link emailed (consent URL redacted).',
-                ['state' => $emailSent ? 'Sent' : 'Failed']
+                ['accepted' => $emailSent, 'state' => $emailSent ? 'Sent' : 'Failed']
             );
             if ($emailSent) {
                 $this->logAudit('GUARDIAN_CONSENT_EMAIL_SENT', 'user', $id);

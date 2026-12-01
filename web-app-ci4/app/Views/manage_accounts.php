@@ -8,16 +8,25 @@
 <?= view('partials/ui_polish') ?>
 </head><body class="school-staff-page staff-layout role-workspace">
 <?= view('partials/staff_navigation', ['staffPage' => 'users', 'staffPageLabel' => 'System accounts']) ?>
+<?php
+$createOld = session()->getFlashdata('create_old');
+$createOld = is_array($createOld) ? $createOld : [];
+$createFormOpen = (bool) session()->getFlashdata('create_form_open');
+$createRole = isset($createOld['role']) && in_array((string) $createOld['role'], ['0', '1', '2', '3'], true)
+    ? (int) $createOld['role']
+    : 0;
+?>
 <main id="staffMain" class="staff-main role-main accounts-workspace">
-<header class="accounts-heading"><div class="workspace-title"><span class="workspace-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m20 0v-2a4 4 0 00-3-3.87M16 3a4 4 0 010 8"/><circle cx="9" cy="7" r="4"/></svg></span><div><h1>System accounts</h1><p>Manage accounts, roles and access.</p></div></div><button type="button" id="createAccountToggle" aria-controls="accountCreatePanel" aria-expanded="false" hidden>+ Create account</button></header>
-<?php foreach (['success', 'error'] as $key): if ($message = session()->getFlashdata($key)): ?><p role="status" class="role-notice"><?= esc($message) ?></p><?php endif; endforeach; ?>
-<details id="accountCreatePanel" class="role-panel account-create"><summary>Create an account</summary>
-<form method="post" action="<?= base_url('admin/users/create') ?>" class="account-fields">
+<header class="accounts-heading"><div class="workspace-title"><span class="workspace-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m20 0v-2a4 4 0 00-3-3.87M16 3a4 4 0 010 8"/><circle cx="9" cy="7" r="4"/></svg></span><div><h1>System accounts</h1><p>Manage accounts, roles and access.</p></div></div><button type="button" id="createAccountToggle" aria-controls="accountCreatePanel" aria-expanded="<?= $createFormOpen ? 'true' : 'false' ?>" hidden><?= $createFormOpen ? 'Close account form' : '+ Create account' ?></button></header>
+<?php foreach (['success', 'error'] as $key): if ($message = session()->getFlashdata($key)): ?><p role="<?= $key === 'error' ? 'alert' : 'status' ?>" class="role-notice role-notice--<?= $key ?>"><?= esc($message) ?></p><?php endif; endforeach; ?>
+<details id="accountCreatePanel" class="role-panel account-create"<?= $createFormOpen ? ' open' : '' ?>><summary>Create an account</summary>
+<form method="post" action="<?= base_url('admin/users/create') ?>" class="account-fields" data-create-account="1">
 <?= csrf_field() ?>
-<label>Account name<input name="name" required maxlength="255" autocomplete="off" placeholder="e.g. Guidance Counselor 1"></label>
-<label>Role<select name="role"><?php foreach (\App\Libraries\RoleAccess::NAMES as $value => $label): ?><option value="<?= $value ?>"><?= esc($label) ?></option><?php endforeach; ?></select></label>
+<label>Account name<input name="name" value="<?= esc((string) ($createOld['name'] ?? ''), 'attr') ?>" required maxlength="255" autocomplete="off" placeholder="e.g. Guidance Counselor 1"></label>
+<label>Role<select name="role"><?php foreach (\App\Libraries\RoleAccess::NAMES as $value => $label): ?><option value="<?= $value ?>" <?= $createRole === $value ? 'selected' : '' ?>><?= esc($label) ?></option><?php endforeach; ?></select></label>
 <label>Password<input name="passcode" type="password" data-password-toggle minlength="8" maxlength="72" required autocomplete="new-password" placeholder="8+ chars (upper, lower, number, symbol)"></label>
-<?= view('partials/account_contacts', ['contactAccount' => []]) ?>
+<?= view('partials/account_contacts', ['contactAccount' => $createOld + ['role' => $createRole]]) ?>
+<p class="account-form-error" role="alert" hidden></p>
 <p>New Student accounts remain pending until a Counselor approves them.</p>
 <button type="submit">Create account</button>
 </form></details>
@@ -67,6 +76,7 @@
 <label>Role<select name="role"><?php foreach (\App\Libraries\RoleAccess::NAMES as $value => $label): ?><option value="<?= $value ?>" <?= $role === $value ? 'selected' : '' ?>><?= esc($label) ?></option><?php endforeach; ?></select></label>
 <label>Reset password<input name="passcode" type="password" data-password-toggle minlength="8" maxlength="72" autocomplete="new-password" placeholder="Leave blank to keep (8+ chars, upper/lower/num/symbol)"></label>
 <?= view('partials/account_contacts', ['contactAccount' => $user]) ?>
+<p class="account-form-error" role="alert" hidden></p>
 <button type="submit">Save account</button></form>
 <?php if ($role === 0 && !empty($user['is_locked'])): ?>
 <form method="post" action="<?= base_url('admin/users/unlock/' . (int) $user['id']) ?>" class="account-unlock"><?= csrf_field() ?><button type="submit" class="secondary">Unlock reporting</button></form>

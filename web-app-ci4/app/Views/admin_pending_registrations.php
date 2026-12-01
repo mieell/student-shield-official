@@ -198,13 +198,13 @@
         <?php if (session()->getFlashdata('success')): ?>
             <div class="mb-6 bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-3 animate-slide-up">
                 <svg class="w-5 h-5 text-green-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <p class="text-green-800 font-semibold text-sm"><?= session()->getFlashdata('success') ?></p>
+                <p class="text-green-800 font-semibold text-sm"><?= esc(session()->getFlashdata('success')) ?></p>
             </div>
         <?php endif; ?>
         <?php if (session()->getFlashdata('error')): ?>
             <div class="mb-6 bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-3 animate-slide-up">
                 <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                <p class="text-red-800 font-semibold text-sm"><?= session()->getFlashdata('error') ?></p>
+                <p class="text-red-800 font-semibold text-sm"><?= esc(session()->getFlashdata('error')) ?></p>
             </div>
         <?php endif; ?>
 
@@ -306,7 +306,7 @@
                                     <div class="flex items-center gap-3">
                                         <div class="w-9 h-9 rounded-full bg-[#0B5E2E]/10 flex items-center justify-center flex-shrink-0">
                                             <span class="text-sm font-bold text-[#0B5E2E]">
-                                                <?= strtoupper(substr($student['name'], 0, 1)) ?>
+                                                <?= esc(strtoupper(mb_substr((string) ($student['name'] ?? ''), 0, 1))) ?>
                                             </span>
                                         </div>
                                         <span class="text-sm font-semibold text-gray-800"><?= esc($student['name']) ?></span>
@@ -489,7 +489,7 @@
                                                     <form method="post" action="<?= esc(site_url('admin/registrations/' . $uid . '/send-consent'), 'attr') ?>" class="pt-2.5 border-t border-[#edf2ed]">
                                                         <?= csrf_field() ?>
                                                         <input type="hidden" name="use_verified" value="1">
-                                                        <button type="submit" name="delivery" value="email" class="w-full secondary-consent-btn consent-action font-semibold" onclick="return confirm('Send the 72-hour guardian consent link to <?= esc(addslashes($student['parent_email'])) ?>? Any active SMS codes stay usable.')">Send consent link by Email</button>
+                                                        <button type="submit" name="delivery" value="email" data-confirm-email="<?= esc((string) $student['parent_email'], 'attr') ?>" class="w-full secondary-consent-btn consent-action font-semibold" onclick="return confirm('Send the 72-hour guardian consent link to ' + (this.dataset.confirmEmail || '') + '? Any active SMS codes stay usable.')">Send consent link by Email</button>
                                                         <p class="text-[11px] text-[#526b5b] mt-1.5 leading-relaxed">Emails a 72-hour consent link to <?= esc($student['parent_email']) ?> while keeping active SMS codes usable.</p>
                                                     </form>
                                                 <?php else:
@@ -549,14 +549,14 @@
                                     <?php if (!$canVerifyContact): ?>
                                     <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
                                         <?php if ($student['response'] === 'accepted'): ?>
-                                        <button type="button" onclick="handleAction('approve', <?= $uid ?>, '<?= esc(addslashes($student['name'])) ?>', this)" class="approve-btn inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-lg text-xs font-bold uppercase tracking-wide shadow-sm cursor-pointer">
+                                        <button type="button" data-student-name="<?= esc((string) ($student['name'] ?? ''), 'attr') ?>" onclick="handleAction('approve', <?= $uid ?>, this.dataset.studentName || '', this)" class="approve-btn inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-lg text-xs font-bold uppercase tracking-wide shadow-sm cursor-pointer">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                             </svg>
                                             <span>Approve</span>
                                         </button>
                                         <?php endif; ?>
-                                        <button type="button" onclick="handleAction('reject', <?= $uid ?>, '<?= esc(addslashes($student['name'])) ?>', this)" class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-lg text-xs font-semibold text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 transition-colors cursor-pointer">
+                                        <button type="button" data-student-name="<?= esc((string) ($student['name'] ?? ''), 'attr') ?>" onclick="handleAction('reject', <?= $uid ?>, this.dataset.studentName || '', this)" class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-lg text-xs font-semibold text-red-600 hover:text-red-800 hover:bg-red-50 border border-red-200 transition-colors cursor-pointer">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                             </svg>
@@ -709,9 +709,13 @@
     <script>
         const registrationStatus = document.getElementById('registrationStatus');
         registrationStatus?.addEventListener('change', () => registrationStatus.form.requestSubmit());
+        const APPROVE_STUDENT_BASE_URL = <?= json_encode(rtrim(base_url('admin/approve-student'), '/')) ?>;
+        const REJECT_STUDENT_BASE_URL = <?= json_encode(rtrim(base_url('admin/reject-student'), '/')) ?>;
+
         function showToast(message, isSuccess = true) {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
+            toast.setAttribute('role', isSuccess ? 'status' : 'alert');
             toast.className = `px-5 py-3 rounded-xl shadow-lg border text-sm font-semibold flex items-center gap-2 transform transition-all duration-300 pointer-events-auto ${
                 isSuccess 
                     ? 'bg-green-50 text-green-800 border-green-200' 
@@ -721,8 +725,10 @@
                 <svg class="w-5 h-5 flex-shrink-0 ${isSuccess ? 'text-green-600' : 'text-red-600'}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${isSuccess ? 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' : 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'}" />
                 </svg>
-                <span>${message}</span>
             `;
+            const textSpan = document.createElement('span');
+            textSpan.textContent = String(message ?? '');
+            toast.appendChild(textSpan);
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
@@ -733,7 +739,7 @@
 
         async function handleAction(action, userId, studentName, btn) {
             const isApprove = (action === 'approve');
-            const endpoint = isApprove ? `/admin/approve-student/${userId}` : `/admin/reject-student/${userId}`;
+            const endpoint = `${isApprove ? APPROVE_STUDENT_BASE_URL : REJECT_STUDENT_BASE_URL}/${encodeURIComponent(userId)}`;
             
             // Visual loading state on button
             const originalHtml = btn.innerHTML;
@@ -750,7 +756,17 @@
                     }
                 });
 
-                const data = await response.json();
+                let data = {};
+                try {
+                    data = await response.json();
+                } catch (_) {
+                    data = {};
+                }
+
+                if (data.csrf) {
+                    const meta = document.querySelector('meta[name="csrf-token"]');
+                    if (meta) meta.content = data.csrf;
+                }
 
                 if (response.ok && data.status === 'success') {
                     showToast(isApprove ? `Account for "${studentName}" approved!` : `Registration for "${studentName}" rejected.`, true);
@@ -777,8 +793,9 @@
                 }
             } catch (err) {
                 console.error('Fetch error:', err);
-                // Fallback: direct browser navigation if fetch is blocked
-                window.location.href = endpoint;
+                showToast('Action could not be completed. Please check your connection and try again.', false);
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
             }
         }
 

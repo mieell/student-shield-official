@@ -65,7 +65,6 @@ class VentController extends BaseController
             }
             return redirect()->back()->with('error', "Security Cooldown: Please wait {$waitTime} seconds before submitting again.");
         }
-        session()->set('last_vent_time', time());
 
         if ($text === '') {
             if ($this->request->isAJAX()) {
@@ -195,6 +194,7 @@ class VentController extends BaseController
 
         $db->table('vent_logs')->insert($insertData);
         $ventId = (int) $db->insertID();
+        session()->set('last_vent_time', time());
         $this->logAudit('CREATE_VENT', 'vent', $ventId);
         // Keep provenance separate from model-performance evaluation and student-facing responses.
         $this->logAudit('VENT_ANALYSIS_' . strtoupper($assessment['source']), 'vent', $ventId);
@@ -284,8 +284,13 @@ class VentController extends BaseController
         $oneHourAgo = strtotime('-1 hour');
 
         foreach ($alerts as $alert) {
-            if (isset($alert['accepted']) && !$alert['accepted']) continue;
-            if ($alert['recipient'] === $recipient) {
+            if (!in_array((string) ($alert['type'] ?? ''), ['SMS (Gateway)', 'Email'], true)) {
+                continue;
+            }
+            if (($alert['accepted'] ?? false) !== true) {
+                continue;
+            }
+            if (($alert['recipient'] ?? '') === $recipient) {
                 $alertTs = \App\Libraries\ManilaTime::unix((string) ($alert['timestamp'] ?? ''));
                 if ($alertTs !== null && $alertTs > $oneHourAgo) {
                     return true;

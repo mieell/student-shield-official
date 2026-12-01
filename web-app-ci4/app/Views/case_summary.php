@@ -243,9 +243,10 @@
                         <span id="stInitials">ST</span>
                     </div>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
+                        <h2 class="text-2xl md:text-3xl font-heading font-bold flex flex-wrap items-center gap-3">
                             <span id="stName">Name</span>
                             <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">LOW RISK</span>
+                            <span id="stReportingLockedBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/25 text-amber-100 border border-amber-300/40">Reporting Locked</span>
                         </h2>
                         <div class="flex flex-wrap gap-x-6 gap-y-2 mt-2 text-white/80 text-sm font-medium">
                             <span class="flex items-center gap-1.5">ID: <strong id="stId" class="text-white"></strong></span>
@@ -259,6 +260,9 @@
                 <div class="bg-white/10 backdrop-blur border border-white/15 p-4 rounded-xl flex items-center gap-4 self-stretch md:self-auto">
                     <div class="flex flex-col gap-2">
                         <a href="<?= base_url('admin/incidents') ?>" class="no-print bg-white text-emerald-900 font-bold px-3 py-2 rounded-lg text-xs">Review incident reports</a>
+                        <button type="button" id="btnUnlockReporting" onclick="unlockStudentReporting()" class="hidden no-print bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold px-3 py-2 rounded-lg text-xs transition shadow-sm">
+                            Unlock incident reporting
+                        </button>
                         <!-- Student Pending Request Badge -->
                         <div id="pendingRequestBadge" class="hidden no-print bg-yellow-400/20 border border-yellow-400/50 text-yellow-300 text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 animate-pulse">
                             <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
@@ -282,6 +286,9 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Guardian safety banner (shown on screen and print when registered guardian is marked unsafe) -->
+            <div id="stGuardianSafetyNote" class="hidden bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-4 py-3 text-sm font-semibold"></div>
 
             <!-- Parent Contacts mini-info block -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -547,8 +554,58 @@
         const studentId = <?= $studentId ?>;
         const apiBaseUrl = "<?= esc(base_url('admin/api/case-summary'), 'js') ?>";
         const formBaseUrl = "<?= esc(base_url('admin/case-summary'), 'js') ?>";
+        const studentsBaseUrl = "<?= esc(base_url('admin/students'), 'js') ?>";
         let wellnessChart = null;
         let emotionChart = null;
+        let caseCsrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        async function unlockStudentReporting() {
+            const btn = document.getElementById('btnUnlockReporting');
+            if (!btn || btn.disabled) return;
+            btn.disabled = true;
+            const prevLabel = btn.textContent;
+            btn.textContent = 'Unlocking...';
+            try {
+                const body = new FormData();
+                body.set('locked', '0');
+                const res = await fetch(`${studentsBaseUrl}/${studentId}/reporting-lock`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': caseCsrfToken || (document.querySelector('meta[name="csrf-token"]')?.content || '')
+                    },
+                    body
+                });
+                const data = await res.json();
+                if (data.csrf) {
+                    caseCsrfToken = data.csrf;
+                    const meta = document.querySelector('meta[name="csrf-token"]');
+                    if (meta) meta.setAttribute('content', data.csrf);
+                }
+                if (res.ok && data.status === 'success') {
+                    document.getElementById('stReportingLockedBadge')?.classList.add('hidden');
+                    btn.classList.add('hidden');
+                    showCaseToast(data.message || 'Incident reporting access restored.', 'success');
+                } else {
+                    showCaseToast(data.error || data.message || 'Could not unlock incident reporting.', 'error');
+                }
+            } catch (err) {
+                showCaseToast('Could not unlock incident reporting. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = prevLabel;
+            }
+        }
 
         function showCaseToast(message, type = 'info') {
             const existing = document.getElementById('caseToastBanner');
@@ -632,14 +689,33 @@
                     document.getElementById('report-content').classList.remove('hidden');
 
                     const u = data.student;
+                    if (data.csrf) {
+                        caseCsrfToken = data.csrf;
+                        const meta = document.querySelector('meta[name="csrf-token"]');
+                        if (meta) meta.setAttribute('content', data.csrf);
+                    }
                     
                     // Profile info
                     document.getElementById('stName').innerText = u.name;
                     document.getElementById('stId').innerText = u.student_id || 'N/A';
                     document.getElementById('stSection').innerText = `${u.grade_level || 'Grade N/A'} - ${u.section || 'Unassigned'}`;
                     document.getElementById('stAdviser').innerText = u.adviser_name || 'None Assigned';
-                    document.getElementById('stParentEmail').innerText = u.parent_email || 'N/A';
-                    document.getElementById('stParentPhone').innerText = u.parent_phone || 'N/A';
+                    document.getElementById('stParentEmail').innerText = u.parent_email || (u.guardian_unsafe ? 'Redacted (unsafe guardian)' : 'N/A');
+                    document.getElementById('stParentPhone').innerText = u.parent_phone || (u.guardian_unsafe ? 'Redacted (unsafe guardian)' : 'N/A');
+
+                    const safetyNoteEl = document.getElementById('stGuardianSafetyNote');
+                    if (safetyNoteEl) {
+                        if (u.guardian_unsafe) {
+                            safetyNoteEl.textContent = data.guardian_route_note || 'Registered guardian is marked unsafe. Use only the school-approved alternate contact or arrange safe school outreach.';
+                            safetyNoteEl.classList.remove('hidden');
+                        } else {
+                            safetyNoteEl.classList.add('hidden');
+                        }
+                    }
+
+                    const isLocked = Number(u.is_locked) === 1;
+                    document.getElementById('stReportingLockedBadge')?.classList.toggle('hidden', !isLocked);
+                    document.getElementById('btnUnlockReporting')?.classList.toggle('hidden', !isLocked);
 
                     // Initials
                     const names = u.name.split(' ');
@@ -846,9 +922,11 @@
                 const dateStr = formatPHDate(r.created_at, {month: 'short', day: 'numeric', year: 'numeric'}, 'en-US');
                 
                 let statusBadge = '';
-                let reviewerInfo = r.reviewed_by_name ? `<span class="text-[9px] text-gray-500 font-normal leading-tight mt-0.5">by ${r.reviewed_by_name}</span>` : '';
+                let reviewerInfo = r.reviewed_by_name ? `<span class="text-[9px] text-gray-500 font-normal leading-tight mt-0.5">by ${escapeHtml(r.reviewed_by_name)}</span>` : '';
 
-                if (r.status === 'verified') {
+                if (r.status === 'resolved' || r.status === 'Resolved') {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold border border-emerald-200 flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Closed / Resolved</div>${reviewerInfo}</span>`;
+                } else if (r.status === 'verified') {
                     statusBadge = `<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-800 font-bold border border-green-200 flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Verified True</div>${reviewerInfo}</span>`;
                 } else if (r.status === 'rejected_fake') {
                     statusBadge = `<span class="px-2.5 py-1 rounded-md bg-red-100 text-red-800 font-bold border border-red-200 flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>False Report</div>${reviewerInfo}</span>`;
@@ -858,11 +936,11 @@
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-gray-50/50 transition-colors">
-                        <td class="py-3.5 px-2.5 sm:px-3 font-semibold text-emerald-950 whitespace-nowrap">#${r.id}</td>
-                        <td class="py-3.5 px-2.5 sm:px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${roleBadge}">${role}</span></td>
-                        <td class="py-3.5 px-2.5 sm:px-3 max-w-[220px] sm:max-w-xs truncate">${r.incident_details}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 font-semibold text-emerald-950 whitespace-nowrap">#${escapeHtml(r.id)}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${roleBadge}">${escapeHtml(role)}</span></td>
+                        <td class="py-3.5 px-2.5 sm:px-3 max-w-[220px] sm:max-w-xs truncate">${escapeHtml(r.incident_details || '')}</td>
                         <td class="py-3.5 px-2.5 sm:px-3 text-xs whitespace-nowrap">${statusBadge}</td>
-                        <td class="py-3.5 px-2.5 sm:px-3 text-gray-400 whitespace-nowrap">${dateStr}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 text-gray-400 whitespace-nowrap">${escapeHtml(dateStr)}</td>
                     </tr>
                 `;
             });
@@ -889,11 +967,11 @@
                 const statusColor = n.sent_status === 'sent' || n.sent_status === 'delivered' || n.sent_status === 'success' ? 'text-emerald-600' : 'text-amber-500';
                 tbody.innerHTML += `
                     <tr class="hover:bg-gray-50/50 transition-colors">
-                        <td class="py-3.5 px-2.5 sm:px-3 font-semibold text-emerald-950 whitespace-nowrap">${n.alert_type || 'Critical Warning'}</td>
-                        <td class="py-3.5 px-2.5 sm:px-3 font-medium whitespace-nowrap">${n.type}</td>
-                        <td class="py-3.5 px-2.5 sm:px-3 text-gray-500 font-mono text-xs">${n.recipient}</td>
-                        <td class="py-3.5 px-2.5 sm:px-3 whitespace-nowrap"><span class="flex items-center gap-1.5 ${statusColor} font-bold text-xs uppercase">• ${n.sent_status}</span></td>
-                        <td class="py-3.5 px-2.5 sm:px-3 text-gray-400 whitespace-nowrap">${dateStr}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 font-semibold text-emerald-950 whitespace-nowrap">${escapeHtml(n.alert_type || 'Critical Warning')}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 font-medium whitespace-nowrap">${escapeHtml(n.type)}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 text-gray-500 font-mono text-xs">${escapeHtml(n.recipient || 'N/A')}</td>
+                        <td class="py-3.5 px-2.5 sm:px-3 whitespace-nowrap"><span class="flex items-center gap-1.5 ${statusColor} font-bold text-xs uppercase">• ${escapeHtml(n.sent_status || 'pending')}</span></td>
+                        <td class="py-3.5 px-2.5 sm:px-3 text-gray-400 whitespace-nowrap">${escapeHtml(dateStr)}</td>
                     </tr>
                 `;
             });
@@ -940,11 +1018,11 @@
                         </span>
                         <div>
                             <div class="flex flex-wrap justify-between items-baseline gap-2">
-                                <h4 class="font-bold text-sm text-emerald-950 font-heading">${item.title}</h4>
-                                <span class="text-xs text-gray-400 font-medium">${dateStr}</span>
+                                <h4 class="font-bold text-sm text-emerald-950 font-heading">${escapeHtml(item.title || '')}</h4>
+                                <span class="text-xs text-gray-400 font-medium">${escapeHtml(dateStr)}</span>
                             </div>
-                            <p class="text-xs text-gray-600 mt-1 leading-relaxed">${item.description}</p>
-                            ${item.counselor ? `<span class="text-[9px] font-bold text-emerald-700 uppercase tracking-wide block mt-1">Logged by: ${item.counselor}</span>` : ''}
+                            <p class="text-xs text-gray-600 mt-1 leading-relaxed">${escapeHtml(item.description || '')}</p>
+                            ${item.counselor ? `<span class="text-[9px] font-bold text-emerald-700 uppercase tracking-wide block mt-1">Logged by: ${escapeHtml(item.counselor)}</span>` : ''}
                         </div>
                     </div>
                 `;
@@ -976,17 +1054,17 @@
                         <div class="flex justify-between items-start">
                             <div>
                                 <span class="text-[9px] uppercase font-bold tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                                    ${typeLabels[n.note_type] || 'Note'}
+                                    ${escapeHtml(typeLabels[n.note_type] || 'Note')}
                                 </span>
                                 <h4 class="font-bold text-xs text-gray-400 mt-1.5">
-                                    Logged by ${n.counselor_name || 'System Counselor'} on ${dateStr}
+                                    Logged by ${escapeHtml(n.counselor_name || 'System Counselor')} on ${escapeHtml(dateStr)}
                                 </h4>
                             </div>
-                            <button onclick="deleteNote(${n.id})" class="no-print opacity-0 group-hover:opacity-100 p-1 text-red-500 hover:bg-red-50 rounded transition-opacity" title="Delete Note">
+                            <button type="button" onclick="deleteNote(${Number(n.id)})" class="no-print sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 p-1 text-red-500 hover:bg-red-50 rounded transition-opacity" title="Delete Note" aria-label="Delete Note">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                             </button>
                         </div>
-                        <p class="text-sm text-gray-700 mt-3 whitespace-pre-line leading-relaxed">${n.content}</p>
+                        <p class="text-sm text-gray-700 mt-3 whitespace-pre-line leading-relaxed">${escapeHtml(n.content || '')}</p>
                     </div>
                 `;
             });
@@ -1026,10 +1104,10 @@
                 const dateStr = h.created_at ? formatPHDate(h.created_at, {month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}, 'en-US') : 'N/A';
                 tbody.innerHTML += `
                     <tr class="hover:bg-gray-50/50 transition-colors">
-                        <td class="py-3.5"><span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border ${statusBadges[h.status]}">${cleanStatus[h.status] || h.status}</span></td>
-                        <td class="py-3.5 text-xs text-gray-600 max-w-sm whitespace-pre-line">${h.remarks || 'No remarks provided'}</td>
-                        <td class="py-3.5 font-medium text-xs text-emerald-950">${h.changed_by_name || 'System'}</td>
-                        <td class="py-3.5 text-gray-400 text-xs">${dateStr}</td>
+                        <td class="py-3.5"><span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border ${statusBadges[h.status] || 'bg-gray-100 text-gray-700 border-gray-300'}">${escapeHtml(cleanStatus[h.status] || h.status || 'Unknown')}</span></td>
+                        <td class="py-3.5 text-xs text-gray-600 max-w-sm whitespace-pre-line">${escapeHtml(h.remarks || 'No remarks provided')}</td>
+                        <td class="py-3.5 font-medium text-xs text-emerald-950">${escapeHtml(h.changed_by_name || 'System')}</td>
+                        <td class="py-3.5 text-gray-400 text-xs">${escapeHtml(dateStr)}</td>
                     </tr>
                 `;
             });

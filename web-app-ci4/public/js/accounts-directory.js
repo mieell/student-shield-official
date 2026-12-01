@@ -13,13 +13,42 @@
     let matches = rows;
     const pageSize = 10;
 
+    function normalizePhPhone(raw) {
+        const clean = String(raw || '').trim().replace(/[\s()\-.\u00A0\u200B-\u200F\u2010-\u2015\u2212]+/g, '');
+        if (clean.startsWith('09')) return '+63' + clean.slice(1);
+        if (clean.startsWith('639')) return '+' + clean;
+        return clean;
+    }
+
+    function isValidPhPhone(raw) {
+        return /^\+639\d{9}$/.test(normalizePhPhone(raw));
+    }
+
+    function isStrongPassword(pw) {
+        return pw.length >= 8 && pw.length <= 72
+            && /[A-Z]/.test(pw) && /[a-z]/.test(pw)
+            && /[0-9]/.test(pw) && /[\W_]/.test(pw);
+    }
+
     workspace.querySelectorAll('.account-fields').forEach(form => {
         const accountRole = form.querySelector('select[name="role"]');
         if (!accountRole) return;
+        const isCreateForm = form.dataset.createAccount === '1';
+        const errorBox = form.querySelector('.account-form-error');
         const contactFields = [...form.querySelectorAll('[data-account-contact]')];
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.dataset.defaultLabel = submitBtn.textContent;
+
+        function showFormError(message) {
+            if (!errorBox) return;
+            errorBox.textContent = message || '';
+            errorBox.hidden = !message;
+        }
+
         function contactValue(label) {
             const input = label.querySelector('[data-contact-value]');
             if (label.querySelector('[data-contact-removal]')?.value === '1') return '';
+            if (isCreateForm) return input.value.trim();
             return input.value.trim() || input.defaultValue.trim();
         }
         function updateContactFields() {
@@ -29,7 +58,7 @@
                 label.querySelectorAll('input, button').forEach(control => { control.disabled = label.hidden; });
                 const input = label.querySelector('[data-contact-value]');
                 input.setCustomValidity('');
-                input.required = !label.hidden && input.name === 'email' && input.defaultValue === '';
+                input.required = !label.hidden && input.name === 'email' && (isCreateForm || input.defaultValue === '');
                 label.querySelector('[data-contact-status]').hidden = contactValue(label) === '';
             });
             const phone = form.querySelector('[name=parent_phone]');
@@ -46,52 +75,90 @@
             const removal = label.querySelector('[data-contact-removal]');
             const button = label.querySelector('[data-remove-contact]');
             const removeLabel = button?.textContent;
-            input.addEventListener('input', () => {
+            const handleContactChange = () => {
                 if (removal && input.value.trim()) {
                     removal.value = '0';
                     button.textContent = removeLabel;
                 }
+                showFormError('');
                 updateContactFields();
-            });
+            };
+            input.addEventListener('input', handleContactChange);
+            input.addEventListener('change', handleContactChange);
+            input.addEventListener('blur', handleContactChange);
             button?.addEventListener('click', () => {
                 const removing = removal.value !== '1';
                 removal.value = removing ? '1' : '0';
                 input.value = removing ? '' : input.defaultValue;
                 button.textContent = removing ? 'Keep saved contact' : removeLabel;
+                showFormError('');
                 updateContactFields();
             });
         });
+        const passwordInput = form.querySelector('input[name="passcode"]');
+        passwordInput?.addEventListener('input', () => {
+            passwordInput.setCustomValidity('');
+            showFormError('');
+        });
         form.addEventListener('submit', event => {
+            if (submitBtn && submitBtn.disabled) {
+                event.preventDefault();
+                return;
+            }
+            showFormError('');
             updateContactFields();
+
+            const pw = passwordInput ? passwordInput.value : '';
+            if ((isCreateForm || pw !== '') && !isStrongPassword(pw)) {
+                event.preventDefault();
+                showFormError('Password must be 8–72 characters with at least one uppercase letter, lowercase letter, number, and special character.');
+                passwordInput?.focus();
+                return;
+            }
+
+            const activePhoneInput = form.querySelector(accountRole.value === '0' ? '[name="parent_phone"]' : '[name="phone"]');
+            const activePhoneVal = activePhoneInput ? activePhoneInput.value.trim() : '';
+            const unchangedStaffPhone = !isCreateForm && accountRole.value !== '0'
+                && activePhoneInput && activePhoneVal !== '' && activePhoneVal === activePhoneInput.defaultValue.trim();
+            if (activePhoneInput && !activePhoneInput.disabled && activePhoneVal !== '' && !unchangedStaffPhone && !isValidPhPhone(activePhoneVal)) {
+                event.preventDefault();
+                showFormError('Enter a Philippine mobile number such as 09123456789 or +639123456789, or leave it blank.');
+                activePhoneInput.focus();
+                return;
+            }
+
             if (!form.reportValidity()) {
                 event.preventDefault();
                 return;
             }
-            const changes = contactFields.filter(label => !label.hidden).flatMap(label => {
-                const input = label.querySelector('[data-contact-value]');
-                const value = contactValue(label);
-                if (value === input.defaultValue.trim()) return [];
-                const name = label.querySelector('[data-contact-label]').textContent;
-                return [value ? `${name}: ${value}` : `${name} will be removed`];
-            });
-            const name = form.querySelector('[name=name]')?.value || form.dataset.accountName || 'this account';
-            if (changes.length && !window.confirm(`Confirm contact details for ${name}\n\n${changes.join('\n')}\n\nSave these changes?`)) {
-                event.preventDefault();
-                return;
+
+            if (!isCreateForm) {
+                const removals = contactFields.filter(label => !label.hidden && label.querySelector('[data-contact-removal]')?.value === '1')
+                    .map(label => `${label.querySelector('[data-contact-label]').textContent} will be removed`);
+                const name = form.querySelector('[name=name]')?.value || form.dataset.accountName || 'this account';
+                if (removals.length && typeof window.confirm === 'function'
+                    && !window.confirm(`Confirm contact removal for ${name}\n\n${removals.join('\n')}\n\nSave these changes?`)) {
+                    event.preventDefault();
+                    return;
+                }
             }
-            const submitBtn = form.querySelector('button[type="submit"]');
-            if (submitBtn && !submitBtn.disabled) {
+
+            if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Saving...';
             }
         });
-        accountRole.addEventListener('change', updateContactFields);
+        accountRole.addEventListener('change', () => {
+            showFormError('');
+            updateContactFields();
+        });
         updateContactFields();
     });
 
     workspace.querySelectorAll('.account-access, .account-unlock').forEach(form => {
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) btn.dataset.defaultLabel = btn.textContent;
         form.addEventListener('submit', event => {
-            const btn = form.querySelector('button[type="submit"]');
             if (!btn) return;
             if (btn.disabled) {
                 event.preventDefault();
@@ -99,6 +166,13 @@
             }
             btn.disabled = true;
             btn.textContent = 'Updating...';
+        });
+    });
+
+    window.addEventListener('pageshow', () => {
+        workspace.querySelectorAll('.account-fields button[type="submit"], .account-access button[type="submit"], .account-unlock button[type="submit"]').forEach(btn => {
+            btn.disabled = false;
+            if (btn.dataset.defaultLabel) btn.textContent = btn.dataset.defaultLabel;
         });
     });
 

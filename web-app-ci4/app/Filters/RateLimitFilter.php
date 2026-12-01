@@ -132,7 +132,7 @@ class RateLimitFilter implements FilterInterface
             $ip = $request->getIPAddress();
             $uriPath = trim($request->getUri()->getPath(), '/');
 
-            if (str_starts_with($uriPath, 'guardian-consent') && $response->getStatusCode() === 200) {
+            if (strtolower($request->getMethod()) === 'post' && str_starts_with($uriPath, 'guardian-consent') && $response->getStatusCode() === 200) {
                 $consentFile = self::STORAGE_DIR . md5($ip . '_guardian_consent') . '.json';
                 if (file_exists($consentFile)) {
                     @unlink($consentFile);

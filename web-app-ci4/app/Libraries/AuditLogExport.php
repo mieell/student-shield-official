@@ -19,6 +19,7 @@ final class AuditLogExport
         'GUARDIAN_CONSENT_LINK_GENERATED',
         'GUARDIAN_CONSENT_EMAIL_SENT',
         'AUTO_LOCK_ACCOUNT',
+        'UNLOCK_ACCOUNT',
     ];
 
     /**
