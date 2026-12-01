@@ -126,6 +126,36 @@ $pageDescriptions = [
             border-color: #cddacd;
         }
 
+        #reportingRestrictionsButton {
+            anchor-name: --reporting-restrictions;
+        }
+
+        #reportingRestrictions {
+            position: fixed;
+            inset: 1rem 1rem auto auto;
+            margin: 0;
+            width: min(28rem, calc(100vw - 3rem));
+            max-height: min(24rem, calc(100dvh - 2rem));
+            overflow-y: auto;
+        }
+
+        @supports (position-area: bottom span-left) {
+            #reportingRestrictions {
+                position-anchor: --reporting-restrictions;
+                position-area: bottom span-left;
+                position-try-fallbacks: flip-block;
+                inset: auto;
+                margin-block: .375rem;
+            }
+        }
+
+        @supports not selector(:popover-open) {
+            #section-incidents { overflow: visible; }
+            #section-incidents > .section-header { position: relative; }
+            #reportingRestrictions { display: none; position: absolute; inset: 100% 1rem auto auto; z-index: 60; }
+            #reportingRestrictions.is-open { display: block; }
+        }
+
         .section-header {
             background: #ffffff;
             color: #235D3A;
@@ -730,7 +760,7 @@ $pageDescriptions = [
         <?php if ($dashboardPage === 'incidents'): ?>
         <div id="section-incidents" class="dashboard-card overflow-hidden animate-slide-up flex flex-col"
             style="animation-delay: 0.3s">
-            <div class="section-header flex justify-between items-center sm:flex-row flex-col gap-4">
+            <div class="section-header flex flex-wrap items-center justify-between gap-3">
                 <h2 class="text-lg font-bold flex items-center gap-3">
                     <svg class="h-5 w-5 text-[#E04B3F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -738,37 +768,35 @@ $pageDescriptions = [
                     </svg>
                     Bullying Incident Reports
                 </h2>
-                <div class="flex items-center gap-4">
-                </div>
+                <button id="reportingRestrictionsButton" type="button" popovertarget="reportingRestrictions"
+                    class="ml-auto inline-flex items-center gap-2 min-h-[44px] rounded-lg border border-[#235D3A]/30 px-3 text-sm font-semibold text-[#235D3A] hover:bg-emerald-50">
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="11" width="14" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 1 1 8 0v4" />
+                    </svg>
+                    <span>Reporting restrictions<span id="reportingRestrictionsCount"></span></span>
+                </button>
+                <section id="reportingRestrictions" popover tabindex="-1" aria-labelledby="reportingRestrictionsTitle"
+                    class="rounded-xl border border-[#235D3A]/20 bg-white px-4 py-3 text-gray-900 shadow-lg">
+                    <h3 id="reportingRestrictionsTitle" class="text-sm font-bold">Reporting restrictions</h3>
+                    <p class="mt-1 text-xs text-gray-600">Restore reporting after Guidance Office follow-up. Students can still use Safe Space.</p>
+                    <p id="reportingRestrictionsStatus" class="mt-3 text-sm text-gray-600" role="status">Loading restricted students…</p>
+                    <ul id="restrictedStudentsList" class="mt-3 divide-y divide-gray-100"></ul>
+                    <template id="restrictedStudentTemplate">
+                        <li class="flex flex-wrap items-center justify-between gap-3 py-2">
+                            <div class="min-w-0">
+                                <button type="button" data-student-name class="block break-words text-left text-sm font-semibold text-[#235D3A] hover:underline"></button>
+                                <span data-strike-count class="block text-xs text-gray-600"></span>
+                            </div>
+                            <form method="post">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="locked" value="0">
+                                <button type="submit" class="min-h-[40px] rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-900 hover:bg-emerald-100">Restore reporting</button>
+                            </form>
+                        </li>
+                    </template>
+                </section>
             </div>
-
-            <?php if (!empty($locked_reporters)): ?>
-            <div id="lockedReportersPanel" class="px-6 py-4 bg-red-50/80 border-b border-red-200 flex flex-col gap-3" role="region" aria-label="Reporting-locked student accounts">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h3 class="text-sm font-bold text-red-900">Reporting-locked student accounts (<?= count($locked_reporters) ?>)</h3>
-                        <p class="text-xs text-red-800/80">These students cannot submit bullying reports after repeated false-report strikes. Restore access once guidance follow-up is complete.</p>
-                    </div>
-                </div>
-                <div class="flex flex-wrap gap-2.5">
-                    <?php foreach ($locked_reporters as $lockedStudent): ?>
-                    <div class="flex flex-wrap items-center gap-2.5 bg-white border border-red-200 rounded-xl px-3.5 py-2 shadow-sm">
-                        <button type="button" onclick="openStudentProfile(<?= (int) $lockedStudent['id'] ?>)" class="text-left group">
-                            <span class="text-xs font-bold text-gray-900 group-hover:text-primary group-hover:underline block"><?= esc($lockedStudent['name'] ?? ('Student #' . (int) $lockedStudent['id'])) ?></span>
-                            <span class="text-[11px] text-red-700 font-medium block"><?= (int) ($lockedStudent['strike_count'] ?? 0) ?>/3 active false-report strikes</span>
-                        </button>
-                        <form action="<?= base_url('admin/students/' . (int) $lockedStudent['id'] . '/reporting-lock') ?>" method="POST" class="inline">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="locked" value="0">
-                            <button type="submit" onclick="return confirm('Restore bullying incident reporting access for this student?');" class="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition-colors min-h-[36px]">
-                                Unlock reporting
-                            </button>
-                        </form>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <?php endif; ?>
 
             <div class="overflow-x-auto custom-scrollbar flex flex-col">
                 <div
@@ -1680,15 +1708,112 @@ $pageDescriptions = [
         const INCIDENTS_API_URL = "<?= base_url('admin/api/incidents') ?>";
         let previousIncidentsDataString = "";
 
+        const restrictionsButton = document.getElementById('reportingRestrictionsButton');
+        const restrictionsPanel = document.getElementById('reportingRestrictions');
+        const restrictionsStatus = document.getElementById('reportingRestrictionsStatus');
+        const restrictedStudentsList = document.getElementById('restrictedStudentsList');
+        let previousRestrictionsDataString = "";
+        const nativeRestrictionsPopover = typeof restrictionsPanel?.showPopover === 'function';
+
+        function closeReportingRestrictions() {
+            if (nativeRestrictionsPopover) {
+                restrictionsPanel.hidePopover();
+            } else {
+                restrictionsPanel.classList.remove('is-open');
+                restrictionsButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        if (restrictionsPanel && !nativeRestrictionsPopover) {
+            restrictionsButton.setAttribute('aria-controls', restrictionsPanel.id);
+            restrictionsButton.setAttribute('aria-expanded', 'false');
+            restrictionsButton.addEventListener('click', () => {
+                const opened = restrictionsPanel.classList.toggle('is-open');
+                restrictionsButton.setAttribute('aria-expanded', String(opened));
+            });
+            document.addEventListener('click', event => {
+                if (!event.target.closest('#reportingRestrictions, #reportingRestrictionsButton, [data-restriction-shortcut]')) {
+                    closeReportingRestrictions();
+                }
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && restrictionsPanel.classList.contains('is-open')) {
+                    closeReportingRestrictions();
+                    restrictionsButton.focus();
+                }
+            });
+        }
+
+        function renderReportingRestrictions(students) {
+            const snapshot = JSON.stringify(students);
+            if (snapshot === previousRestrictionsDataString) return;
+            previousRestrictionsDataString = snapshot;
+
+            restrictionsStatus.textContent = students.length ? '' : 'No students have restricted reporting.';
+            restrictionsStatus.hidden = students.length > 0;
+            restrictedStudentsList.hidden = students.length === 0;
+            document.getElementById('reportingRestrictionsCount').textContent = ' (' + students.length + ')';
+            const template = document.getElementById('restrictedStudentTemplate');
+            const focusedRow = document.activeElement.closest('[data-restricted-student]');
+            const focusedId = focusedRow?.dataset.restrictedStudent;
+            const focusedOnRestore = document.activeElement.type === 'submit';
+            restrictedStudentsList.replaceChildren(...students.map(student => {
+                const id = Number(student.id);
+                const row = template.content.firstElementChild.cloneNode(true);
+                const name = student.name || 'Student #' + id;
+                const strikes = Number(student.strike_count);
+                row.dataset.restrictedStudent = id;
+                const nameButton = row.querySelector('[data-student-name]');
+                nameButton.textContent = name;
+                nameButton.addEventListener('click', () => {
+                    closeReportingRestrictions();
+                    openStudentProfile(id);
+                });
+                row.querySelector('[data-strike-count]').textContent =
+                    strikes + (strikes === 1 ? ' active false-report strike' : ' active false-report strikes');
+                const form = row.querySelector('form');
+                form.action = "<?= base_url('admin/students/') ?>" + id + '/reporting-lock';
+                form.addEventListener('submit', event => {
+                    if (!window.confirm('Restore bullying report access for ' + name + '? This allows the student to submit bullying reports again.')) {
+                        event.preventDefault();
+                    }
+                });
+                return row;
+            }));
+            if (focusedId) {
+                const row = restrictedStudentsList.querySelector('[data-restricted-student="' + focusedId + '"]');
+                const focusTarget = row?.querySelector(focusedOnRestore ? 'button[type="submit"]' : '[data-student-name]');
+                (focusTarget || restrictionsButton).focus({ preventScroll: true });
+            }
+        }
+
+        document.getElementById('incidentsTableBody')?.addEventListener('click', event => {
+            const shortcut = event.target.closest('[data-restriction-shortcut]');
+            if (!shortcut) return;
+
+            restrictionsButton.scrollIntoView({ block: 'nearest' });
+            if (nativeRestrictionsPopover) {
+                restrictionsPanel.showPopover({ source: shortcut });
+            } else {
+                restrictionsPanel.classList.add('is-open');
+                restrictionsButton.setAttribute('aria-expanded', 'true');
+            }
+            const row = restrictedStudentsList.querySelector('[data-restricted-student="' + shortcut.dataset.restrictionShortcut + '"]');
+            (row?.querySelector('[data-student-name]') || restrictionsPanel).focus();
+        });
+
         function fetchLiveIncidents() {
             if (!document.getElementById('incidentsTableBody')) return;
             const requestVersion = ++incidentsRequestVersion;
             const archived = showArchivedIncidents;
             $.ajax({
-                url: INCIDENTS_API_URL + (archived ? "?archived=1" : ""),
+                url: INCIDENTS_API_URL,
+                data: { archived: archived ? '1' : '0', include_reporting_restrictions: '1' },
                 dataType: 'json',
-                success: function (data) {
+                success: function (feed) {
                     if (requestVersion !== incidentsRequestVersion || archived !== showArchivedIncidents) return;
+                    renderReportingRestrictions(feed.restricted_students);
+                    const data = feed.incidents;
                     let currentDataString = JSON.stringify(data);
                     if (currentDataString === previousIncidentsDataString) return;
                     previousIncidentsDataString = currentDataString;
@@ -1727,10 +1852,10 @@ $pageDescriptions = [
                                 ? `<span class="text-xs text-gray-500 block mt-0.5">Targeted: ${escapeHtml(incident.victim_name)}</span>`
                                 : '';
                             let lockBadges = '';
-                            if (reporterLocked) {
-                                lockBadges += `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800 border border-red-200">Reporting Locked</span>`;
+                            if (reporterLocked && incident.reporter_id) {
+                                lockBadges += `<button type="button" aria-controls="reportingRestrictions" data-restriction-shortcut="${Number(incident.reporter_id)}" class="mt-1 inline-flex items-center px-2 py-1 rounded text-[11px] font-semibold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100">Reporting restricted</button>`;
                             }
-                            if (reporterStrikes > 0) {
+                            if (!reporterLocked && reporterStrikes > 0) {
                                 lockBadges += `<span class="mt-1 ml-1 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">${reporterStrikes}/3 strikes</span>`;
                             }
 
@@ -1752,10 +1877,10 @@ $pageDescriptions = [
                             <td data-label="Reporter" class="px-3 py-3.5 xl:px-4">
                                 <div ${incident.reporter_id ? `class="cursor-pointer group" onclick="event.stopPropagation(); openStudentProfile(${Number(incident.reporter_id)})"` : ''}>
                                     <span class="text-sm font-medium text-gray-900 block ${incident.reporter_id ? 'group-hover:text-primary transition-colors hover:underline' : ''}">${escapeHtml(reporterName)}</span>
-                                    ${lockBadges ? `<div class="flex flex-wrap items-center gap-1">${lockBadges}</div>` : ''}
                                     ${incident.parent_phone ? `<span class="text-xs text-gray-600 block whitespace-nowrap mt-0.5">📞 ${escapeHtml(incident.parent_phone)}</span>` : ''}
                                     ${incident.parent_email ? `<span class="text-xs text-gray-600 block break-words">✉️ ${escapeHtml(incident.parent_email)}</span>` : ''}
                                 </div>
+                                ${lockBadges ? `<div class="flex flex-wrap items-center gap-1">${lockBadges}</div>` : ''}
                             </td>
                             <td data-label="Person named" class="px-3 py-3.5 xl:px-4 text-sm text-gray-800">
                                 ${incident.bully_student_id ? `<button type="button" onclick="event.stopPropagation(); openStudentProfile(${Number(incident.bully_student_id)})" class="text-left font-medium text-gray-900 hover:text-primary hover:underline">${escapeHtml(perpetratorName)}</button>` : escapeHtml(perpetratorName)}
@@ -1821,16 +1946,6 @@ $pageDescriptions = [
                                         Resolved
                                     </span>
                                 ` : ''}
-                                ${reporterLocked && incident.reporter_id ? `
-                                    <form action="<?= base_url('admin/students/') ?>${Number(incident.reporter_id)}/reporting-lock" method="POST">
-                                        <?= csrf_field() ?>
-                                        <input type="hidden" name="locked" value="0">
-                                        <button type="submit" onclick="return confirm('Restore bullying incident reporting access for this student?');" class="incident-unlock-btn w-full text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-lg transition-colors border border-emerald-200">
-                                            🔓 Unlock reporting
-                                        </button>
-                                    </form>
-                                ` : ''}
-
                                 <hr class="border-gray-200 my-0.5">
 
                                 ${showArchivedIncidents ? `
@@ -1862,6 +1977,9 @@ $pageDescriptions = [
                 },
                 error: function (xhr) {
                     if (requestVersion !== incidentsRequestVersion || archived !== showArchivedIncidents) return;
+                    if (!previousRestrictionsDataString) {
+                        restrictionsStatus.textContent = 'Could not load reporting restrictions. Retrying automatically.';
+                    }
                     if (xhr.status === 401) {
                         console.warn('Session expired. Please refresh and log in again.');
                     } else {

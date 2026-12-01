@@ -56,28 +56,6 @@ class AdminController extends BaseController
         $data['pending_meetings_count'] = $pendingMeetingsCount;
         $data['dashboard_page'] = $page;
 
-        if ($page === 'incidents') {
-            $lockedReporters = [];
-            try {
-                $lockedReporters = $db->table('users')
-                    ->select('id, name, student_id, grade_level, section')
-                    ->where('role_id', 0)
-                    ->where('is_locked', 1)
-                    ->orderBy('name', 'ASC')
-                    ->get()->getResultArray();
-                if ($lockedReporters !== [] && $db->tableExists('bully_reports')) {
-                    $strikeCounts = $this->activeStrikeCountsByStudent($db, array_column($lockedReporters, 'id'));
-                    foreach ($lockedReporters as &$lockedStudent) {
-                        $lockedStudent['strike_count'] = $strikeCounts[(int) $lockedStudent['id']] ?? 0;
-                    }
-                    unset($lockedStudent);
-                }
-            } catch (\Throwable $e) {
-                log_message('warning', 'Locked reporter summary skipped: {message}', ['message' => $e->getMessage()]);
-            }
-            $data['locked_reporters'] = $lockedReporters;
-        }
-
         return view('admin_dashboard', $data);
     }
 
@@ -366,7 +344,15 @@ class AdminController extends BaseController
 
         $this->decryptRowsField($incidents, 'description');
         $this->redactUnsafeGuardianContacts($incidents, 'reporter_student_id', $db);
-        $strikeCounts = $this->activeStrikeCountsByStudent($db, array_column($incidents, 'reporter_student_id'));
+        $includeRestrictions = $this->request->getGet('include_reporting_restrictions') === '1';
+        $restrictedStudents = $includeRestrictions
+            ? $db->table('users')->select('id, name')->where('role_id', 0)->where('is_locked', 1)
+                ->orderBy('name', 'ASC')->orderBy('id', 'ASC')->get()->getResultArray()
+            : [];
+        $strikeCounts = $this->activeStrikeCountsByStudent($db, array_merge(
+            array_column($incidents, 'reporter_student_id'),
+            array_column($restrictedStudents, 'id')
+        ));
 
         foreach ($incidents as &$incident) {
             $descText = is_string($incident['description'] ?? null) ? $incident['description'] : '';
@@ -395,7 +381,16 @@ class AdminController extends BaseController
         }
         unset($incident);
 
-        return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON($incidents);
+        $feed = $incidents;
+        if ($includeRestrictions) {
+            foreach ($restrictedStudents as &$student) {
+                $student['strike_count'] = $strikeCounts[(int) $student['id']] ?? 0;
+            }
+            unset($student);
+            $feed = ['incidents' => $incidents, 'restricted_students' => $restrictedStudents];
+        }
+
+        return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON($feed);
     }
 
     public function resolveIncident($id)

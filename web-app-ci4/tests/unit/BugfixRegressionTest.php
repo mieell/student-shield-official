@@ -343,6 +343,33 @@ final class BugfixRegressionTest extends CIUnitTestCase
         $this->assertSame(1, $autoAudit);
     }
 
+    public function testIncidentFeedListsRestrictedStudentsIndependentlyOfReportFilters(): void
+    {
+        $this->login(1);
+        $this->dbConn->table('users')->whereIn('id', [2, 11])->update(['is_locked' => 1]);
+        $this->dbConn->table('bully_reports')->insertBatch([
+            ['reporter_student_id' => 10, 'status' => 'rejected_fake', 'deleted_at' => null],
+            ['reporter_student_id' => 10, 'status' => 'rejected_fake', 'deleted_at' => '2026-11-12 12:00:00'],
+        ]);
+
+        $expectedRestrictions = [
+            ['id' => 10, 'name' => 'SECRET_STUDENT_XYZ', 'strike_count' => 1],
+            ['id' => 11, 'name' => 'Victim Student', 'strike_count' => 0],
+        ];
+
+        foreach (['0', '1'] as $archived) {
+            $response = $this->makeController(AdminController::class, 'admin/api/incidents', 'GET', [], [
+                'archived' => $archived,
+                'include_reporting_restrictions' => '1',
+            ])->fetchIncidents();
+
+            $this->assertSame(200, $response->getStatusCode());
+            $feed = json_decode((string) $response->getBody(), true);
+            $this->assertCount(1, $feed['incidents']);
+            $this->assertSame($expectedRestrictions, $feed['restricted_students']);
+        }
+    }
+
     public function testFetchIncidentsReturnsLockStateStrikesAccusedVictimAndStripsCiphertext(): void
     {
         $this->login(1);
