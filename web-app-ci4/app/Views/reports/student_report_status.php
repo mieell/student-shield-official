@@ -3,6 +3,8 @@ $reportStatuses = [
     'pending_review' => ['Submitted', 'Your report was received and is awaiting counselor review.'],
     'verified' => ['Under review', 'Your counselor is reviewing the report. Further follow-up may be needed.'],
     'resolved' => ['Closed by counselor', 'The counselor has marked this report as closed. If the concern continues, please contact the Guidance Office.'],
+    'closed_unverified' => ['Review completed', 'The counselor could not verify this report. Contact the Guidance Office if you have more information or need support.'],
+    'confirmed_false' => ['Review completed', 'The counselor confirmed this report was false. Contact the Guidance Office for clarification.'],
     'rejected_fake' => ['Review completed', 'The counselor did not verify this report. Contact the Guidance Office for clarification.'],
 ];
 ?>
@@ -20,8 +22,8 @@ $reportStatuses = [
                     <div><strong>Report #<?= esc($report['id']) ?></strong><span class="student-report-status student-report-status--<?= esc($report['status'] ?? 'unknown', 'attr') ?>"><?= esc($label) ?></span></div>
                     <p><?= esc($description) ?></p>
                     <?php
-                    $progressStep = ['pending_review' => 0, 'verified' => 1, 'resolved' => 2, 'rejected_fake' => 1][$report['status']] ?? null;
-                    $progressLabels = $report['status'] === 'rejected_fake'
+                    $progressStep = ['pending_review' => 0, 'verified' => 1, 'resolved' => 2, 'closed_unverified' => 1, 'confirmed_false' => 1, 'rejected_fake' => 1][$report['status']] ?? null;
+                    $progressLabels = in_array($report['status'], ['closed_unverified', 'confirmed_false', 'rejected_fake'], true)
                         ? ['Submitted', 'Review completed'] : ['Submitted', 'Under review', 'Closed'];
                     ?>
                     <?php if ($progressStep !== null): ?>

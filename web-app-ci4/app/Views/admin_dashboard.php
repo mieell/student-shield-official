@@ -817,7 +817,7 @@ $pageDescriptions = [
                             <option value="all">All Statuses</option>
                             <option value="unresolved">Action Required</option>
                             <option value="resolved">Resolved</option>
-                            <option value="rejected">Rejected / False</option>
+                            <option value="rejected">Unverified or false</option>
                             <option value="archived">Archived Records</option>
                         </select>
                         <input type="date" id="filterDateIncidents" aria-label="Filter incident date"
@@ -1831,7 +1831,10 @@ $pageDescriptions = [
                             let statusBadge = '';
                             let isPending = incident.status === 'pending_review';
                             let isVerified = incident.status === 'verified';
-                            let isRejected = incident.status === 'rejected_fake';
+                            let isConfirmedFalse = incident.status === 'confirmed_false';
+                            let isUnverified = incident.status === 'closed_unverified';
+                            let isRejected = isConfirmedFalse || isUnverified || incident.status === 'rejected_fake';
+                            const rejectionLabel = isConfirmedFalse ? 'Confirmed false' : (isUnverified ? 'Closed as unverified' : 'Earlier rejection');
                             let isResolved = incident.status === 'resolved' || incident.status === 'Resolved';
                             let reporterLocked = Number(incident.reporter_is_locked) === 1;
                             let reporterStrikes = Number(incident.reporter_strike_count || 0);
@@ -1839,7 +1842,7 @@ $pageDescriptions = [
                             if (isVerified) {
                                 statusBadge = `<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-green-200 block">✓ Verified</span>`;
                             } else if (isRejected) {
-                                statusBadge = `<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-red-200 block">✗ Rejected</span>`;
+                                statusBadge = `<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-red-200 block">${rejectionLabel}</span>`;
                             } else if (isResolved) {
                                 statusBadge = `<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-green-200 block">Resolved</span>`;
                             } else {
@@ -1906,8 +1909,11 @@ $pageDescriptions = [
                                     </form>
                                     <form action="<?= base_url('admin/incident/reject/') ?>${incident.id}" method="POST">
                                         <?= csrf_field() ?>
-                                        <button type="submit" onclick="return confirm('Mark this report as false or unverified? No parent alerts will be sent.');" class="w-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg transition-colors border border-red-200">
-                                            ✗ Mark as false report
+                                        <button type="submit" name="outcome" value="closed_unverified" onclick="return confirm('Close this report as unverified? No strike will be added and no guardian alert will be attempted.');" class="w-full text-xs font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg border border-gray-300">
+                                            Close as unverified
+                                        </button>
+                                        <button type="submit" name="outcome" value="confirmed_false" onclick="return confirm('Confirm only if your investigation established that the reporter knowingly filed a false report. This adds a strike and may notify a guardian or suspend reporting. Continue?');" class="mt-2 w-full text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg border border-red-200">
+                                            Confirm false report
                                         </button>
                                     </form>
                                 ` : ''}
@@ -1931,11 +1937,11 @@ $pageDescriptions = [
                                 ` : ''}
                                 ${isRejected && !showArchivedIncidents ? `
                                     <span class="text-xs font-semibold px-3 py-2 rounded-lg text-red-500 bg-red-50 border border-red-200 flex items-center justify-center gap-1 w-full">
-                                        No Alerts Sent
+                                        ${isConfirmedFalse ? 'Strike recorded' : (isUnverified ? 'No strike or alert' : 'Earlier review outcome')}
                                     </span>
                                     <form action="<?= base_url('admin/incident/undo/') ?>${incident.id}" method="POST">
                                         <?= csrf_field() ?>
-                                        <button type="submit" onclick="return confirm('Undo rejection and reset to Pending Review so you can re-evaluate? If active strikes drop below 3, the reporting lock will be cleared automatically.');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
+                                        <button type="submit" onclick="return confirm('Reset this report to Pending Review? Undoing a confirmed false report removes its strike and may lift an automatic reporting restriction.');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
                                             ↩ Undo decision
                                         </button>
                                     </form>
@@ -2181,8 +2187,12 @@ $pageDescriptions = [
             } else if (inc.status === 'verified') {
                 statusLabel = 'Verified';
                 badgeClass = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+            } else if (inc.status === 'confirmed_false') {
+                statusLabel = 'Confirmed false';
+            } else if (inc.status === 'closed_unverified') {
+                statusLabel = 'Closed as unverified';
             } else if (inc.status === 'rejected_fake') {
-                statusLabel = 'Rejected / False Report';
+                statusLabel = 'Earlier rejection';
                 badgeClass = 'bg-red-100 text-red-700 border-red-200';
             }
             const senderLines = [`Reporter: ${reporter}`];

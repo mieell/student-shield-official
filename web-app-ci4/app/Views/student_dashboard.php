@@ -291,10 +291,10 @@
             </div>
             <h3 class="text-2xl font-heading font-extrabold text-red-700 mb-3">Reporting Privileges Suspended</h3>
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold mb-5 border border-red-200">
-                <span class="w-2 h-2 rounded-full bg-red-500"></span> Strike 3 of 3 — Account Locked
+                <span class="w-2 h-2 rounded-full bg-red-500"></span> Bullying reporting restricted
             </div>
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
-                Your incident reporting access has been <strong class="text-red-600">temporarily suspended</strong> due to <strong>3 confirmed false reports</strong>. 
+                Your incident reporting access has been <strong class="text-red-600">temporarily suspended</strong>.
                 This action was taken to protect other students and maintain the integrity of the reporting system.
             </p>
             <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">

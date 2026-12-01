@@ -318,6 +318,47 @@ final class BugfixRegressionTest extends CIUnitTestCase
         $this->assertSame(1, $lockAudit);
     }
 
+    public function testOnlyExplicitConfirmedFalseDecisionsAddStrikes(): void
+    {
+        $this->login(1);
+        $this->dbConn->table('users')->where('id', 10)->update([
+            'is_locked' => 0, 'parent_phone' => null, 'parent_email' => null,
+        ]);
+        foreach ([201 => 'rejected_fake', 202 => 'pending_review', 203 => 'pending_review',
+            204 => 'pending_review', 205 => 'pending_review'] as $id => $status) {
+            $this->dbConn->table('bully_reports')->insert([
+                'id' => $id, 'reporter_student_id' => 10, 'status' => $status,
+            ]);
+        }
+
+        $this->makeController(AdminController::class, 'admin/incident/reject/202')->rejectIncident(202);
+        $this->assertSame('pending_review', $this->dbConn->table('bully_reports')->where('id', 202)->get()->getRowArray()['status']);
+
+        $this->makeController(AdminController::class, 'admin/incident/reject/202', 'POST', [
+            'outcome' => 'closed_unverified',
+        ])->rejectIncident(202);
+        $this->assertSame('closed_unverified', $this->dbConn->table('bully_reports')->where('id', 202)->get()->getRowArray()['status']);
+
+        foreach ([203, 204, 205] as $index => $id) {
+            $this->makeController(AdminController::class, "admin/incident/reject/$id", 'POST', [
+                'outcome' => 'confirmed_false',
+            ])->rejectIncident($id);
+            $this->assertSame('confirmed_false', $this->dbConn->table('bully_reports')->where('id', $id)->get()->getRowArray()['status']);
+            $student = $this->dbConn->table('users')->where('id', 10)->get()->getRowArray();
+            $this->assertSame($index === 2 ? 1 : 0, (int) $student['is_locked']);
+        }
+
+        $this->assertSame(1, $this->dbConn->table('audit_logs')->where('action', 'CLOSE_UNVERIFIED_REPORT')->countAllResults());
+        $this->assertSame(3, $this->dbConn->table('audit_logs')->where('action', 'CONFIRM_FALSE_REPORT')->countAllResults());
+        $this->assertSame(0, $this->dbConn->table('sms_logs')->countAllResults());
+        $this->assertSame(0, $this->dbConn->table('email_logs')->countAllResults());
+
+        $this->makeController(AdminController::class, 'admin/incident/undo/202')->undoIncident(202);
+        $this->assertSame(1, (int) $this->dbConn->table('users')->where('id', 10)->get()->getRowArray()['is_locked']);
+        $this->makeController(AdminController::class, 'admin/incident/undo/205')->undoIncident(205);
+        $this->assertSame(0, (int) $this->dbConn->table('users')->where('id', 10)->get()->getRowArray()['is_locked']);
+    }
+
     public function testUndoRejectedIncidentAutoUnlocksOnlyWhenActiveStrikesDropBelowThree(): void
     {
         $this->login(1);
@@ -325,10 +366,14 @@ final class BugfixRegressionTest extends CIUnitTestCase
             $this->dbConn->table('bully_reports')->insert([
                 'id'                  => $rid,
                 'reporter_student_id' => 10,
-                'status'              => 'rejected_fake',
+                'status'              => 'confirmed_false',
                 'created_at'          => '2026-11-10 10:00:00',
             ]);
         }
+
+        $this->dbConn->table('audit_logs')->insert([
+            'user_id' => 1, 'action' => 'AUTO_LOCK_CONFIRMED_REPORTS', 'entity_type' => 'user', 'entity_id' => 10,
+        ]);
 
         // 4 -> 3 active strikes: must stay locked.
         $this->makeController(AdminController::class, 'admin/incident/undo/204')->undoIncident(204);
@@ -348,8 +393,8 @@ final class BugfixRegressionTest extends CIUnitTestCase
         $this->login(1);
         $this->dbConn->table('users')->whereIn('id', [2, 11])->update(['is_locked' => 1]);
         $this->dbConn->table('bully_reports')->insertBatch([
-            ['reporter_student_id' => 10, 'status' => 'rejected_fake', 'deleted_at' => null],
-            ['reporter_student_id' => 10, 'status' => 'rejected_fake', 'deleted_at' => '2026-11-12 12:00:00'],
+            ['reporter_student_id' => 10, 'status' => 'confirmed_false', 'deleted_at' => null],
+            ['reporter_student_id' => 10, 'status' => 'confirmed_false', 'deleted_at' => '2026-11-12 12:00:00'],
         ]);
 
         $expectedRestrictions = [
@@ -378,9 +423,9 @@ final class BugfixRegressionTest extends CIUnitTestCase
         $enc2 = bin2hex($enc->encrypt("TARGETED STUDENT: Someone Else\nREPORTED AGGRESSOR(S): Unknown Senior\n\nINCIDENT DETAILS:\nVerbal threats."));
 
         $this->dbConn->table('bully_reports')->insertBatch([
-            ['id' => 301, 'reporter_student_id' => 10, 'victim_student_id' => 11, 'bully_student_id' => 12, 'incident_details' => $enc1, 'status' => 'rejected_fake', 'created_at' => '2026-11-12 09:00:00'],
-            ['id' => 302, 'reporter_student_id' => 10, 'victim_student_id' => 11, 'bully_student_id' => null, 'incident_details' => $enc2, 'status' => 'rejected_fake', 'created_at' => '2026-11-12 10:00:00'],
-            ['id' => 303, 'reporter_student_id' => 10, 'victim_student_id' => null, 'bully_student_id' => null, 'incident_details' => $enc2, 'status' => 'rejected_fake', 'created_at' => '2026-11-12 11:00:00'],
+            ['id' => 301, 'reporter_student_id' => 10, 'victim_student_id' => 11, 'bully_student_id' => 12, 'incident_details' => $enc1, 'status' => 'confirmed_false', 'created_at' => '2026-11-12 09:00:00'],
+            ['id' => 302, 'reporter_student_id' => 10, 'victim_student_id' => 11, 'bully_student_id' => null, 'incident_details' => $enc2, 'status' => 'confirmed_false', 'created_at' => '2026-11-12 10:00:00'],
+            ['id' => 303, 'reporter_student_id' => 10, 'victim_student_id' => null, 'bully_student_id' => null, 'incident_details' => $enc2, 'status' => 'confirmed_false', 'created_at' => '2026-11-12 11:00:00'],
         ]);
 
         $res = $this->makeController(AdminController::class, 'admin/api/incidents', 'GET')->fetchIncidents();

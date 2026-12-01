@@ -18,7 +18,7 @@ class StudentDashboardController extends BaseController
         try {
             $falseReportCount = (int) $db->table('bully_reports')
                 ->where('reporter_student_id', $userId)
-                ->where('status', 'rejected_fake')
+                ->where('status', 'confirmed_false')
                 ->where('deleted_at IS NULL')
                 ->countAllResults();
 

@@ -163,7 +163,7 @@ class CaseSummaryController extends BaseController
         $reviewerByReportId = [];
         $reviewedReportIds = [];
         foreach ($bullyReports as $r) {
-            if (in_array($r['status'] ?? '', ['verified', 'rejected_fake', 'resolved', 'Resolved'], true)) {
+            if (in_array($r['status'] ?? '', ['verified', 'closed_unverified', 'confirmed_false', 'rejected_fake', 'resolved', 'Resolved'], true)) {
                 $reviewedReportIds[] = (int) $r['id'];
             }
         }
@@ -175,7 +175,7 @@ class CaseSummaryController extends BaseController
                         ->join('users', 'users.id = audit_logs.user_id', 'left')
                         ->where('audit_logs.entity_type', 'incident')
                         ->whereIn('audit_logs.entity_id', $reviewedReportIds)
-                        ->whereIn('audit_logs.action', ['VERIFY_AND_ALERT', 'VERIFY_INCIDENT', 'REJECT_FAKE', 'RESOLVE'])
+                        ->whereIn('audit_logs.action', ['VERIFY_AND_ALERT', 'VERIFY_INCIDENT', 'REJECT_FAKE', 'CLOSE_UNVERIFIED_REPORT', 'CONFIRM_FALSE_REPORT', 'RESOLVE'])
                         ->orderBy('audit_logs.created_at', 'DESC')
                         ->orderBy('audit_logs.id', 'DESC')
                         ->get()->getResultArray();
@@ -204,14 +204,14 @@ class CaseSummaryController extends BaseController
 
         $falseReportStrikes = count(array_filter(
             $bullyReports,
-            static fn ($r) => (int) ($r['reporter_student_id'] ?? 0) === (int) $studentId && ($r['status'] ?? '') === 'rejected_fake'
+            static fn ($r) => (int) ($r['reporter_student_id'] ?? 0) === (int) $studentId && ($r['status'] ?? '') === 'confirmed_false'
         ));
 
         $bullyStats = [
             'total'       => count($bullyReports),
             'pending'     => count(array_filter($bullyReports, fn($r) => $r['status'] === 'pending_review')),
             'verified'    => count(array_filter($bullyReports, fn($r) => $r['status'] === 'verified')),
-            'rejected'    => count(array_filter($bullyReports, fn($r) => $r['status'] === 'rejected_fake')),
+            'rejected'    => count(array_filter($bullyReports, fn($r) => in_array($r['status'], ['closed_unverified', 'confirmed_false', 'rejected_fake'], true))),
             'resolved'    => count(array_filter($bullyReports, fn($r) => in_array($r['status'], ['resolved', 'Resolved']))),
         ];
 

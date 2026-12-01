@@ -22,7 +22,7 @@ class BullyReports extends Migration
                 'null'       => true,
             ],
             'reporter_type' => [
-                'type'       => 'ENUM',
+                'type'       => 'VARCHAR',
                 'constraint' => ['self', 'bystander'],
                 'default'    => 'self',
             ],
@@ -43,8 +43,8 @@ class BullyReports extends Migration
                 'null' => true,
             ],
             'status' => [
-                'type'       => 'ENUM',
-                'constraint' => ['pending_review', 'verified', 'rejected_fake'],
+                'type'       => 'VARCHAR',
+                'constraint' => 50,
                 'default'    => 'pending_review',
             ],
             'created_at' => [

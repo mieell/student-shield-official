@@ -14,6 +14,7 @@ class AdminController extends BaseController
         'GUARDIAN_CONSENT_LINK_GENERATED',
         'GUARDIAN_CONSENT_EMAIL_SENT',
         'AUTO_LOCK_ACCOUNT',
+        'AUTO_LOCK_CONFIRMED_REPORTS',
         'UNLOCK_ACCOUNT',
     ];
 
@@ -475,109 +476,95 @@ class AdminController extends BaseController
         return redirect()->to('/admin/incidents')->with('message', "Incident Report #$id VERIFIED. SMS gateway accepted {$smsAccepted} request(s); delivery is not yet confirmed. {$smsUnconfirmed} SMS request(s) were not confirmed. Email notifications were attempted for available contacts.");
     }
 
-    /**
-     * Reject a fake/malicious report without sending any parent alerts.
-     * 
-     * ── False Report Strike System (3-Strike Progressive Discipline) ──
-     * Strike 1: Warning shown to student on next login
-     * Strike 2: Parent/guardian notified via SMS & Email
-     * Strike 3: Student's reporting privileges auto-locked (is_locked = 1)
-     */
     public function rejectIncident($id)
     {
         if (!$this->guardStaffAccess()) return $this->forbidden();
+
+        $outcome = $this->request->getPost('outcome');
+        $back = redirect()->to('/admin/incidents');
+        if (!in_array($outcome, ['closed_unverified', 'confirmed_false'], true)) {
+            return $back->with('error', 'Choose a review outcome for this report.');
+        }
+
         $db = \Config\Database::connect();
         \App\Libraries\ManilaTime::syncDatabaseSession($db);
         $hasDeletedCol = $this->tableHasColumn($db, 'bully_reports', 'deleted_at');
-
-        // Fetch the active report to identify the reporter
         $reportQuery = $db->table('bully_reports')->where('id', (int) $id);
         if ($hasDeletedCol) {
-            $reportQuery->where('deleted_at IS NULL');
+            $reportQuery->where('deleted_at', null);
         }
         $report = $reportQuery->get()->getRow();
         if (!$report) {
-            return redirect()->to('/admin/incidents')->with('error', "Report #$id not found.");
+            return $back->with('error', "Report #$id not found.");
         }
 
-        $updateQuery = $db->table('bully_reports')
-            ->where('id', (int) $id)
-            ->where('status', 'pending_review');
+        $reporterId = (int) $report->reporter_student_id;
+        $student = null;
+        $totalStrikes = 0;
+        $newLock = false;
+        $db->transStart();
+        if ($outcome === 'confirmed_false' && $reporterId > 0) {
+            // Serialize confirmed findings for the same student before counting strikes.
+            $sql = 'SELECT id, name, parent_phone, parent_email, is_locked FROM users WHERE id = ? AND role_id = 0';
+            $student = $db->query($sql . ($db->DBDriver === 'MySQLi' ? ' FOR UPDATE' : ''), [$reporterId])->getRow();
+        }
+
+        $updateQuery = $db->table('bully_reports')->where('id', (int) $id)->where('status', 'pending_review');
         if ($hasDeletedCol) {
-            $updateQuery->where('deleted_at IS NULL');
+            $updateQuery->where('deleted_at', null);
         }
-        $updateQuery->update(['status' => 'rejected_fake'] + \App\Libraries\ManilaTime::stampFields($db, 'bully_reports', ['updated_at']));
+        $updateQuery->update(['status' => $outcome] + \App\Libraries\ManilaTime::stampFields($db, 'bully_reports', ['updated_at']));
         if ($db->affectedRows() !== 1) {
-            return redirect()->to('/admin/incidents')->with('error', "Incident Report #$id is already reviewed and cannot be rejected again.");
+            $db->transComplete();
+            return $back->with('error', "Incident Report #$id could not be updated. Refresh the list and check its status.");
         }
-        $this->logAudit('REJECT_FAKE', 'incident', (int) $id);
-
-        // ── Strike System Enforcement ──
-        $strikeMsg = '';
-        if (!empty($report->reporter_student_id)) {
-            $reporterId = (int) $report->reporter_student_id;
-
-            // Count total active false reports by this student
-            $strikeQuery = $db->table('bully_reports')
-                ->where('reporter_student_id', $reporterId)
-                ->where('status', 'rejected_fake');
-            if ($hasDeletedCol) {
-                $strikeQuery->where('deleted_at IS NULL');
+        $this->logAudit($outcome === 'confirmed_false' ? 'CONFIRM_FALSE_REPORT' : 'CLOSE_UNVERIFIED_REPORT', 'incident', (int) $id);
+        if ($student) {
+            $totalStrikes = $this->activeStrikeCountsByStudent($db, [$reporterId])[$reporterId] ?? 0;
+            if ($totalStrikes >= 3 && empty($student->is_locked)) {
+                $db->table('users')->where('id', $reporterId)->where('role_id', 0)
+                    ->update(['is_locked' => 1] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['updated_at']));
+                $newLock = $db->affectedRows() === 1;
+                if ($newLock) {
+                    $this->logAudit('AUTO_LOCK_CONFIRMED_REPORTS', 'user', $reporterId);
+                }
             }
-            $totalStrikes = (int) $strikeQuery->countAllResults();
+        }
+        if (!$db->transComplete()) {
+            return $back->with('error', "Incident Report #$id could not be updated. Try again.");
+        }
 
-            if ($totalStrikes === 2) {
-                // ── Strike 2: Notify parent/guardian ──
-                $student = $db->table('users')
-                    ->select('users.name, users.parent_phone, users.parent_email')
-                    ->where('users.id', $reporterId)
-                    ->where('users.role_id', 0)
-                    ->get()->getRow();
+        if ($outcome === 'closed_unverified') {
+            return $back->with('message', "Incident Report #$id closed as unverified.");
+        }
 
-                if ($student) {
-                    $this->routeGuardianContact($db, $student, $reporterId);
-                    $parentMsg = "SVBSM Guidance Notice: Your child ({$student->name}) has received a 2nd warning for filing false incident reports on the StudentShield system. One more violation will result in temporary suspension of their reporting privileges. Please discuss responsible use of the school's safety tools with your child.";
-                    if (!empty($student->parent_phone))
-                        $this->sendLocalSms($student->parent_phone,
-                            'SVBSM Guidance: Please contact the Guidance Office about the second warning for false StudentShield reports involving your child.',
-                            "incident:{$id}:strike-2-parent");
-                    if (!empty($student->parent_email))
-                        $this->sendLocalEmail($student->parent_email, $parentMsg);
-                }
-                $strikeMsg = " [STRIKE 2/3 — Parent notification attempted]";
-
-            } elseif ($totalStrikes >= 3) {
-                // ── Strike 3: Auto-lock the student's reporting privileges ──
-                $db->table('users')->where('id', $reporterId)->where('role_id', 0)->update(
-                    ['is_locked' => 1] + \App\Libraries\ManilaTime::stampFields($db, 'users', ['updated_at'])
-                );
-                $this->logAudit('AUTO_LOCK_ACCOUNT', 'user', $reporterId);
-
-                // Notify parent about suspension
-                $student = $db->table('users')
-                    ->select('users.name, users.parent_phone, users.parent_email')
-                    ->where('users.id', $reporterId)
-                    ->where('users.role_id', 0)
-                    ->get()->getRow();
-
-                if ($student) {
-                    $this->routeGuardianContact($db, $student, $reporterId);
-                    $lockMsg = "SVBSM Guidance Alert: Your child ({$student->name}) has had their incident reporting privileges temporarily suspended due to 3 confirmed false reports. To restore access, please visit the Guidance Office for a disciplinary meeting.";
-                    if (!empty($student->parent_phone))
-                        $this->sendLocalSms($student->parent_phone,
-                            'SVBSM Guidance: Reporting access for your child was suspended after confirmed false reports. Please contact the Guidance Office.',
-                            "incident:{$id}:account-lock-parent");
-                    if (!empty($student->parent_email))
-                        $this->sendLocalEmail($student->parent_email, $lockMsg);
-                }
-                $strikeMsg = " [STRIKE 3/3 — Reporting LOCKED]";
-
-            } else {
-                $strikeMsg = " [STRIKE {$totalStrikes}/3]";
+        if ($newLock) {
+            if ($student) {
+                $this->routeGuardianContact($db, $student, $reporterId);
+                $lockMsg = "SVBSM Guidance Alert: Your child ({$student->name}) has had their incident reporting privileges temporarily suspended due to 3 confirmed false reports. To restore access, please visit the Guidance Office for a disciplinary meeting.";
+                if (!empty($student->parent_phone))
+                    $this->sendLocalSms($student->parent_phone,
+                        'SVBSM Guidance: Reporting access for your child was suspended after confirmed false reports. Please contact the Guidance Office.',
+                        "incident:{$id}:account-lock-parent");
+                if (!empty($student->parent_email))
+                    $this->sendLocalEmail($student->parent_email, $lockMsg);
+            }
+            return $back->with('message', "Incident Report #$id confirmed false. Reporting access was suspended.");
+        }
+        if ($totalStrikes === 2) {
+            if ($student) {
+                $this->routeGuardianContact($db, $student, $reporterId);
+                $parentMsg = "SVBSM Guidance Notice: Your child ({$student->name}) has received a 2nd warning for filing false incident reports on the StudentShield system. One more violation will result in temporary suspension of their reporting privileges. Please discuss responsible use of the school's safety tools with your child.";
+                if (!empty($student->parent_phone))
+                    $this->sendLocalSms($student->parent_phone,
+                        'SVBSM Guidance: Please contact the Guidance Office about the second warning for false StudentShield reports involving your child.',
+                        "incident:{$id}:strike-2-parent");
+                if (!empty($student->parent_email))
+                    $this->sendLocalEmail($student->parent_email, $parentMsg);
             }
         }
 
-        return redirect()->to('/admin/incidents')->with('message', "Incident Report #$id marked as unverified/fake. No parent alerts were sent.{$strikeMsg}");
+        return $back->with('message', "Incident Report #$id confirmed false.");
     }
 
     /**
@@ -596,11 +583,16 @@ class AdminController extends BaseController
             $reportQuery->where('deleted_at IS NULL');
         }
         $report = $reportQuery->get()->getRow();
-        if (!$report || !in_array((string) $report->status, ['verified', 'rejected_fake'], true)) {
-            return redirect()->to('/admin/incidents')->with('error', "Only an active verified or rejected report can be reset to Pending Review.");
+        if (!$report || !in_array((string) $report->status, ['verified', 'closed_unverified', 'confirmed_false', 'rejected_fake'], true)) {
+            return redirect()->to('/admin/incidents')->with('error', "Only an active reviewed report can be reset to Pending Review.");
         }
 
         $previousStatus = (string) $report->status;
+        $reporterId = (int) $report->reporter_student_id;
+        $db->transStart();
+        if ($previousStatus === 'confirmed_false' && $reporterId > 0 && $db->DBDriver === 'MySQLi') {
+            $db->query('SELECT id FROM users WHERE id = ? FOR UPDATE', [$reporterId]);
+        }
         $updateQuery = $db->table('bully_reports')
             ->where('id', (int) $id)
             ->where('status', $previousStatus);
@@ -609,21 +601,19 @@ class AdminController extends BaseController
         }
         $updateQuery->update(['status' => 'pending_review'] + \App\Libraries\ManilaTime::stampFields($db, 'bully_reports', ['updated_at']));
         if ($db->affectedRows() !== 1) {
+            $db->transComplete();
             return redirect()->to('/admin/incidents')->with('error', "Incident Report #$id could not be reset. Refresh the list and try again.");
         }
         $this->logAudit('UNDO_TO_PENDING', 'incident', (int) $id);
 
         $unlockNote = '';
-        if ($previousStatus === 'rejected_fake' && !empty($report->reporter_student_id)) {
-            $reporterId = (int) $report->reporter_student_id;
-            $strikeQuery = $db->table('bully_reports')
-                ->where('reporter_student_id', $reporterId)
-                ->where('status', 'rejected_fake');
-            if ($hasDeletedCol) {
-                $strikeQuery->where('deleted_at IS NULL');
-            }
-            $remainingStrikes = (int) $strikeQuery->countAllResults();
-            if ($remainingStrikes < 3) {
+        if ($previousStatus === 'confirmed_false' && $reporterId > 0) {
+            $remainingStrikes = $this->activeStrikeCountsByStudent($db, [$reporterId])[$reporterId] ?? 0;
+            $latestLockAction = $db->table('audit_logs')->select('action')
+                ->where('entity_id', $reporterId)->whereIn('entity_type', ['user', 'student'])
+                ->whereIn('action', ['AUTO_LOCK_ACCOUNT', 'AUTO_LOCK_CONFIRMED_REPORTS', 'LOCK_REPORTING', 'UNLOCK_REPORTING', 'AUTO_UNLOCK_REPORTING'])
+                ->orderBy('id', 'DESC')->get(1)->getRowArray()['action'] ?? null;
+            if ($remainingStrikes < 3 && $latestLockAction === 'AUTO_LOCK_CONFIRMED_REPORTS') {
                 $reporter = $db->table('users')
                     ->select('id, is_locked')
                     ->where('id', $reporterId)
@@ -639,6 +629,9 @@ class AdminController extends BaseController
             }
         }
 
+        if (!$db->transComplete()) {
+            return redirect()->to('/admin/incidents')->with('error', "Incident Report #$id could not be reset. Try again.");
+        }
         return redirect()->to('/admin/incidents')->with('message', "Incident Report #$id has been reset to Pending Review.{$unlockNote}");
     }
 
@@ -1100,7 +1093,7 @@ class AdminController extends BaseController
         $query = $db->table('bully_reports')
             ->select('reporter_student_id, COUNT(*) AS strike_count')
             ->whereIn('reporter_student_id', $ids)
-            ->where('status', 'rejected_fake');
+            ->where('status', 'confirmed_false');
         if ($this->tableHasColumn($db, 'bully_reports', 'deleted_at')) {
             $query->where('deleted_at IS NULL');
         }
