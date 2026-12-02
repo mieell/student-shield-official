@@ -9,7 +9,7 @@ final class ViolentThreats
     {
         $patterns = [
             '~\b(?:papatayin|patayin|sasaksakin|saksakin|babarilin|barilin)\s+'
-            . '(?:(?:na|lang)\s+)*(?:(?:ko|namin|natin)\s+(?:(?:na|lang|lahat)\s+)*'
+            . '(?:(?:na|lang|talaga)\s+)*(?:(?:ko|namin|natin)\s+(?:(?:na|lang|lahat|talaga|pa)\s+)*'
             . '(?:(?:sila|siya|kayo|ka)(?:ng)?|lahat|mga\s+(?:kaibigan|kaklase)|si\s+\w+)|kita)\b~iu',
             '~\b(?:i\s+(?:will|want\s+to|plan\s+to|intend\s+to|am\s+going\s+to)|'
             . "i['’](?:ll|m\\s+(?:going\\s+to|gonna))|i\\s+gonna)\\s+"

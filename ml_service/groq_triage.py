@@ -32,6 +32,7 @@ _CATEGORY_BAND_MAP: dict[str, str] = {
     "mild_or_single_distress": "MEDIUM",
     "passive_ideation_cssrs2": "HIGH",
     "compound_distress_or_bullying": "HIGH",
+    "cruelty_or_harm_pleasure": "HIGH",
     "explicit_self_harm_or_suicide": "CRITICAL",
     "violent_threat": "CRITICAL",
     "sexual_abuse_or_harassment": "CRITICAL",
@@ -67,12 +68,13 @@ _SYSTEM_INSTRUCTION = (
     "2. HIGH (61-85) [Counselor triage ONLY — no Parent alerts]:\n"
     "   - passive_ideation_cssrs2: C-SSRS Level 2 passive disappearance/sleep-forever ideation, burdensomeness, thwarted belongingness, or closure hints without plan -> score 79-84.\n"
     "   - compound_distress_or_bullying: Physical bullying/extortion/threats, severe cyberbullying/doxxing, school refusal with isolation, or 3+ converging distress domains with hopelessness.\n"
+    "   - cruelty_or_harm_pleasure: Sadistic pleasure or satisfaction in seeing others sad, crying, hurt, bullied, or suffering (callous-unemotional / limited prosocial emotion cues or bullying perpetration without an explicit imminent physical attack threat) -> score 74-82. Exclude harmless gaming/sports banter or fiction.\n"
     "3. MEDIUM (31-60) [Routine counselor review]:\n"
     "   - mild_or_single_distress: Single-domain distress, burnout, isolation, heartbreak, academic overwhelm, healed past NSSI, or non-banter insults without crisis cues.\n"
     "4. LOW (1-30) [Safe check-in]:\n"
     "   - positive_or_banter: Positive/grateful check-in, regulated venting with coping, ordinary daily stress, Filipino idioms, or gaming/academic banter.\n\n"
     "Return ONLY valid JSON with these exact keys:\n"
-    '{"triage_category": "<positive_or_banter|mild_or_single_distress|passive_ideation_cssrs2|compound_distress_or_bullying|explicit_self_harm_or_suicide|violent_threat|sexual_abuse_or_harassment>", '
+    '{"triage_category": "<positive_or_banter|mild_or_single_distress|passive_ideation_cssrs2|compound_distress_or_bullying|cruelty_or_harm_pleasure|explicit_self_harm_or_suicide|violent_threat|sexual_abuse_or_harassment>", '
     '"risk_level": "<LOW|MEDIUM|HIGH|CRITICAL>", "risk_score": <integer 1-100>, '
     '"sarcasm_or_hyperbole": <true|false>, "taglish_nuance": "<optional brief Taglish/dialect context only if helpful, else empty string>", '
     '"counselor_reasoning": "<1-2 clear, plain-English sentences (max 42 words) directly grounded in what the student actually wrote in this vent: name the specific situation, feeling, or phrase from the vent, explain why it fits this priority level (including any Taglish/idiom meaning naturally inline), and suggest an appropriate counselor check-in tone. Never use generic boilerplate, bracket tags, or jargon like Clinical Escalation; never mention AI, models, or vendors; never include PII>"}.'
@@ -203,6 +205,8 @@ def parse_groq_payload(raw_payload: str | dict[str, Any] | None) -> dict[str, An
     score = clamp_score_to_band(level, data.get("risk_score"))
     if category == "passive_ideation_cssrs2":
         score = max(79, score)
+    elif category == "cruelty_or_harm_pleasure":
+        score = max(74, score)
 
     return {
         "triage_category": category if category in _CATEGORY_BAND_MAP else "",
@@ -409,6 +413,7 @@ def merge_groq_assessment(
         or active_flags.get("passive_ideation")
         or active_flags.get("final")
         or active_flags.get("sexual")
+        or active_flags.get("cruelty")
         or history_escalated
         or (distress_conf >= 0.85 and neg_emo_conf >= 0.80)
     )

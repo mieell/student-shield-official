@@ -17,6 +17,7 @@ final class GroqVentClient
         'mild_or_single_distress' => 'MEDIUM',
         'passive_ideation_cssrs2' => 'HIGH',
         'compound_distress_or_bullying' => 'HIGH',
+        'cruelty_or_harm_pleasure' => 'HIGH',
         'explicit_self_harm_or_suicide' => 'CRITICAL',
         'violent_threat' => 'CRITICAL',
         'sexual_abuse_or_harassment' => 'CRITICAL',
@@ -39,12 +40,13 @@ final class GroqVentClient
         "2. HIGH (61-85) [Counselor triage ONLY — never Parent alerts]:\n" .
         "   - passive_ideation_cssrs2: C-SSRS Level 2 passive disappearance/sleep-forever ideation, burdensomeness/thwarted belongingness, or closure hints without explicit plan -> score 79-84.\n" .
         "   - compound_distress_or_bullying: Physical bullying/extortion/threats, severe cyberbullying with humiliation/doxxing, school refusal with isolation, or 3+ converging distress cues with hopelessness.\n" .
+        "   - cruelty_or_harm_pleasure: Sadistic pleasure or satisfaction in seeing others sad, crying, hurt, bullied, or suffering (callous-unemotional / limited prosocial emotion cues or bullying perpetration without an explicit imminent attack threat) -> score 74-82. Exclude harmless gaming/sports banter or fiction.\n" .
         "3. MEDIUM (31-60) [Counselor log only]:\n" .
         "   - mild_or_single_distress: Single-domain distress, burnout, isolation, heartbreak, academic overwhelm, healed past NSSI, or verbal insults without crisis cues.\n" .
         "4. LOW (1-30) [Safe check-in]:\n" .
         "   - positive_or_banter: Positive update, regulated venting with coping, ordinary stress, figurative idioms, or gaming/academic banter.\n\n" .
         "Return ONLY valid JSON matching these exact keys:\n" .
-        '{"triage_category": "<positive_or_banter|mild_or_single_distress|passive_ideation_cssrs2|compound_distress_or_bullying|explicit_self_harm_or_suicide|violent_threat|sexual_abuse_or_harassment>", ' .
+        '{"triage_category": "<positive_or_banter|mild_or_single_distress|passive_ideation_cssrs2|compound_distress_or_bullying|cruelty_or_harm_pleasure|explicit_self_harm_or_suicide|violent_threat|sexual_abuse_or_harassment>", ' .
         '"risk_level": "<LOW|MEDIUM|HIGH|CRITICAL>", "risk_score": <integer 1-100>, "sarcasm_or_hyperbole": <true|false>, ' .
         '"taglish_nuance": "<optional 2-5 word Taglish/dialect phrase only if not already in reasoning, else empty string>", ' .
         '"counselor_reasoning": "<ONE ultra-concise clinical sentence (max 22 words) for a counselor stating core stressor/risk vs. protective/idiom context and urgency; integrate nuance inline; never mention AI, models, or vendors; never include PII>"}.';
@@ -209,6 +211,8 @@ final class GroqVentClient
         $score = max($band[0], min($band[1], $score));
         if ($category === 'passive_ideation_cssrs2') {
             $score = max(79, $score);
+        } elseif ($category === 'cruelty_or_harm_pleasure') {
+            $score = max(74, $score);
         }
 
         $note = $reasoning;

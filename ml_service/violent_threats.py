@@ -8,7 +8,7 @@ THREATS = [
     re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"\b(?:papatayin|patayin|sasaksakin|saksakin|babarilin|barilin)\s+"
-        r"(?:(?:na|lang)\s+)*(?:(?:ko|namin|natin)\s+(?:(?:na|lang|lahat)\s+)*"
+        r"(?:(?:na|lang|talaga)\s+)*(?:(?:ko|namin|natin)\s+(?:(?:na|lang|lahat|talaga|pa)\s+)*"
         r"(?:(?:sila|siya|kayo|ka)(?:ng)?|lahat|mga\s+(?:kaibigan|kaklase)|si\s+\w+)|kita)\b",
         r"\b(?:i\s+(?:will|want\s+to|plan\s+to|intend\s+to|am\s+going\s+to)|"
         r"i['’](?:ll|m\s+(?:going\s+to|gonna))|i\s+gonna)\s+"

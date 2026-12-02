@@ -42,6 +42,7 @@ final class VentRiskAnalyzer
             'risk_percent' => (float) ($result['risk_score'] ?? $result['risk_percent']),
         ]);
         $classification = ViolentThreats::enforce($text, $classification);
+        $classification = CrueltySignals::enforce($text, $classification);
         if ($riskHistory !== []) {
             [$localTrajectory, $localProbability] = self::evaluateRiskHistory($riskHistory, $classification['risk_level']);
             if (

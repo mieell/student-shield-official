@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\CrueltySignals;
 use App\Libraries\ExplicitCrisisGuard;
 use App\Libraries\CrisisContext;
 use App\Libraries\VentRiskAnalyzer;
@@ -759,6 +760,10 @@ class VentController extends BaseController
                 // Physical abuse is NEVER a joke. Ignore sarcasm completely.
                 return ['risk_level' => 'HIGH', 'risk_percent' => 85];
             }
+        }
+        $cruelty = CrueltySignals::detect($text);
+        if ($cruelty !== null) {
+            return ['risk_level' => $cruelty['risk_level'], 'risk_percent' => $cruelty['risk_percent']];
         }
         $isJoyCryingRelief = preg_match(
             '/\b(?:sa\s+tuwa|tears\s+of\s+joy|happy\s+tears|pure\s+relief|from\s+(?:pure\s+)?relief|tears\s+of\s+relief|screaming\s+with\s+joy|crying\s+(?:with|from)\s+joy|greatest\s+miracle)\b/iu',

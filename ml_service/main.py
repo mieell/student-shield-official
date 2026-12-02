@@ -18,6 +18,7 @@ from deep_translator import GoogleTranslator, MyMemoryTranslator
 import nltk
 from risk_history import evaluate_risk_history
 from violent_threats import detect_violent_threat
+from cruelty_signals import detect_cruelty_signal
 from translation_gate import TranslationGate
 from crisis_context import current_disclosure_text
 from groq_triage import (
@@ -1392,6 +1393,8 @@ def _extract_signal_flags(text: str, scan_text: str, compiled: dict) -> tuple[di
     )
     flags["cat1"] = has_cat1_direct or has_cat1_method
     violent_threat = detect_violent_threat(text)
+    cruelty_signal = detect_cruelty_signal(text) or detect_cruelty_signal(scan_text)
+    flags["cruelty"] = cruelty_signal is not None
 
     # Suppress standalone crying keywords when context is explicitly tears of joy/pride.
     if flags["emotional"] and not any(
@@ -1492,6 +1495,13 @@ def _apply_rule_engine(
         risk_score = max(0.95, risk_score)
         reason = _append_reasoning(
             "CRITICAL: Sexual harassment, assault, or inappropriate conduct detected.",
+            expert_reasoning,
+        )
+    elif flags.get("cruelty"):
+        risk = "HIGH"
+        risk_score = max(0.76, risk_score)
+        reason = _append_reasoning(
+            "HIGH: Student expresses pleasure in seeing or causing others' distress or harm; prioritize counselor behavioral and empathy check-in.",
             expert_reasoning,
         )
     elif flags["emotional"] or flags["anhedonia"] or flags["isolation"]:
@@ -1669,7 +1679,7 @@ def _apply_rule_engine(
             risk_score = min(risk_score, 0.35)
 
     severe_flags = bool(
-        violent_threat or flags["cat1"] or flags["cat2"] or flags["sexual"] or flags["final"]
+        violent_threat or flags["cat1"] or flags["cat2"] or flags["sexual"] or flags["final"] or flags.get("cruelty")
     )
     distress_flags = any(
         flags[k] for k in (
@@ -1746,6 +1756,8 @@ def _compute_raw_severity(base_score: float, flags: dict[str, bool], risk_score:
         raw += 0.25
     if flags.get("passive_ideation"):
         raw = max(raw, 1.755)
+    if flags.get("cruelty"):
+        raw = max(raw, 1.55)
     if violent_threat:
         raw = max(raw, 1.92)
     return max(raw, float(risk_score))
