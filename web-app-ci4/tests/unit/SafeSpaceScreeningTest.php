@@ -421,6 +421,21 @@ final class SafeSpaceScreeningTest extends CIUnitTestCase
         self::assertStringContainsString('name="guardian_contact_unsafe"', $html);
         self::assertStringContainsString('tel:1553', $html);
         self::assertStringContainsString('Need urgent support', $html);
+
+        $headsUpText = 'A 16-question check-in is required before you can submit your vent.';
+        $headsUpPos = strpos($html, $headsUpText);
+        $textareaPos = strpos($html, 'id="vent_text"');
+        self::assertNotFalse($headsUpPos);
+        self::assertNotFalse($textareaPos);
+        self::assertLessThan($textareaPos, $headsUpPos);
+
+        self::assertStringContainsString('Step 1 of 2 · PHQ-9', $html);
+        self::assertStringContainsString('Step 2 of 2 · GAD-7', $html);
+        self::assertStringContainsString('id="screeningStep1"', $html);
+        self::assertStringContainsString('id="screeningStep2" data-screening-step="2" hidden', $html);
+        self::assertStringContainsString('id="screeningNextBtn"', $html);
+        self::assertStringContainsString('id="screeningBackBtn"', $html);
+
         for ($i = 1; $i <= 9; $i++) {
             self::assertStringContainsString('name="phq9[' . $i . ']"', $html);
         }

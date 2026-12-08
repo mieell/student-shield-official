@@ -292,3 +292,93 @@
 .guardian-safety-pill input {
     accent-color: #235d3a;
 }
+
+.vent-checkin-headsup {
+    margin: 0 0 12px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #f2f8f4;
+    border: 1px solid #cce0d3;
+    color: #1f442e;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.screening-stepper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.screening-step-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #cddcd3;
+    background: #ffffff;
+    color: #3a5244;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.screening-step-pill.active {
+    background: #235d3a;
+    border-color: #235d3a;
+    color: #ffffff;
+}
+.screening-step-count {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgba(35, 93, 58, 0.1);
+    color: #164a36;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.screening-step-pill.active .screening-step-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+.screening-step-nav {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+}
+.screening-step-nav--end {
+    justify-content: flex-end;
+}
+.screening-nav-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+.screening-nav-btn--primary {
+    background: #235d3a;
+    border: 1px solid #235d3a;
+    color: #ffffff;
+}
+.screening-nav-btn--primary:hover {
+    background: #1b4b2e;
+}
+.screening-nav-btn--secondary {
+    background: #ffffff;
+    border: 1px solid #b5cabd;
+    color: #1f442e;
+}
+.screening-nav-btn--secondary:hover {
+    background: #eef5f0;
+}
+@media (max-width: 560px) {
+    .screening-stepper {
+        grid-template-columns: 1fr;
+    }
+}

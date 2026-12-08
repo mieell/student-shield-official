@@ -9,6 +9,15 @@ $oldConsent = function_exists('old') && old('screening_consent') === '1';
 $oldPhq9 = function_exists('old') && is_array(old('phq9')) ? old('phq9') : [];
 $oldGad7 = function_exists('old') && is_array(old('gad7')) ? old('gad7') : [];
 $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_unsafe') ?? '') : '';
+$phq9Complete = count(array_filter(
+    array_keys($phq9Items),
+    static fn ($num): bool => isset($oldPhq9[$num]) && preg_match('/\A[0-3]\z/', (string) $oldPhq9[$num]) === 1
+)) === count($phq9Items);
+$gad7Complete = count(array_filter(
+    array_keys($gad7Items),
+    static fn ($num): bool => isset($oldGad7[$num]) && preg_match('/\A[0-3]\z/', (string) $oldGad7[$num]) === 1
+)) === count($gad7Items);
+$initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -106,6 +115,11 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
                 <form action="<?= base_url('student/vent/submit') ?>" method="POST" id="ventForm" class="student-entry-form">
                     <div class="hidden"><?= csrf_field() ?></div>
 
+                    <!-- Short heads-up before writing -->
+                    <p id="ventCheckinHeadsUp" class="vent-checkin-headsup">
+                        A 16-question check-in is required before you can submit your vent.
+                    </p>
+
                     <!-- Textarea — grows to fill space -->
                     <div class="vent-writing-field flex flex-col">
                         <div class="field-heading">
@@ -179,45 +193,70 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
                         <p id="screeningError" class="screening-error hidden" role="alert"></p>
 
                         <div id="screeningQuestions" class="screening-questions" <?= $oldConsent ? '' : 'hidden' ?>>
+                            <div id="screeningStepHeader" class="screening-stepper" role="tablist" aria-label="Wellness check-in steps">
+                                <button type="button" id="screeningStep1Tab" class="screening-step-pill<?= $initialScreeningStep === 1 ? ' active' : '' ?>" data-step-target="1" aria-current="<?= $initialScreeningStep === 1 ? 'step' : 'false' ?>">
+                                    <span>Step 1 of 2 · PHQ-9</span>
+                                    <span id="screeningStep1Count" class="screening-step-count">0 / 9</span>
+                                </button>
+                                <button type="button" id="screeningStep2Tab" class="screening-step-pill<?= $initialScreeningStep === 2 ? ' active' : '' ?>" data-step-target="2" aria-current="<?= $initialScreeningStep === 2 ? 'step' : 'false' ?>">
+                                    <span>Step 2 of 2 · GAD-7</span>
+                                    <span id="screeningStep2Count" class="screening-step-count">0 / 7</span>
+                                </button>
+                            </div>
+
                             <div class="screening-scale-note">
                                 Over the <strong>last 2 weeks</strong>, how often have you been bothered by any of the following problems?
                             </div>
 
-                            <fieldset class="screening-group" data-screening-group="phq9">
-                                <legend class="screening-group-legend">Mood Check-In (PHQ-9 · 9 questions)</legend>
-                                <?php foreach ($phq9Items as $num => $question):
-                                    $oldVal = isset($oldPhq9[$num]) ? (string) $oldPhq9[$num] : ''; ?>
-                                    <div class="screening-item" data-screening-item="phq9[<?= (int) $num ?>]">
-                                        <p class="screening-item-text"><span class="screening-item-num"><?= (int) $num ?>.</span> <?= esc($question) ?></p>
-                                        <div class="screening-options" role="radiogroup" aria-label="PHQ-9 question <?= (int) $num ?>">
-                                            <?php foreach ($screeningOptions as $score => $label): ?>
-                                                <label class="screening-option-pill">
-                                                    <input type="radio" name="phq9[<?= (int) $num ?>]" value="<?= (int) $score ?>" class="screening-radio" <?= $oldVal === (string) $score ? 'checked' : '' ?>>
-                                                    <span><?= esc($label) ?></span>
-                                                </label>
-                                            <?php endforeach; ?>
+                            <div id="screeningStep1" data-screening-step="1" <?= $initialScreeningStep === 1 ? '' : 'hidden' ?>>
+                                <fieldset class="screening-group" data-screening-group="phq9">
+                                    <legend class="screening-group-legend">Step 1 of 2 · Mood Check-In (PHQ-9 · 9 questions)</legend>
+                                    <?php foreach ($phq9Items as $num => $question):
+                                        $oldVal = isset($oldPhq9[$num]) ? (string) $oldPhq9[$num] : ''; ?>
+                                        <div class="screening-item" data-screening-item="phq9[<?= (int) $num ?>]">
+                                            <p class="screening-item-text"><span class="screening-item-num"><?= (int) $num ?>.</span> <?= esc($question) ?></p>
+                                            <div class="screening-options" role="radiogroup" aria-label="PHQ-9 question <?= (int) $num ?>">
+                                                <?php foreach ($screeningOptions as $score => $label): ?>
+                                                    <label class="screening-option-pill">
+                                                        <input type="radio" name="phq9[<?= (int) $num ?>]" value="<?= (int) $score ?>" class="screening-radio" <?= $oldVal === (string) $score ? 'checked' : '' ?>>
+                                                        <span><?= esc($label) ?></span>
+                                                    </label>
+                                                <?php endforeach; ?>
+                                            </div>
                                         </div>
-                                    </div>
-                                <?php endforeach; ?>
-                            </fieldset>
+                                    <?php endforeach; ?>
+                                </fieldset>
+                                <div class="screening-step-nav screening-step-nav--end">
+                                    <button type="button" id="screeningNextBtn" class="screening-nav-btn screening-nav-btn--primary">
+                                        Next: GAD-7 →
+                                    </button>
+                                </div>
+                            </div>
 
-                            <fieldset class="screening-group" data-screening-group="gad7">
-                                <legend class="screening-group-legend">Anxiety &amp; Worry Check-In (GAD-7 · 7 questions)</legend>
-                                <?php foreach ($gad7Items as $num => $question):
-                                    $oldVal = isset($oldGad7[$num]) ? (string) $oldGad7[$num] : ''; ?>
-                                    <div class="screening-item" data-screening-item="gad7[<?= (int) $num ?>]">
-                                        <p class="screening-item-text"><span class="screening-item-num"><?= (int) $num ?>.</span> <?= esc($question) ?></p>
-                                        <div class="screening-options" role="radiogroup" aria-label="GAD-7 question <?= (int) $num ?>">
-                                            <?php foreach ($screeningOptions as $score => $label): ?>
-                                                <label class="screening-option-pill">
-                                                    <input type="radio" name="gad7[<?= (int) $num ?>]" value="<?= (int) $score ?>" class="screening-radio" <?= $oldVal === (string) $score ? 'checked' : '' ?>>
-                                                    <span><?= esc($label) ?></span>
-                                                </label>
-                                            <?php endforeach; ?>
+                            <div id="screeningStep2" data-screening-step="2" <?= $initialScreeningStep === 2 ? '' : 'hidden' ?>>
+                                <fieldset class="screening-group" data-screening-group="gad7">
+                                    <legend class="screening-group-legend">Step 2 of 2 · Anxiety &amp; Worry Check-In (GAD-7 · 7 questions)</legend>
+                                    <?php foreach ($gad7Items as $num => $question):
+                                        $oldVal = isset($oldGad7[$num]) ? (string) $oldGad7[$num] : ''; ?>
+                                        <div class="screening-item" data-screening-item="gad7[<?= (int) $num ?>]">
+                                            <p class="screening-item-text"><span class="screening-item-num"><?= (int) $num ?>.</span> <?= esc($question) ?></p>
+                                            <div class="screening-options" role="radiogroup" aria-label="GAD-7 question <?= (int) $num ?>">
+                                                <?php foreach ($screeningOptions as $score => $label): ?>
+                                                    <label class="screening-option-pill">
+                                                        <input type="radio" name="gad7[<?= (int) $num ?>]" value="<?= (int) $score ?>" class="screening-radio" <?= $oldVal === (string) $score ? 'checked' : '' ?>>
+                                                        <span><?= esc($label) ?></span>
+                                                    </label>
+                                                <?php endforeach; ?>
+                                            </div>
                                         </div>
-                                    </div>
-                                <?php endforeach; ?>
-                            </fieldset>
+                                    <?php endforeach; ?>
+                                </fieldset>
+                                <div class="screening-step-nav">
+                                    <button type="button" id="screeningBackBtn" class="screening-nav-btn screening-nav-btn--secondary">
+                                        ← Back to PHQ-9
+                                    </button>
+                                </div>
+                            </div>
 
                             <div class="screening-urgent-bar" role="note" aria-label="Urgent support access">
                                 <span><strong>Need urgent support right now?</strong> Call the NCMH Crisis Hotline:</span>
@@ -390,10 +429,39 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
         const screeningQuestions = document.getElementById('screeningQuestions');
         const screeningProgress = document.getElementById('screeningProgress');
         const screeningError = document.getElementById('screeningError');
-        const screeningItemNames = [
-            ...Array.from({ length: 9 }, (_, idx) => `phq9[${idx + 1}]`),
-            ...Array.from({ length: 7 }, (_, idx) => `gad7[${idx + 1}]`),
-        ];
+        const screeningStep1 = document.getElementById('screeningStep1');
+        const screeningStep2 = document.getElementById('screeningStep2');
+        const screeningStep1Tab = document.getElementById('screeningStep1Tab');
+        const screeningStep2Tab = document.getElementById('screeningStep2Tab');
+        const screeningStep1Count = document.getElementById('screeningStep1Count');
+        const screeningStep2Count = document.getElementById('screeningStep2Count');
+        const screeningNextBtn = document.getElementById('screeningNextBtn');
+        const screeningBackBtn = document.getElementById('screeningBackBtn');
+        const phq9ItemNames = Array.from({ length: 9 }, (_, idx) => `phq9[${idx + 1}]`);
+        const gad7ItemNames = Array.from({ length: 7 }, (_, idx) => `gad7[${idx + 1}]`);
+        const screeningItemNames = [...phq9ItemNames, ...gad7ItemNames];
+
+        function setScreeningStep(stepNumber, scrollToTop = false) {
+            const step = Number(stepNumber) === 2 ? 2 : 1;
+            if (screeningStep1) screeningStep1.hidden = step !== 1;
+            if (screeningStep2) screeningStep2.hidden = step !== 2;
+            if (screeningStep1Tab) {
+                screeningStep1Tab.classList.toggle('active', step === 1);
+                screeningStep1Tab.setAttribute('aria-current', step === 1 ? 'step' : 'false');
+            }
+            if (screeningStep2Tab) {
+                screeningStep2Tab.classList.toggle('active', step === 2);
+                screeningStep2Tab.setAttribute('aria-current', step === 2 ? 'step' : 'false');
+            }
+            if (scrollToTop) {
+                document.getElementById('screeningStepHeader')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        screeningNextBtn?.addEventListener('click', () => setScreeningStep(2, true));
+        screeningBackBtn?.addEventListener('click', () => setScreeningStep(1, true));
+        screeningStep1Tab?.addEventListener('click', () => setScreeningStep(1, false));
+        screeningStep2Tab?.addEventListener('click', () => setScreeningStep(2, false));
 
         function showScreeningValidationError(message) {
             if (!screeningError) return;
@@ -411,13 +479,12 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
         function updateScreeningProgress() {
             const form = document.getElementById('ventForm');
             if (!form || !screeningProgress) return;
-            let answered = 0;
-            screeningItemNames.forEach(name => {
-                if (form.querySelector(`input[name="${name}"]:checked`)) {
-                    answered += 1;
-                }
-            });
+            const phq9Answered = phq9ItemNames.filter(name => Boolean(form.querySelector(`input[name="${name}"]:checked`))).length;
+            const gad7Answered = gad7ItemNames.filter(name => Boolean(form.querySelector(`input[name="${name}"]:checked`))).length;
+            const answered = phq9Answered + gad7Answered;
             screeningProgress.textContent = `${answered} / 16 answered`;
+            if (screeningStep1Count) screeningStep1Count.textContent = `${phq9Answered} / 9`;
+            if (screeningStep2Count) screeningStep2Count.textContent = `${gad7Answered} / 7`;
             if (answered === 16) {
                 clearScreeningValidationError();
             }
@@ -443,6 +510,7 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
                 updateScreeningProgress();
             });
         });
+        setScreeningStep(<?= (int) $initialScreeningStep ?>);
         updateScreeningProgress();
 
         function validateScreeningBeforeFollowUp() {
@@ -459,6 +527,7 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
             for (const name of screeningItemNames) {
                 if (!form.querySelector(`input[name="${name}"]:checked`)) {
                     const msg = 'Please answer all 16 check-in questions before sending. Your draft is saved on this page.';
+                    setScreeningStep(name.startsWith('phq9') ? 1 : 2);
                     showScreeningValidationError(msg);
                     showVentErrorToast(msg);
                     const itemCard = form.querySelector(`[data-screening-item="${name}"]`);
@@ -693,6 +762,7 @@ $oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_un
                     input.checked = false;
                 });
                 clearScreeningValidationError();
+                setScreeningStep(1);
                 syncScreeningVisibility();
                 updateScreeningProgress();
                 btn.classList.remove('opacity-90', 'cursor-wait');
