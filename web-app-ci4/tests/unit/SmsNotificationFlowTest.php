@@ -137,7 +137,13 @@ final class SmsNotificationFlowTest extends CIUnitTestCase
                 $this->alerts[] = $smsStatus;
             }
         };
-        $response = $this->init($controller, ['vent_text' => $text, 'hide_from_parents' => $hidden ? '1' : '0'])->submit();
+        $response = $this->init($controller, [
+            'vent_text' => $text,
+            'hide_from_parents' => $hidden ? '1' : '0',
+            'screening_consent' => '1',
+            'phq9' => array_fill(1, 9, '0'),
+            'gad7' => array_fill(1, 7, '0'),
+        ])->submit();
         $body = json_decode($response->getBody(), true);
         $this->assertSame('success', $body['status']);
         $this->assertSame($risk, $body['risk_level']);

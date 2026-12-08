@@ -262,9 +262,11 @@ class AdminController extends BaseController
             }
         }
         foreach ($vents as &$vent) {
+            $fallbackScreening = \App\Libraries\ScreeningExplanation::decodeScreening($vent['analysis_details'] ?? null);
             $vent['screening_analysis'] = \App\Libraries\ScreeningExplanation::decode($vent['analysis_details'] ?? null);
             $vent['analysis_source'] = $vent['screening_analysis']['source'] ?? $sources[$vent['id']] ?? 'unknown';
-            unset($vent['analysis_details']);
+            $vent['screening'] = \App\Libraries\SafeSpaceScreening::summarizeForCounselor($vent, $fallbackScreening);
+            unset($vent['analysis_details'], $vent['screening_data']);
         }
         unset($vent);
         $vents = \App\Libraries\VentRiskAnalyzer::recomputeBatchTrajectories($vents);

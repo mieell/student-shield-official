@@ -246,6 +246,9 @@ final class GroqVentClientTest extends CIUnitTestCase
         $req = $this->buildRequest('student/vent', 'POST', [
             'vent_text' => 'kapoy na kaayo diria murag wala na koy kusog',
             'emotions' => 'Tired',
+            'screening_consent' => '1',
+            'phq9' => array_fill(1, 9, '0'),
+            'gad7' => array_fill(1, 7, '0'),
         ], true);
         Services::injectMock('request', $req);
         $controller->initController($req, Services::response(), Services::logger());
@@ -316,6 +319,9 @@ final class GroqVentClientTest extends CIUnitTestCase
         $req = $this->buildRequest('student/vent', 'POST', [
             'vent_text' => 'I want to kill myself tonight',
             'emotions' => 'Hopeless',
+            'screening_consent' => '1',
+            'phq9' => array_fill(1, 9, '0'),
+            'gad7' => array_fill(1, 7, '0'),
         ], true);
         Services::injectMock('request', $req);
         $controller->initController($req, Services::response(), Services::logger());

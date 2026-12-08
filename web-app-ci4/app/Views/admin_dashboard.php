@@ -1505,6 +1505,12 @@ $pageDescriptions = [
                     if (splitPreview.followUpText) {
                         previewMeta.push('Follow-up added');
                     }
+                    if (vent.screening && vent.screening.phq9_item9_positive) {
+                        previewMeta.push('Item 9: Prompt review');
+                    }
+                    if (vent.screening && vent.screening.guardian_alert_held) {
+                        previewMeta.push('Guardian SMS held');
+                    }
 
                     let bgColor = 'bg-white';
                     let badgeClass = 'bg-gray-100 text-gray-800';
@@ -2114,6 +2120,9 @@ $pageDescriptions = [
         function openDetailModal(type, sender, timeStr, fullText, badgeText, badgeClass) {
             document.getElementById('modalFollowUpContext')?.remove();
             document.getElementById('modalStudentFeelings')?.remove();
+            document.getElementById('modalQuestionnaires')?.remove();
+            document.getElementById('modalGuardianHold')?.remove();
+            document.getElementById('modalClarifications')?.remove();
             document.getElementById('screeningExplanation')?.remove();
             document.getElementById('modalTitle').innerText = type;
             document.getElementById('modalSender').innerText = sender;

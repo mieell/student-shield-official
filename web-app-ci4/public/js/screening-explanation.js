@@ -90,28 +90,32 @@ function showScreeningExplanation(vent) {
 
     document.getElementById('modalFollowUpContext')?.remove();
     document.getElementById('modalStudentFeelings')?.remove();
+    document.getElementById('modalQuestionnaires')?.remove();
+    document.getElementById('modalGuardianHold')?.remove();
+    document.getElementById('modalClarifications')?.remove();
 
     let anchor = modalContent;
 
     const { mainText, followUpText } = splitVentFollowUp(vent.raw_text);
-    if (followUpText) {
-        modalContent.textContent = mainText || vent.raw_text || '';
-        const followUpSection = document.createElement('section');
-        followUpSection.id = 'modalFollowUpContext';
-        followUpSection.className = 'mt-4 border border-[#e7d9a7] rounded-xl p-4 bg-[#fffcf0]';
+    modalContent.textContent = mainText || vent.raw_text || '';
 
-        const followUpHeading = document.createElement('h4');
-        followUpHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#8a6500] mb-1.5';
-        followUpHeading.textContent = 'Student follow-up context';
+    const followUpSection = document.createElement('section');
+    followUpSection.id = 'modalFollowUpContext';
+    followUpSection.className = 'mt-4 border border-[#e7d9a7] rounded-xl p-4 bg-[#fffcf0]';
 
-        const followUpBody = document.createElement('p');
-        followUpBody.className = 'text-sm text-[#2d3b32] leading-relaxed whitespace-pre-wrap';
-        followUpBody.textContent = followUpText;
+    const followUpHeading = document.createElement('h4');
+    followUpHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#8a6500] mb-1.5';
+    followUpHeading.textContent = 'Student follow-up context';
 
-        followUpSection.append(followUpHeading, followUpBody);
-        anchor.after(followUpSection);
-        anchor = followUpSection;
-    }
+    const followUpBody = document.createElement('p');
+    followUpBody.className = followUpText
+        ? 'text-sm text-[#2d3b32] leading-relaxed whitespace-pre-wrap'
+        : 'text-xs text-[#61756B] italic';
+    followUpBody.textContent = followUpText || 'No additional context described by the student.';
+
+    followUpSection.append(followUpHeading, followUpBody);
+    anchor.after(followUpSection);
+    anchor = followUpSection;
 
     const feelingsSection = document.createElement('section');
     feelingsSection.id = 'modalStudentFeelings';
@@ -149,6 +153,81 @@ function showScreeningExplanation(vent) {
     }
     anchor.after(feelingsSection);
     anchor = feelingsSection;
+
+    const screening = vent.screening && typeof vent.screening === 'object' ? vent.screening : {};
+
+    if (screening.guardian_alert_held) {
+        const holdSection = document.createElement('section');
+        holdSection.id = 'modalGuardianHold';
+        holdSection.className = 'mt-4 border border-amber-300 rounded-xl p-4 bg-amber-50';
+
+        const holdHeading = document.createElement('h4');
+        holdHeading.className = 'text-xs font-bold uppercase tracking-wider text-amber-900 mb-1';
+        holdHeading.textContent = 'Guardian SMS held for student safety';
+
+        const holdReason = document.createElement('p');
+        holdReason.className = 'text-sm text-amber-900 leading-relaxed';
+        holdReason.textContent = screening.guardian_hold_label || 'Parent or guardian contact was held to protect student safety.';
+
+        holdSection.append(holdHeading, holdReason);
+        anchor.after(holdSection);
+        anchor = holdSection;
+    }
+
+    const qSection = document.createElement('section');
+    qSection.id = 'modalQuestionnaires';
+    qSection.className = 'mt-4 border border-[#d8e3db] rounded-xl p-4 bg-white';
+
+    const qHeading = document.createElement('h4');
+    qHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#235D3A] mb-2';
+    qHeading.textContent = 'PHQ-9 and GAD-7 check-in scores';
+    qSection.append(qHeading);
+
+    const qGrid = document.createElement('div');
+    qGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+    const phqCard = document.createElement('div');
+    phqCard.className = 'rounded-lg border border-[#e3ebe6] bg-[#f8fbf9] px-3.5 py-2.5';
+    const phqLabel = document.createElement('p');
+    phqLabel.className = 'text-xs font-semibold text-[#435e51]';
+    phqLabel.textContent = 'PHQ-9';
+    const phqValue = document.createElement('p');
+    phqValue.className = 'text-sm font-bold text-[#1b3629] mt-0.5';
+    phqValue.textContent = screening.completed && Number.isFinite(Number(screening.phq9_score))
+        ? `${Number(screening.phq9_score)} / 27`
+        : 'Not completed';
+    phqCard.append(phqLabel, phqValue);
+
+    const gadCard = document.createElement('div');
+    gadCard.className = 'rounded-lg border border-[#e3ebe6] bg-[#f8fbf9] px-3.5 py-2.5';
+    const gadLabel = document.createElement('p');
+    gadLabel.className = 'text-xs font-semibold text-[#435e51]';
+    gadLabel.textContent = 'GAD-7';
+    const gadValue = document.createElement('p');
+    gadValue.className = 'text-sm font-bold text-[#1b3629] mt-0.5';
+    gadValue.textContent = screening.completed && Number.isFinite(Number(screening.gad7_score))
+        ? `${Number(screening.gad7_score)} / 21`
+        : 'Not completed';
+    gadCard.append(gadLabel, gadValue);
+
+    qGrid.append(phqCard, gadCard);
+    qSection.append(qGrid);
+
+    if (screening.phq9_item9_positive) {
+        const item9Banner = document.createElement('p');
+        item9Banner.id = 'modalItem9Alert';
+        item9Banner.className = 'mt-2.5 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-xs font-bold text-red-800';
+        item9Banner.textContent = 'PHQ-9 Item 9 positive — Prompt counselor review recommended.';
+        qSection.append(item9Banner);
+    }
+
+    const qNote = document.createElement('p');
+    qNote.className = 'text-[11px] text-[#526259] mt-2';
+    qNote.textContent = 'Scored separately from the vent review priority and excluded from guardian SMS triggers.';
+    qSection.append(qNote);
+
+    anchor.after(qSection);
+    anchor = qSection;
 
     let panel = document.getElementById('screeningExplanation');
     if (!panel) {
@@ -214,6 +293,31 @@ function showScreeningExplanation(vent) {
         : 'No detailed explanation was recorded for this entry. Review the student message directly.');
     explanationBlock.append(explanationTerm, explanationBox);
     panel.append(explanationBlock);
+
+    const clarifications = Array.isArray(screening.clarifications) ? screening.clarifications : [];
+    const clarBlock = document.createElement('div');
+    clarBlock.id = 'modalClarifications';
+    clarBlock.className = 'mb-3';
+    const clarTerm = document.createElement('p');
+    clarTerm.className = 'text-xs font-semibold text-[#435e51] mb-1.5';
+    clarTerm.textContent = 'What still needs clarification';
+    clarBlock.append(clarTerm);
+    if (clarifications.length > 0) {
+        const clarList = document.createElement('ul');
+        clarList.className = 'list-disc pl-5 space-y-1 text-sm text-[#1b3629] bg-white border border-[#dce8e0] rounded-lg px-4 py-2.5';
+        clarifications.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            clarList.append(li);
+        });
+        clarBlock.append(clarList);
+    } else {
+        const clarEmpty = document.createElement('p');
+        clarEmpty.className = 'text-xs text-[#61756B] bg-white border border-[#dce8e0] rounded-lg px-3.5 py-2';
+        clarEmpty.textContent = 'No automated clarification flags were raised for this entry.';
+        clarBlock.append(clarEmpty);
+    }
+    panel.append(clarBlock);
 
     const metaRows = [
         ['Analysis source', sources[vent.analysis_source] || sources.unknown],

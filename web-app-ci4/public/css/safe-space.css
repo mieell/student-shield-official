@@ -88,3 +88,207 @@
     outline: 2px solid #235d3a;
     outline-offset: 2px;
 }
+
+/* PHQ-9 & GAD-7 brief check-in & guardian safety options */
+.screening-section {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fbf9;
+    border: 1px solid #d5e2da;
+    border-radius: 10px;
+}
+.screening-intro-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.screening-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #203d2c;
+    margin: 0 0 4px;
+}
+.screening-intro {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #42554b;
+    margin: 0;
+}
+.screening-progress {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: #e6f2ea;
+    color: #164a36;
+    font-size: 12px;
+    font-weight: 700;
+}
+.screening-consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    border: 1px solid #c6d8cd;
+    background: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1f3829;
+    cursor: pointer;
+}
+.screening-consent-checkbox {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: #235d3a;
+    flex-shrink: 0;
+}
+.screening-error {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fdf2f2;
+    border: 1px solid #f2c6c4;
+    color: #9b1c1c;
+    font-size: 13px;
+    font-weight: 700;
+}
+.screening-questions {
+    margin-top: 14px;
+}
+.screening-scale-note {
+    font-size: 13px;
+    color: #2c4637;
+    margin-bottom: 12px;
+}
+.screening-group {
+    border: 0;
+    padding: 0;
+    margin: 0 0 14px;
+}
+.screening-group-legend {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #235d3a;
+    margin-bottom: 8px;
+}
+.screening-item {
+    background: #ffffff;
+    border: 1px solid #dde7e1;
+    border-radius: 8px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+}
+.screening-item--missing {
+    border-color: #b3261e;
+    background: #fff8f8;
+}
+.screening-item-text {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #203d2c;
+    margin: 0 0 8px;
+    line-height: 1.4;
+}
+.screening-item-num {
+    color: #235d3a;
+}
+.screening-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 6px;
+}
+.screening-option-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    border: 1px solid #d5e1da;
+    background: #f9fbfa;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2c4235;
+    cursor: pointer;
+}
+.screening-option-pill:has(input:checked) {
+    background: #e7f3ec;
+    border-color: #235d3a;
+    color: #143a25;
+}
+.screening-option-pill input {
+    accent-color: #235d3a;
+    flex-shrink: 0;
+}
+.screening-urgent-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff7eb;
+    border: 1px solid #f0d7a8;
+    font-size: 12.5px;
+    color: #5c3d04;
+}
+.screening-urgent-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 700;
+}
+.screening-urgent-links a {
+    color: #235d3a;
+    text-decoration: underline;
+}
+.guardian-safety-section {
+    margin-top: 14px;
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: #fffdf7;
+    border: 1px solid #e7dec0;
+    border-radius: 10px;
+}
+.guardian-safety-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #203d2c;
+    margin: 0 0 4px;
+}
+.guardian-safety-help {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #4a5a51;
+    margin: 0 0 10px;
+}
+.guardian-safety-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.guardian-safety-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid #d5ceba;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #203d2c;
+    cursor: pointer;
+}
+.guardian-safety-pill:has(input:checked) {
+    background: #fff4cf;
+    border-color: #d9aa2e;
+}
+.guardian-safety-pill input {
+    accent-color: #235d3a;
+}

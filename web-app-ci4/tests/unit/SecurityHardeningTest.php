@@ -217,7 +217,12 @@ final class SecurityHardeningTest extends CIUnitTestCase
         $controller = new class extends VentController {
             protected function logAudit(string $action, string $entityType, int $entityId): void {}
         };
-        $req = $this->buildRequest('student/vent', 'POST', ['vent_text' => 'I feel overwhelmed today.'], '192.0.2.50', true);
+        $req = $this->buildRequest('student/vent', 'POST', [
+            'vent_text' => 'I feel overwhelmed today.',
+            'screening_consent' => '1',
+            'phq9' => array_fill(1, 9, '0'),
+            'gad7' => array_fill(1, 7, '0'),
+        ], '192.0.2.50', true);
         Services::injectMock('request', $req);
         $controller->initController($req, Services::response(), Services::logger());
 
@@ -241,7 +246,12 @@ final class SecurityHardeningTest extends CIUnitTestCase
         };
         session()->remove('last_vent_time');
         Services::resetSingle('response');
-        $fatalReq = $this->buildRequest('student/vent', 'POST', ['vent_text' => 'Simple feeling check-in.'], '192.0.2.50', true);
+        $fatalReq = $this->buildRequest('student/vent', 'POST', [
+            'vent_text' => 'Simple feeling check-in.',
+            'screening_consent' => '1',
+            'phq9' => array_fill(1, 9, '0'),
+            'gad7' => array_fill(1, 7, '0'),
+        ], '192.0.2.50', true);
         Services::injectMock('request', $fatalReq);
         $fatalController->initController($fatalReq, Services::response(), Services::logger());
         $fatalRes = $fatalController->submit();

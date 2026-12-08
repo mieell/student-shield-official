@@ -70,6 +70,12 @@ CREATE TABLE IF NOT EXISTS vent_logs (
     raw_text TEXT NOT NULL,
     emotions VARCHAR(255),
     analysis_details TEXT NULL,
+    phq9_score TINYINT UNSIGNED NULL DEFAULT NULL,
+    gad7_score TINYINT UNSIGNED NULL DEFAULT NULL,
+    phq9_item9_positive TINYINT(1) NOT NULL DEFAULT 0,
+    guardian_alert_held TINYINT(1) NOT NULL DEFAULT 0,
+    guardian_hold_reason VARCHAR(64) NULL DEFAULT NULL,
+    screening_data TEXT NULL DEFAULT NULL,
     risk_percent DECIMAL(5,2),
     risk_level VARCHAR(50),
     trajectory VARCHAR(50) DEFAULT 'INSUFFICIENT_DATA',
@@ -78,6 +84,7 @@ CREATE TABLE IF NOT EXISTS vent_logs (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NULL DEFAULT NULL,
     deleted_at DATETIME NULL DEFAULT NULL,
+    INDEX idx_vent_logs_screening_flags (phq9_item9_positive, guardian_alert_held),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 

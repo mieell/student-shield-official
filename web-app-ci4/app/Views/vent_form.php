@@ -1,3 +1,15 @@
+<?php
+$phq9Items = $phq9Items ?? \App\Libraries\SafeSpaceScreening::PHQ9_ITEMS;
+$gad7Items = $gad7Items ?? \App\Libraries\SafeSpaceScreening::GAD7_ITEMS;
+$screeningOptions = $screeningOptions ?? \App\Libraries\SafeSpaceScreening::OPTIONS;
+$oldVentText = function_exists('old') ? (string) (old('vent_text') ?? '') : '';
+$oldEmotions = function_exists('old') ? (string) (old('emotions') ?? '') : '';
+$oldEmotionsList = $oldEmotions !== '' ? array_map('trim', explode(',', $oldEmotions)) : [];
+$oldConsent = function_exists('old') && old('screening_consent') === '1';
+$oldPhq9 = function_exists('old') && is_array(old('phq9')) ? old('phq9') : [];
+$oldGad7 = function_exists('old') && is_array(old('gad7')) ? old('gad7') : [];
+$oldGuardianAnswer = function_exists('old') ? (string) (old('guardian_contact_unsafe') ?? '') : '';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,14 +113,14 @@
                             <span id="charCount" class="char-count">0 / 2,000 characters</span>
                         </div>
                         <textarea id="vent_text" name="vent_text" maxlength="2000" aria-describedby="ventStorageNote charCount" placeholder="Start wherever you feel comfortable…"
-                                  class="textarea-field" required></textarea>
+                                  class="textarea-field" required><?= esc($oldVentText) ?></textarea>
                     </div>
 
                     <!-- Mood Quick-Select -->
                     <div class="mood-picker" id="moodPicker">
                         <p id="moodPrompt" class="mood-prompt">How do you feel right now?</p>
                         <p id="moodHelp" class="mood-help">Optional. Select any feelings that fit.</p>
-                        <input type="hidden" name="emotions" id="emotionsInput" value="">
+                        <input type="hidden" name="emotions" id="emotionsInput" value="<?= esc($oldEmotions, 'attr') ?>">
                         <details id="moodDisclosure" class="mood-disclosure">
                         <summary id="moodToggle" class="mood-toggle" aria-describedby="moodHelp">
                             <span>Choose feelings</span>
@@ -132,8 +144,9 @@
                                 'Numb'        => '😶',
                                 'Scared'      => '😨',
                             ];
-                            foreach ($moodList as $mood => $emoji): ?>
-                                <button type="button" data-mood="<?= esc($mood, 'attr') ?>" aria-pressed="false" class="mood-btn">
+                            foreach ($moodList as $mood => $emoji):
+                                $isMoodActive = in_array($mood, $oldEmotionsList, true); ?>
+                                <button type="button" data-mood="<?= esc($mood, 'attr') ?>" aria-pressed="<?= $isMoodActive ? 'true' : 'false' ?>" class="mood-btn<?= $isMoodActive ? ' active' : '' ?>">
                                     <span class="mood-emoji" aria-hidden="true"><?= $emoji ?></span>
                                     <span><?= esc($mood) ?></span>
                                 </button>
@@ -145,6 +158,97 @@
                         <div id="moodSelections" class="mood-selections" aria-label="Selected feelings" hidden></div>
                         <span id="moodSelectionStatus" class="sr-only" role="status"></span>
                     </div>
+
+                    <!-- Short Check-In (PHQ-9 & GAD-7) -->
+                    <section id="screeningSection" class="screening-section" aria-labelledby="screeningHeading">
+                        <div class="screening-intro-header">
+                            <div>
+                                <h3 id="screeningHeading" class="screening-title">Brief Wellness Check-In (PHQ-9 &amp; GAD-7)</h3>
+                                <p class="screening-intro">
+                                    Along with what you wrote, these 16 short questions help your school counselor understand how your mood and stress levels have been over the past two weeks so they can support you better.
+                                </p>
+                            </div>
+                            <span id="screeningProgress" class="screening-progress" aria-live="polite">0 / 16 answered</span>
+                        </div>
+
+                        <label for="screeningConsent" class="screening-consent-label">
+                            <input type="checkbox" id="screeningConsent" name="screening_consent" value="1" class="screening-consent-checkbox" <?= $oldConsent ? 'checked' : '' ?>>
+                            <span>I agree to answer the PHQ-9 and GAD-7 wellness check-in questions so my school counselor can review them with my message.</span>
+                        </label>
+
+                        <p id="screeningError" class="screening-error hidden" role="alert"></p>
+
+                        <div id="screeningQuestions" class="screening-questions" <?= $oldConsent ? '' : 'hidden' ?>>
+                            <div class="screening-scale-note">
+                                Over the <strong>last 2 weeks</strong>, how often have you been bothered by any of the following problems?
+                            </div>
+
+                            <fieldset class="screening-group" data-screening-group="phq9">
+                                <legend class="screening-group-legend">Mood Check-In (PHQ-9 · 9 questions)</legend>
+                                <?php foreach ($phq9Items as $num => $question):
+                                    $oldVal = isset($oldPhq9[$num]) ? (string) $oldPhq9[$num] : ''; ?>
+                                    <div class="screening-item" data-screening-item="phq9[<?= (int) $num ?>]">
+                                        <p class="screening-item-text"><span class="screening-item-num"><?= (int) $num ?>.</span> <?= esc($question) ?></p>
+                                        <div class="screening-options" role="radiogroup" aria-label="PHQ-9 question <?= (int) $num ?>">
+                                            <?php foreach ($screeningOptions as $score => $label): ?>
+                                                <label class="screening-option-pill">
+                                                    <input type="radio" name="phq9[<?= (int) $num ?>]" value="<?= (int) $score ?>" class="screening-radio" <?= $oldVal === (string) $score ? 'checked' : '' ?>>
+                                                    <span><?= esc($label) ?></span>
+                                                </label>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </fieldset>
+
+                            <fieldset class="screening-group" data-screening-group="gad7">
+                                <legend class="screening-group-legend">Anxiety &amp; Worry Check-In (GAD-7 · 7 questions)</legend>
+                                <?php foreach ($gad7Items as $num => $question):
+                                    $oldVal = isset($oldGad7[$num]) ? (string) $oldGad7[$num] : ''; ?>
+                                    <div class="screening-item" data-screening-item="gad7[<?= (int) $num ?>]">
+                                        <p class="screening-item-text"><span class="screening-item-num"><?= (int) $num ?>.</span> <?= esc($question) ?></p>
+                                        <div class="screening-options" role="radiogroup" aria-label="GAD-7 question <?= (int) $num ?>">
+                                            <?php foreach ($screeningOptions as $score => $label): ?>
+                                                <label class="screening-option-pill">
+                                                    <input type="radio" name="gad7[<?= (int) $num ?>]" value="<?= (int) $score ?>" class="screening-radio" <?= $oldVal === (string) $score ? 'checked' : '' ?>>
+                                                    <span><?= esc($label) ?></span>
+                                                </label>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </fieldset>
+
+                            <div class="screening-urgent-bar" role="note" aria-label="Urgent support access">
+                                <span><strong>Need urgent support right now?</strong> Call the NCMH Crisis Hotline:</span>
+                                <span class="screening-urgent-links">
+                                    <a href="tel:1553">1553</a>
+                                    <a href="tel:09178998727">0917-899-8727</a>
+                                    <a href="#meet-section">More support options</a>
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Optional Guardian Safety Check -->
+                    <section id="guardianSafetySection" class="guardian-safety-section" aria-labelledby="guardianSafetyHeading">
+                        <h3 id="guardianSafetyHeading" class="guardian-safety-title">Guardian contact safety (Optional)</h3>
+                        <p class="guardian-safety-help">Could contacting your parent or guardian make things unsafe for you at home? If you answer Yes, urgent alerts will go to your school counselor while any parent/guardian SMS or email alert is held for safety.</p>
+                        <div class="guardian-safety-options" role="radiogroup" aria-labelledby="guardianSafetyHeading">
+                            <label class="guardian-safety-pill">
+                                <input type="radio" name="guardian_contact_unsafe" value="no" <?= $oldGuardianAnswer === 'no' ? 'checked' : '' ?>>
+                                <span>No</span>
+                            </label>
+                            <label class="guardian-safety-pill">
+                                <input type="radio" name="guardian_contact_unsafe" value="yes" <?= $oldGuardianAnswer === 'yes' ? 'checked' : '' ?>>
+                                <span>Yes, contacting them could make me unsafe</span>
+                            </label>
+                            <label class="guardian-safety-pill">
+                                <input type="radio" name="guardian_contact_unsafe" value="skip" <?= $oldGuardianAnswer === 'skip' ? 'checked' : '' ?>>
+                                <span>Prefer not to say</span>
+                            </label>
+                        </div>
+                    </section>
 
                     <div class="confidentiality-option">
                         <div class="confidentiality-copy">
@@ -272,13 +376,102 @@
     <script>
         const textarea = document.getElementById('vent_text');
         const charCount = document.getElementById('charCount');
-        textarea.addEventListener('input', function() {
-            const len = this.value.length;
+        function updateMainCharCount() {
+            const len = textarea.value.length;
             charCount.textContent = len.toLocaleString('en-PH') + ' / 2,000 characters';
             if (len > 1800) charCount.style.color = '#B3261E';
             else if (len > 1200) charCount.style.color = '#8A5700';
             else charCount.style.color = '#526259';
+        }
+        textarea.addEventListener('input', updateMainCharCount);
+        updateMainCharCount();
+
+        const screeningConsent = document.getElementById('screeningConsent');
+        const screeningQuestions = document.getElementById('screeningQuestions');
+        const screeningProgress = document.getElementById('screeningProgress');
+        const screeningError = document.getElementById('screeningError');
+        const screeningItemNames = [
+            ...Array.from({ length: 9 }, (_, idx) => `phq9[${idx + 1}]`),
+            ...Array.from({ length: 7 }, (_, idx) => `gad7[${idx + 1}]`),
+        ];
+
+        function showScreeningValidationError(message) {
+            if (!screeningError) return;
+            screeningError.textContent = message;
+            screeningError.classList.remove('hidden');
+        }
+
+        function clearScreeningValidationError() {
+            if (!screeningError) return;
+            screeningError.textContent = '';
+            screeningError.classList.add('hidden');
+            document.querySelectorAll('.screening-item--missing').forEach(el => el.classList.remove('screening-item--missing'));
+        }
+
+        function updateScreeningProgress() {
+            const form = document.getElementById('ventForm');
+            if (!form || !screeningProgress) return;
+            let answered = 0;
+            screeningItemNames.forEach(name => {
+                if (form.querySelector(`input[name="${name}"]:checked`)) {
+                    answered += 1;
+                }
+            });
+            screeningProgress.textContent = `${answered} / 16 answered`;
+            if (answered === 16) {
+                clearScreeningValidationError();
+            }
+            return answered;
+        }
+
+        function syncScreeningVisibility() {
+            if (!screeningConsent || !screeningQuestions) return;
+            const visible = Boolean(screeningConsent.checked);
+            screeningQuestions.hidden = !visible;
+            if (visible) {
+                clearScreeningValidationError();
+            }
+        }
+
+        if (screeningConsent) {
+            screeningConsent.addEventListener('change', syncScreeningVisibility);
+            syncScreeningVisibility();
+        }
+        document.querySelectorAll('.screening-radio').forEach(radio => {
+            radio.addEventListener('change', event => {
+                event.target.closest('.screening-item')?.classList.remove('screening-item--missing');
+                updateScreeningProgress();
+            });
         });
+        updateScreeningProgress();
+
+        function validateScreeningBeforeFollowUp() {
+            clearScreeningValidationError();
+            if (!screeningConsent || !screeningConsent.checked) {
+                const msg = 'Please agree to answer the check-in questions before sending. Your message is saved on this page while you decide.';
+                showScreeningValidationError(msg);
+                showVentErrorToast(msg);
+                screeningConsent?.focus();
+                screeningConsent?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return false;
+            }
+            const form = document.getElementById('ventForm');
+            for (const name of screeningItemNames) {
+                if (!form.querySelector(`input[name="${name}"]:checked`)) {
+                    const msg = 'Please answer all 16 check-in questions before sending. Your draft is saved on this page.';
+                    showScreeningValidationError(msg);
+                    showVentErrorToast(msg);
+                    const itemCard = form.querySelector(`[data-screening-item="${name}"]`);
+                    if (itemCard) {
+                        itemCard.classList.add('screening-item--missing');
+                        itemCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        itemCard.querySelector('input[type="radio"]')?.focus();
+                    }
+                    return false;
+                }
+            }
+            return true;
+        }
 
         const moodDisclosure = document.getElementById('moodDisclosure');
         const moodToggle = document.getElementById('moodToggle');
@@ -493,8 +686,15 @@
                 }
 
                 textarea.value = '';
-                charCount.textContent = '0 / 2,000 characters';
+                updateMainCharCount();
                 resetFollowUpFields();
+                if (screeningConsent) screeningConsent.checked = false;
+                document.querySelectorAll('.screening-radio, input[name="guardian_contact_unsafe"]').forEach(input => {
+                    input.checked = false;
+                });
+                clearScreeningValidationError();
+                syncScreeningVisibility();
+                updateScreeningProgress();
                 btn.classList.remove('opacity-90', 'cursor-wait');
                 btn.style.background = 'var(--form-primary)';
                 text.innerText = 'Submitted Securely';
@@ -576,6 +776,9 @@
             if (!textarea.value.trim()) {
                 showVentErrorToast('Please write a message before submitting.');
                 textarea.focus();
+                return;
+            }
+            if (!validateScreeningBeforeFollowUp()) {
                 return;
             }
             openFollowUpModal();

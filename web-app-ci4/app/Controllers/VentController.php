@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Libraries\CrueltySignals;
 use App\Libraries\ExplicitCrisisGuard;
 use App\Libraries\CrisisContext;
+use App\Libraries\SafeSpaceScreening;
 use App\Libraries\VentRiskAnalyzer;
 use App\Libraries\ViolentThreats;
 
@@ -13,7 +14,12 @@ class VentController extends BaseController
     public function index()
     {
         if (!$this->hasRole(0)) return $this->forbidden();
-        return view('vent_form');
+        return view('vent_form', [
+            'phq9Items' => SafeSpaceScreening::PHQ9_ITEMS,
+            'gad7Items' => SafeSpaceScreening::GAD7_ITEMS,
+            'screeningOptions' => SafeSpaceScreening::OPTIONS,
+            'questionnaireApproved' => SafeSpaceScreening::QUESTIONNAIRE_APPROVED,
+        ]);
     }
 
     public static function mergeFollowUp(string $ventText, string $followUpNote = ''): string
@@ -79,7 +85,20 @@ class VentController extends BaseController
             if ($this->request->isAJAX()) {
                 return $this->response->setJSON(['status' => 'error', 'message' => 'Your vent is too long. Please keep it under 5000 characters.']);
             }
-            return redirect()->back()->with('error', 'Your vent is too long. Please keep it under 5000 characters.');
+            return redirect()->back()->withInput()->with('error', 'Your vent is too long. Please keep it under 5000 characters.');
+        }
+
+        // Required PHQ-9 + GAD-7 check-in and optional guardian safety question validation
+        // Runs before any analysis call or rate-limit cooldown so drafts are preserved on error.
+        $screening = SafeSpaceScreening::parse((array) $this->request->getPost());
+        if (!$screening['ok']) {
+            if ($this->request->isAJAX()) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'status' => 'error',
+                    'message' => $screening['message'],
+                ]);
+            }
+            return redirect()->back()->withInput()->with('error', $screening['message']);
         }
 
         // --- 1. CALL ML SERVICE FOR RISK ANALYSIS ---
@@ -150,10 +169,15 @@ class VentController extends BaseController
         $trajectory = $assessment['trajectory'];
         $escalationProbability = $assessment['escalation_probability'];
 
-        // --- 2. DATA PRIVACY SECURE ENCRYPTION ---
+        // --- 2. SCORE QUESTIONNAIRES IN PHP & ENCRYPT SENSITIVE PAYLOADS ---
+        $hasContext = trim($followUpNote) !== '' || mb_stripos($text, 'Additional context:') !== false;
+        $screeningRecord = SafeSpaceScreening::buildRecord($screening, $text, $hasContext, $riskLevel);
+        $screeningSummary = SafeSpaceScreening::compactSummary($screeningRecord);
+
         try {
             $encrypter = \Config\Services::encrypter();
             $encryptedText = bin2hex($encrypter->encrypt($text));
+            $encryptedScreening = SafeSpaceScreening::encodeRecord($screeningRecord);
         } catch (\Throwable $e) {
             log_message('critical', 'Vent encryption failed: ' . $e->getMessage());
             $msg = 'Your check-in could not be encrypted right now. Please try again shortly.';
@@ -163,7 +187,7 @@ class VentController extends BaseController
                     'message' => $msg
                 ]);
             }
-            return redirect()->back()->with('error', $msg);
+            return redirect()->back()->withInput()->with('error', $msg);
         }
 
         // --- 3. SAVE TO DATABASE ---
@@ -181,7 +205,25 @@ class VentController extends BaseController
         try {
             $fields = $db->getFieldNames('vent_logs');
             if (in_array('analysis_details', $fields, true)) {
-                $insertData['analysis_details'] = \App\Libraries\ScreeningExplanation::encode($assessment);
+                $insertData['analysis_details'] = \App\Libraries\ScreeningExplanation::encode($assessment, $screeningSummary);
+            }
+            if (in_array('phq9_score', $fields, true)) {
+                $insertData['phq9_score'] = $screeningRecord['phq9_score'];
+            }
+            if (in_array('gad7_score', $fields, true)) {
+                $insertData['gad7_score'] = $screeningRecord['gad7_score'];
+            }
+            if (in_array('phq9_item9_positive', $fields, true)) {
+                $insertData['phq9_item9_positive'] = $screeningRecord['phq9_item9_positive'] ? 1 : 0;
+            }
+            if (in_array('guardian_alert_held', $fields, true)) {
+                $insertData['guardian_alert_held'] = $screeningRecord['guardian_alert_held'] ? 1 : 0;
+            }
+            if (in_array('guardian_hold_reason', $fields, true)) {
+                $insertData['guardian_hold_reason'] = $screeningRecord['guardian_hold_reason'];
+            }
+            if (in_array('screening_data', $fields, true)) {
+                $insertData['screening_data'] = $encryptedScreening;
             }
             if (in_array('trajectory', $fields)) {
                 $insertData['trajectory'] = $trajectory;
@@ -199,10 +241,13 @@ class VentController extends BaseController
         $this->logAudit('CREATE_VENT', 'vent', $ventId);
         // Keep provenance separate from model-performance evaluation and student-facing responses.
         $this->logAudit('VENT_ANALYSIS_' . strtoupper($assessment['source']), 'vent', $ventId);
+        if ($screeningRecord['guardian_alert_held']) {
+            $this->logAudit('GUARDIAN_ALERT_HELD', 'vent', $ventId);
+        }
 
 
-        // --- 4. TRIGGER ALERTS IF CRITICAL OR HIGH ---
-        if ($riskLevel === 'CRITICAL' || $riskLevel === 'HIGH') {
+        // --- 4. TRIGGER ALERTS (CRITICAL, HIGH, OR POSITIVE PHQ-9 ITEM 9) ---
+        if ($riskLevel === 'CRITICAL' || $riskLevel === 'HIGH' || $screeningRecord['phq9_item9_positive']) {
             try {
                 $user = $db->table('users')
                     ->select('users.*')
@@ -213,13 +258,22 @@ class VentController extends BaseController
                     $studentName = $user->name ?? 'A student';
                     $firstName = explode(' ', trim($studentName))[0];
                     $guardianSettings = \App\Libraries\GuardianAlertRouting::settings($db, (int) $userId);
-                    $guardianRoute = \App\Libraries\GuardianAlertRouting::resolve((array) $user, $guardianSettings);
+                    $effectiveGuardianSettings = $screeningRecord['guardian_alert_held'] && $guardianSettings !== null
+                        ? array_merge($guardianSettings, ['unsafe_guardian' => 1])
+                        : $guardianSettings;
+                    $guardianRoute = \App\Libraries\GuardianAlertRouting::resolve((array) $user, $effectiveGuardianSettings);
                     $parentNote = $guardianRoute['note'] === '' ? '' : ' ' . $guardianRoute['note'];
+                    $holdNote = $screeningRecord['guardian_alert_held'] && $screeningRecord['guardian_hold_label'] !== ''
+                        ? ' Guardian safety hold active: ' . $screeningRecord['guardian_hold_label']
+                        : '';
+                    $item9Note = $screeningRecord['phq9_item9_positive']
+                        ? ' PHQ-9 item 9 was positive; prioritize prompt review.'
+                        : '';
 
                     if ($riskLevel === 'CRITICAL') {
                         // ALWAYS alert the counselor immediately for any CRITICAL vent
                         $this->triggerCounselorEmergencyAlert(
-                            "URGENT: {$studentName} ({$user->section}) submitted a CRITICAL risk vent. Please review the dashboard immediately.{$parentNote}",
+                            "URGENT: {$studentName} ({$user->section}) submitted a CRITICAL risk vent. Please review the dashboard immediately.{$holdNote}{$parentNote}{$item9Note}",
                             "CRITICAL Emergency Alert: {$studentName}",
                             "vent:{$ventId}:critical-counselor",
                             'StudentShield: CRITICAL alert. Review the counselor dashboard immediately.'
@@ -236,10 +290,18 @@ class VentController extends BaseController
                         // HIGH RISK: Alert counselor exclusively to handle professionally at school
                         // (We do NOT alert parents on HIGH to prevent alarm fatigue and helicopter parenting)
                         $this->triggerCounselorEmergencyAlert(
-                            "HIGH PRIORITY: {$studentName} ({$user->section}) submitted a HIGH risk vent ({$sentimentScore}%). Please schedule a counseling session or wellness check-in.{$parentNote}",
+                            "HIGH PRIORITY: {$studentName} ({$user->section}) submitted a HIGH risk vent ({$sentimentScore}%). Please schedule a counseling session or wellness check-in.{$holdNote}{$parentNote}{$item9Note}",
                             "High Risk Counselor Notice: {$studentName}",
                             "vent:{$ventId}:high-counselor",
                             'StudentShield: HIGH-priority alert. Open the counselor dashboard to arrange a student check-in.'
+                        );
+                    } elseif ($screeningRecord['phq9_item9_positive']) {
+                        // Prompt counselor review for positive PHQ-9 item 9 without alerting parent/guardian.
+                        $this->triggerCounselorEmergencyAlert(
+                            "PROMPT REVIEW: {$studentName} ({$user->section}) submitted a Safe Space check-in with a positive PHQ-9 item 9 response. Please review the counselor dashboard promptly.{$holdNote}",
+                            "Prompt Counselor Review (PHQ-9 Item 9): {$studentName}",
+                            "vent:{$ventId}:item9-counselor",
+                            'StudentShield: Prompt counselor review flagged on Safe Space check-in. Open the counselor dashboard.'
                         );
                     }
                 }
@@ -301,7 +363,7 @@ class VentController extends BaseController
         return false;
     }
 
-    private function triggerSmsAlert($parentPhone, string $eventKey)
+    protected function triggerSmsAlert($parentPhone, string $eventKey)
     {
         $message = 'StudentShield: Please contact the SVBSM Guidance Office promptly about a student safety concern.';
         $result = \Config\Services::smsGateway()->send((string) $parentPhone, $message, $eventKey);
@@ -309,7 +371,7 @@ class VentController extends BaseController
         return $result['accepted'];
     }
 
-    private function triggerEmailAlert($parentEmail, $studentName = 'your child')
+    protected function triggerEmailAlert($parentEmail, $studentName = 'your child')
     {
         $subject = 'StudentShield: Urgent Guidance Office follow-up';
         $safeName = htmlspecialchars((string) $studentName, ENT_QUOTES, 'UTF-8');
@@ -387,7 +449,7 @@ class VentController extends BaseController
         );
     }
 
-    private function triggerCounselorEmergencyAlert($message, $subject, string $eventKey, string $smsMessage)
+    protected function triggerCounselorEmergencyAlert($message, $subject, string $eventKey, string $smsMessage)
     {
         // 1. Text the default Counselor Phone
         $counselorPhone = env('COUNSELOR_PHONE', '');
