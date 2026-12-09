@@ -15,7 +15,11 @@ final class VentProgress
 
     public function available(): bool
     {
-        return $this->db->tableExists('vent_logs') && $this->db->fieldExists('student_update_read_at', 'vent_logs');
+        if (!$this->db->tableExists('vent_logs')) {
+            return false;
+        }
+        $fields = array_flip($this->db->getFieldNames('vent_logs'));
+        return isset($fields['resolution_status'], $fields['student_update'], $fields['student_update_read_at']);
     }
 
     public function close(int $id, string $outcome, string $update): bool
@@ -25,17 +29,19 @@ final class VentProgress
             throw new \InvalidArgumentException('Choose a resolution and enter a student update of 1–1,000 characters.');
         }
 
-        $saved = $this->db->table('vent_logs')
+        $query = $this->db->table('vent_logs')
             ->where('id', $id)
-            ->where('deleted_at', null)
-            ->where('resolution_status', null)
-            ->update([
-                'status' => 'Reviewed',
-                'resolution_status' => $outcome,
-                'student_update' => bin2hex(\Config\Services::encrypter()->encrypt($update)),
-                'student_update_read_at' => null,
-                'updated_at' => ManilaTime::now(),
-            ]);
+            ->where('resolution_status', null);
+        if ($this->db->fieldExists('deleted_at', 'vent_logs')) {
+            $query->where('deleted_at', null);
+        }
+
+        $saved = $query->update([
+            'status' => 'Reviewed',
+            'resolution_status' => $outcome,
+            'student_update' => bin2hex(\Config\Services::encrypter()->encrypt($update)),
+            'student_update_read_at' => null,
+        ] + ManilaTime::stampFields($this->db, 'vent_logs', ['updated_at']));
 
         return $saved && $this->db->affectedRows() === 1;
     }

@@ -302,7 +302,7 @@ class AdminController extends BaseController
         } catch (\InvalidArgumentException $e) {
             return $dashboard->with('error', $e->getMessage());
         } catch (\Throwable $e) {
-            log_message('error', 'Could not save the vent resolution for entry {id}', ['id' => (int) $id]);
+            log_message('error', 'Could not save the vent resolution for entry {id}: {err}', ['id' => (int) $id, 'err' => $e->getMessage()]);
             return $dashboard->with('error', 'The resolution could not be saved. Please try again.');
         }
         if (!$closed) {

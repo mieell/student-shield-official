@@ -152,6 +152,29 @@ final class RoleSeparationTest extends CIUnitTestCase
         }
     }
 
+    public function testVentProgressCloseWorksWithoutUpdatedAtColumn(): void
+    {
+        $config = new \Config\Encryption();
+        $config->key = random_bytes(32);
+        \CodeIgniter\Config\Factories::injectMock('config', 'Encryption', $config);
+        Services::resetSingle('encrypter');
+        $db = Database::connect(['DBDriver' => 'SQLite3', 'database' => ':memory:', 'DBPrefix' => '', 'DBDebug' => true], false);
+        try {
+            $db->query('CREATE TABLE vent_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, raw_text TEXT, status TEXT, resolution_status TEXT, student_update TEXT, student_update_read_at TEXT, deleted_at TEXT)');
+            $db->table('vent_logs')->insert(['id' => 1, 'user_id' => 10, 'raw_text' => 'abc', 'status' => 'Pending']);
+            $progress = new \App\Libraries\VentProgress($db);
+            $this->assertTrue($progress->available());
+            $this->assertTrue($progress->close(1, 'Solved', 'Guidance session completed.'));
+            $row = $db->table('vent_logs')->where('id', 1)->get()->getRowArray();
+            $this->assertSame('Reviewed', $row['status']);
+            $this->assertSame('Solved', $row['resolution_status']);
+        } finally {
+            $db->close();
+            Services::resetSingle('encrypter');
+            \CodeIgniter\Config\Factories::reset('config', 'Encryption');
+        }
+    }
+
     public function testClosingVerifiedReportUpdatesOnlyThatReportAndStudentView(): void
     {
         $this->rbacDb->table('bully_reports')->insert(['id' => 731, 'reporter_student_id' => 10, 'status' => 'verified', 'created_at' => '2026-11-01 10:00:00']);
