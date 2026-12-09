@@ -643,9 +643,19 @@ $pageDescriptions = [
                     </div>
                 </div>
                 <?php if ($dashboardPage === 'vents'): ?>
-                <div class="stat-card green-accent p-3.5 sm:p-5">
-                    <p class="text-xs font-semibold text-gray-600">Approved StudentShield Accounts</p>
-                    <p class="text-xl font-bold text-[#235D3A]"><?= number_format($total_enrolled ?? 0) ?></p>
+                <div class="stat-card green-accent flex items-center gap-3 p-3.5 sm:p-5">
+                    <div class="h-9 w-9 rounded-lg bg-[#235D3A]/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span class="text-[9px] sm:text-[10px] text-gray-600 font-semibold uppercase tracking-wider truncate">Approved StudentShield Accounts</span>
+                        <span class="text-xl sm:text-2xl font-bold text-[#235D3A] leading-tight"
+                            id="stat-enrolled"><?= number_format($total_enrolled ?? 0) ?></span>
+                    </div>
                 </div>
                 <?php endif; ?>
                 <?php if ($dashboardPage === 'analytics'): ?>
@@ -1669,7 +1679,13 @@ $pageDescriptions = [
                                         ${isResolved ? 'Record outcome' : 'Close vent'}
                                     </button>
                                 ` : (!showArchivedVents ? `
-                                    <span class="text-xs font-semibold px-3 py-2 rounded-md ${statusColor}">${escapeHtml(vent.resolution_status || 'Reviewed')}</span>
+                                    <span class="block w-full text-center text-xs font-semibold px-3 py-2 rounded-md ${statusColor}">${escapeHtml(vent.resolution_status || 'Reviewed')}</span>
+                                    <form action="<?= base_url('admin/vent/undo/') ?>${vent.id}" method="POST" class="block w-full">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" onclick="return confirm('Undo this resolution and return the vent to pending?');" class="w-full text-center text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-md transition-colors">
+                                            Undo
+                                        </button>
+                                    </form>
                                 ` : '')}
 
                                 ${showArchivedVents ? `

@@ -46,6 +46,29 @@ final class VentProgress
         return $saved && $this->db->affectedRows() === 1;
     }
 
+    public function reopen(int $id): bool
+    {
+        $query = $this->db->table('vent_logs')
+            ->where('id', $id)
+            ->groupStart()
+                ->where('resolution_status !=', null)
+                ->orWhere('status', 'Reviewed')
+            ->groupEnd();
+        if ($this->db->fieldExists('deleted_at', 'vent_logs')) {
+            $query->where('deleted_at', null);
+        }
+
+        $payload = ['status' => 'Pending'] + ManilaTime::stampFields($this->db, 'vent_logs', ['updated_at']);
+        if ($this->available()) {
+            $payload['resolution_status'] = null;
+            $payload['student_update'] = null;
+            $payload['student_update_read_at'] = null;
+        }
+
+        $reopened = $query->update($payload);
+        return $reopened && $this->db->affectedRows() === 1;
+    }
+
     private function studentEntries(int $studentId): BaseBuilder
     {
         return $this->db->table('vent_logs')->where('user_id', $studentId);

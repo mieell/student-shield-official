@@ -617,6 +617,15 @@
             return;
         }
 
+        var escapeProfileText = function (val) {
+            return String(val || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        };
+
         var html = '';
         allItems.forEach(function (item) {
             var dateStr = formatPHDate(item.date, { month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: true }, 'en-US');
@@ -633,14 +642,6 @@
                         rl === 'MEDIUM' ? 'bg-yellow-500' : 'bg-green-500';
 
                 var isVentDone = v.status === 'Resolved' || v.status === 'Reviewed';
-                var escapeProfileText = function (val) {
-                    return String(val || '')
-                        .replace(/&/g, '&amp;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;')
-                        .replace(/"/g, '&quot;')
-                        .replace(/'/g, '&#039;');
-                };
                 var feelingsHtml = '';
                 if (typeof parseStudentEmotions === 'function') {
                     var feelingsList = parseStudentEmotions(v.emotions);

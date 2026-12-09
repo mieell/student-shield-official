@@ -48,6 +48,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->get('/admin/' . $page, 'AdminController::dashboard/' . $page);
     }
     $routes->post('/admin/vent/resolve/(:num)', 'AdminController::resolveVent/$1');
+    $routes->post('/admin/vent/undo/(:num)', 'AdminController::undoVent/$1');
     $routes->post('/admin/vent/delete/(:num)', 'AdminController::deleteVent/$1');
     $routes->post('/admin/vent/delete-multiple', 'AdminController::deleteMultipleVents');
     $routes->post('/admin/vent/restore/(:num)', 'AdminController::restoreVent/$1');

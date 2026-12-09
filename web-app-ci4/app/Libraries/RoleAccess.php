@@ -33,7 +33,7 @@ final class RoleAccess
             '#^admin/(vents|incidents|sessions|alerts|analytics)$#',
             '#^admin/api/(pending-meetings|pending-registrations|vents|incidents|alerts|student-profile/[0-9]+|case-summary/[0-9]+(?:/meeting/pending)?)$#',
             '#^admin/evidence/[^/]+$#',
-            '#^admin/vent/((resolve|delete|restore)/[0-9]+|(delete|restore)-multiple)$#',
+            '#^admin/vent/((resolve|undo|delete|restore)/[0-9]+|(delete|restore)-multiple)$#',
             '#^admin/incident/((resolve|verify|reject|undo|delete|restore)/[0-9]+|(delete|restore)-multiple)$#',
             '#^admin/case-summary/([0-9]+(?:/(note|status|meeting/(start|cancel)))?|note/delete/[0-9]+)$#',
             '#^admin/(approve-student|reject-student)/[0-9]+$#',

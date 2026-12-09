@@ -312,6 +312,24 @@ class AdminController extends BaseController
         return $dashboard->with('message', 'Resolution saved and the student can view your update in My vents.');
     }
 
+    public function undoVent($id)
+    {
+        if (!$this->guardStaffAccess()) return $this->forbidden();
+        $progress = new \App\Libraries\VentProgress(\Config\Database::connect());
+        $dashboard = redirect()->to(site_url('admin/vents'));
+        try {
+            $reopened = $progress->reopen((int) $id);
+        } catch (\Throwable $e) {
+            log_message('error', 'Could not undo vent resolution for entry {id}: {err}', ['id' => (int) $id, 'err' => $e->getMessage()]);
+            return $dashboard->with('error', 'Could not undo the vent resolution. Please try again.');
+        }
+        if (!$reopened) {
+            return $dashboard->with('error', 'The vent is archived, unavailable, or already pending.');
+        }
+        $this->logAudit('UNDO_TO_PENDING', 'vent', (int) $id);
+        return $dashboard->with('message', 'Vent resolution undone and returned to pending.');
+    }
+
     public function deleteVent($id)
     {
         return $this->setArchiveState('vent_logs', (int) $id, \App\Libraries\ManilaTime::now(), 'SOFT_DELETE', 'vent', '/admin/dashboard', "Vent Entry #$id archived (soft-deleted).");

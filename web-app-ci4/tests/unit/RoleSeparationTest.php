@@ -168,6 +168,20 @@ final class RoleSeparationTest extends CIUnitTestCase
             $row = $db->table('vent_logs')->where('id', 1)->get()->getRowArray();
             $this->assertSame('Reviewed', $row['status']);
             $this->assertSame('Solved', $row['resolution_status']);
+
+            // Counselor can undo a resolved vent back to Pending.
+            $this->login(0);
+            $this->assertSame(403, $this->controller(AdminController::class, 'admin/vent/undo/1')->undoVent(1)->getStatusCode());
+            $this->assertFalse(\App\Libraries\RoleAccess::allows(0, 'admin/vent/undo/1'));
+            $this->assertTrue(\App\Libraries\RoleAccess::allows(1, 'admin/vent/undo/1'));
+
+            $this->login(1);
+            $this->assertTrue($progress->reopen(1));
+            $reopened = $db->table('vent_logs')->where('id', 1)->get()->getRowArray();
+            $this->assertSame('Pending', $reopened['status']);
+            $this->assertNull($reopened['resolution_status']);
+            $this->assertNull($reopened['student_update']);
+            $this->assertNull($reopened['student_update_read_at']);
         } finally {
             $db->close();
             Services::resetSingle('encrypter');
