@@ -10,9 +10,9 @@ final class PrincipalOverviewViewTest extends CIUnitTestCase
     {
         $filters = \App\Libraries\SchoolAnalytics::filters(['section' => '=1+2']);
         $report = [
-            'filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0),
+            'filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'enrolled', 'vents', 'bullying', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0),
             'change_percent' => -25.0, 'previous_events' => 4,
-            'groups' => ['trend' => [['label' => $filters['start'], 'total' => 3]], 'risk' => [], 'category' => [], 'grade' => [], 'section' => []],
+            'groups' => ['trend' => [['label' => $filters['start'], 'total' => 3, 'vents' => 2, 'bullying' => 1]], 'risk' => [], 'category' => [], 'grade' => [], 'section' => []],
         ];
         $path = WRITEPATH . 'cache/test-summary-' . bin2hex(random_bytes(8)) . '.zip';
         try {
@@ -23,7 +23,11 @@ final class PrincipalOverviewViewTest extends CIUnitTestCase
             $this->assertSame('=1+2', (string) $summary->xpath('//s:c[@r="B6" and @t="inlineStr"]//s:t')[0]);
             $this->assertSame('-0.25', (string) $summary->xpath('//s:c[@s="5"]/s:v')[0]);
             $this->assertCount(0, $summary->xpath('//s:f'));
-            $this->assertStringContainsString('<v>3</v>', $zip['xl/worksheets/sheet2.xml']->getContent());
+            $daily = simplexml_load_string($zip['xl/worksheets/sheet2.xml']->getContent());
+            $daily->registerXPathNamespace('s', 'http://schemas.openxmlformats.org/spreadsheetml/2006/main');
+            $this->assertSame('2', (string) $daily->xpath('//s:c[@r="B5"]/s:v')[0]);
+            $this->assertSame('1', (string) $daily->xpath('//s:c[@r="C5"]/s:v')[0]);
+            $this->assertSame('3', (string) $daily->xpath('//s:c[@r="D5"]/s:v')[0]);
             $this->assertStringContainsString('No matching events', $zip['xl/worksheets/sheet3.xml']->getContent());
         } finally {
             unset($zip);
@@ -36,7 +40,7 @@ final class PrincipalOverviewViewTest extends CIUnitTestCase
         helper(['url', 'form']);
         session()->set(['role' => 3, 'name' => 'Principal']);
         $filters = \App\Libraries\SchoolAnalytics::filters(['grade' => '<script>alert(1)</script>']);
-        $report = ['filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0), 'change_percent' => null, 'previous_events' => 0, 'groups' => array_fill_keys(['trend', 'risk', 'category', 'grade', 'section'], [])];
+        $report = ['filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'enrolled', 'vents', 'bullying', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0), 'change_percent' => null, 'previous_events' => 0, 'groups' => array_fill_keys(['trend', 'risk', 'category', 'grade', 'section'], [])];
         $html = view('principal_dashboard', ['report' => $report, 'options' => ['grades' => [], 'sections' => []]]);
         $dom = new \DOMDocument();
         @$dom->loadHTML($html);

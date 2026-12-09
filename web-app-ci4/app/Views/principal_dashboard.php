@@ -34,13 +34,14 @@ $riskTotal = array_sum($riskCounts);
 </div>
 
 <div class="report-workspace">
-<section class="metric-grid" aria-label="Filtered key metrics">
+<section class="metric-grid overview-metrics" aria-label="School overview metrics">
+<div class="metric"><span>Total Enrolled Students</span><strong><?= number_format($m['enrolled']) ?></strong><small>School-wide</small></div>
 <?php foreach (['registered' => 'Students registered in period', 'active' => 'Active student accounts', 'events' => 'Events in period', 'attention' => 'Need counselor attention'] as $key => $label): ?><div class="metric"><span><?= esc($label) ?></span><strong><?= number_format($m[$key]) ?></strong></div><?php endforeach; ?>
 </section>
 <div class="report-context"><div class="report-current-counts"><?php foreach (['today_count' => 'Today', 'week_count' => 'This week', 'month_count' => 'This month'] as $key => $label): ?><span><?= $label ?> <strong><?= number_format($m[$key]) ?></strong></span><?php endforeach; ?></div><p><strong><?= $report['change_percent'] === null ? 'No baseline' : esc(($report['change_percent'] > 0 ? '+' : '') . $report['change_percent'] . '%') ?></strong> events vs previous <?= count($groups['trend']) ?> days · <?= (int) $report['previous_events'] ?> previous events</p></div>
 <div class="analytics-charts"><section class="role-panel" aria-labelledby="trendTitle"><h2 id="trendTitle">Events over time</h2>
 <?= view('partials/daily_trend_chart', ['trendRows' => $groups['trend']]) ?>
-<details><summary>View daily counts</summary><div class="aggregate-scroll"><table class="aggregate-table"><thead><tr><th>Date</th><th>Events</th></tr></thead><tbody><?php foreach ($groups['trend'] as $row): ?><tr><td><?= esc($row['label']) ?></td><td><?= $row['total'] ?></td></tr><?php endforeach; ?></tbody></table></div></details>
+<details><summary>View daily counts</summary><div class="aggregate-scroll"><table class="aggregate-table"><thead><tr><th scope="col">Date</th><th scope="col">Vent submissions</th><th scope="col">Bullying reports</th><th scope="col">Combined submissions</th></tr></thead><tbody><?php foreach ($groups['trend'] as $row): ?><tr><td><?= esc($row['label']) ?></td><td><?= $row['vents'] ?></td><td><?= $row['bullying'] ?></td><td><?= $row['total'] ?></td></tr><?php endforeach; ?></tbody></table></div></details>
 </section>
 <section class="role-panel report-risk"><h2>Safe Space risk</h2><p class="report-risk-total"><?= number_format($riskTotal) ?> classified <?= $riskTotal === 1 ? 'entry' : 'entries' ?></p>
 <?php if (!$riskTotal): ?><p>No classified Safe Space entries in this period.</p><?php else: ?>
@@ -66,7 +67,7 @@ $riskTotal = array_sum($riskCounts);
         <details class="report-information-note">
             <summary>How these numbers are counted</summary>
             <div>
-                <p>All summaries use the selected filters. Registered and active counts refer to accounts registered during this period; event and risk filters further limit those counts to accounts with matching events.</p>
+                <p>The school-wide enrollment count includes all approved student accounts. Activity summaries use the selected filters. Registered and active counts refer to accounts registered during this period; event and risk filters further limit those counts to accounts with matching events.</p>
                 <p>Today/week/month counts are intersected with your selected period. <strong>Active</strong> means approved and enabled, not currently online.</p>
             </div>
         </details>

@@ -69,12 +69,19 @@ final class SchoolAnalytics
         return $this->db->query($sql, $params)->getResultArray();
     }
 
+    public function totalEnrolledStudents(): int
+    {
+        // Approved student accounts represent the roster. A reporting filter or access restriction does not change enrollment.
+        return $this->db->table('users')->where('role_id', 0)->where('registration_status', 'approved')->countAllResults();
+    }
+
     public function summary(array $f): array
     {
+        ManilaTime::syncDatabaseSession($this->db);
         [$where, $params] = $this->where($f);
         $events = $this->events();
         $today = new DateTimeImmutable($f['today'], ManilaTime::zone());
-        $stats = $this->rows("SELECT COUNT(*) AS events,
+        $stats = $this->rows("SELECT
             SUM(CASE WHEN e.occurred_at >= ? AND e.occurred_at < ? THEN 1 ELSE 0 END) AS today_count,
             SUM(CASE WHEN e.occurred_at >= ? AND e.occurred_at < ? THEN 1 ELSE 0 END) AS week_count,
             SUM(CASE WHEN e.occurred_at >= ? AND e.occurred_at < ? THEN 1 ELSE 0 END) AS month_count,
@@ -97,15 +104,27 @@ final class SchoolAnalytics
         [$previousWhere, $previousParams] = $this->where($previous);
         $prior = (int) $this->rows("SELECT COUNT(*) AS n FROM $events WHERE $previousWhere", $previousParams)[0]['n'];
         $groups = [];
-        foreach (['category' => 'e.category', 'risk' => 'e.risk', 'grade' => "COALESCE(NULLIF(e.grade, ''), 'Not specified')", 'section' => "COALESCE(NULLIF(e.section, ''), 'Not specified')", 'trend' => 'DATE(e.occurred_at)'] as $key => $expr) {
+        foreach (['category' => 'e.category', 'risk' => 'e.risk', 'grade' => "COALESCE(NULLIF(e.grade, ''), 'Not specified')", 'section' => "COALESCE(NULLIF(e.section, ''), 'Not specified')"] as $key => $expr) {
             $riskOnly = $key === 'risk' ? " AND e.category = 'Safe Space'" : '';
             $groups[$key] = $this->rows("SELECT $expr AS label, COUNT(*) AS total FROM $events WHERE $where $riskOnly GROUP BY $expr ORDER BY $expr", $params);
         }
-        // Fill zero-event dates so the trend shows quiet days too.
-        $daily = array_column($groups['trend'], 'total', 'label'); $groups['trend'] = [];
+        $daily = $this->rows("SELECT DATE(e.occurred_at) AS label,
+            SUM(CASE WHEN e.category = 'Safe Space' THEN 1 ELSE 0 END) AS vents,
+            SUM(CASE WHEN e.category = 'Bullying' THEN 1 ELSE 0 END) AS bullying
+            FROM $events WHERE $where GROUP BY DATE(e.occurred_at)", $params);
+        $daily = array_column($daily, null, 'label');
+        $groups['trend'] = [];
+        $stats['vents'] = $stats['bullying'] = 0;
         for ($day = $start; $day <= $end; $day = $day->modify('+1 day')) {
-            $label = $day->format('Y-m-d'); $groups['trend'][] = ['label' => $label, 'total' => (int) ($daily[$label] ?? 0)];
+            $label = $day->format('Y-m-d');
+            $vents = (int) ($daily[$label]['vents'] ?? 0);
+            $bullying = (int) ($daily[$label]['bullying'] ?? 0);
+            $groups['trend'][] = ['label' => $label, 'total' => $vents + $bullying, 'vents' => $vents, 'bullying' => $bullying];
+            $stats['vents'] += $vents;
+            $stats['bullying'] += $bullying;
         }
+        $stats['events'] = $stats['vents'] + $stats['bullying'];
+        $stats['enrolled'] = $this->totalEnrolledStudents();
         foreach ($groups as &$rows) foreach ($rows as &$row) $row['total'] = (int) $row['total'];
         unset($rows, $row);
         return ['filters' => $f, 'metrics' => array_map('intval', $stats + $students), 'previous_events' => $prior,

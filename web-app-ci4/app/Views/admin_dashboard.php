@@ -642,6 +642,10 @@ $pageDescriptions = [
                             id="stat-critical">--</span>
                     </div>
                 </div>
+                <div class="stat-card green-accent p-3.5 sm:p-5">
+                    <p class="text-xs font-semibold text-gray-600">Total Enrolled Students</p>
+                    <p class="text-xl font-bold text-[#235D3A]"><?= number_format($total_enrolled ?? 0) ?></p>
+                </div>
                 <?php if ($dashboardPage === 'analytics'): ?>
                 <a href="<?= base_url('admin/sessions') ?>"
                     class="stat-card flex items-center gap-3 p-3.5 sm:p-5 border-l-4 border-l-emerald-600 hover:border-emerald-700 col-span-2 sm:col-span-1 transition-all">
@@ -950,27 +954,41 @@ $pageDescriptions = [
         <?php endif; ?>
 
         <?php if ($dashboardPage === 'analytics'): ?>
-        <?php $exportToday = new \DateTimeImmutable('today', new \DateTimeZone('Asia/Manila')); ?>
+        <?php
+        $exportToday = \App\Libraries\ManilaTime::now('Y-m-d');
+        $activityFilters = $school_activity['filters'] ?? \App\Libraries\SchoolAnalytics::filters(['period' => 'last7']);
+        $activityMetrics = $school_activity['metrics'] ?? [];
+        ?>
         <section class="dashboard-card p-5 sm:p-6 mb-6" aria-labelledby="counselorExportTitle">
             <h2 id="counselorExportTitle" class="text-base font-semibold text-[#235D3A]">Export Excel summary</h2>
             <p class="text-sm text-gray-600 mt-1 mb-4">Download counts and trends for all matching Safe Space entries and bullying reports in your selected period.</p>
-            <form method="get" action="<?= esc(base_url('admin/reports/export'), 'attr') ?>" aria-label="Excel report dates" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            <form method="get" action="<?= esc(base_url('admin/analytics'), 'attr') ?>" aria-label="Excel report dates" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
                 <input type="hidden" name="period" value="custom">
                 <label class="text-sm text-gray-700">Start date
-                    <input type="date" name="start" value="<?= esc($exportToday->modify('-6 days')->format('Y-m-d'), 'attr') ?>" max="<?= esc($exportToday->format('Y-m-d'), 'attr') ?>" required class="block w-full mt-1.5 h-[44px] min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 bg-white text-sm">
+                    <input type="date" name="start" value="<?= esc($activityFilters['start'], 'attr') ?>" max="<?= esc($exportToday, 'attr') ?>" required class="block w-full mt-1.5 h-[44px] min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 bg-white text-sm">
                 </label>
                 <label class="text-sm text-gray-700">End date
-                    <input type="date" name="end" value="<?= esc($exportToday->format('Y-m-d'), 'attr') ?>" max="<?= esc($exportToday->format('Y-m-d'), 'attr') ?>" required class="block w-full mt-1.5 h-[44px] min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 bg-white text-sm">
+                    <input type="date" name="end" value="<?= esc($activityFilters['end'], 'attr') ?>" max="<?= esc($exportToday, 'attr') ?>" required class="block w-full mt-1.5 h-[44px] min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 bg-white text-sm">
                 </label>
                 <label class="text-sm text-gray-700">Event type
                     <select name="category" class="block w-full mt-1.5 h-[44px] min-h-[44px] rounded-lg border border-gray-300 px-3 py-2 bg-white text-sm">
                         <option value="all">All event types</option>
-                        <option value="Safe Space">Safe Space</option>
-                        <option value="Bullying">Bullying reports</option>
+                        <option value="Safe Space" <?= $activityFilters['category'] === 'Safe Space' ? 'selected' : '' ?>>Safe Space</option>
+                        <option value="Bullying" <?= $activityFilters['category'] === 'Bullying' ? 'selected' : '' ?>>Bullying reports</option>
                     </select>
                 </label>
-                <button type="submit" class="inline-flex items-center justify-center h-[44px] min-h-[44px] rounded-lg bg-[#235D3A] hover:bg-[#1b492d] text-white font-semibold px-4 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235D3A]">Export Excel</button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="submit" class="min-h-[44px] rounded-lg border border-[#235D3A] px-3 text-sm font-semibold text-[#235D3A]">Apply</button>
+                    <button type="submit" formaction="<?= esc(base_url('admin/reports/export'), 'attr') ?>" class="min-h-[44px] rounded-lg bg-[#235D3A] px-3 text-sm font-semibold text-white">Export Excel</button>
+                </div>
             </form>
+            <?php if ($activityMetrics): ?>
+            <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <?php foreach (['vents' => 'Vent submissions', 'bullying' => 'Bullying reports', 'events' => 'Combined submissions'] as $metric => $label): ?>
+                <div><dt class="text-gray-600"><?= esc($label) ?></dt><dd class="font-bold text-[#235D3A]"><?= number_format($activityMetrics[$metric]) ?></dd></div>
+                <?php endforeach; ?>
+            </dl>
+            <?php endif; ?>
         </section>
         <p class="text-sm text-gray-600 mb-3">Charts show up to 500 recent active Safe Space entries.</p>
         <div id="section-charts" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-2 animate-slide-up"
@@ -1352,6 +1370,16 @@ $pageDescriptions = [
             return (select && select.value === 'newest') ? 'newest' : 'urgent';
         }
 
+        function openVentResolution(id) {
+            const dialog = document.getElementById('ventResolutionDialog');
+            const vent = window.ventsDataMap[id];
+            if (!dialog || !vent) return;
+            const form = dialog.querySelector('form');
+            form.reset();
+            form.action = <?= json_encode(site_url('admin/vent/resolve') . '/') ?> + id;
+            dialog.showModal();
+        }
+
         function isVentResolvedStatus(status) {
             return status === 'Resolved' || status === 'Reviewed';
         }
@@ -1624,18 +1652,12 @@ $pageDescriptions = [
                                 <details class="staff-entry-actions">
                                     <summary aria-label="More actions for entry by ${escapeHtml(studentName)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary>
                                     <div class="staff-entry-action-menu">
-                                ${!isResolved && !showArchivedVents ? `
-                                    <form action="<?= base_url('admin/vent/resolve/') ?>${vent.id}" method="POST" class="block w-full mb-1">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="w-full text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors">
-                                            Mark Resolved
-                                        </button>
-                                    </form>
+                                ${!vent.resolution_status && !showArchivedVents ? `
+                                    <button type="button" onclick="openVentResolution(${vent.id})" class="w-full text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-2 rounded-md transition-colors">
+                                        ${isResolved ? 'Record outcome' : 'Close vent'}
+                                    </button>
                                 ` : (!showArchivedVents ? `
-                                    <span class="text-xs font-semibold px-3 py-1.5 rounded-md ${statusColor} border border-[#235D3A]/20 flex items-center justify-center gap-1 mx-auto w-full mb-1">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                        Resolved
-                                    </span>
+                                    <span class="text-xs font-semibold px-3 py-2 rounded-md ${statusColor}">${escapeHtml(vent.resolution_status || 'Reviewed')}</span>
                                 ` : '')}
 
                                 ${showArchivedVents ? `
@@ -2786,6 +2808,33 @@ $pageDescriptions = [
     </script>
 
 
+    <?php if ($dashboardPage === 'vents'): ?>
+    <dialog id="ventResolutionDialog" aria-labelledby="ventResolutionTitle"
+        class="w-[calc(100%-2rem)] max-w-lg rounded-2xl p-0 text-gray-800 shadow-xl backdrop:bg-black/40">
+        <form method="post" class="space-y-4 p-6">
+            <?= csrf_field() ?>
+            <h2 id="ventResolutionTitle" class="text-xl font-bold text-[#235D3A]">Close vent</h2>
+            <div>
+                <label for="ventResolution" class="mb-1 block text-sm font-semibold">Resolution (required)</label>
+                <select id="ventResolution" name="resolution_status" required autofocus class="w-full rounded-lg border border-gray-300 p-2.5">
+                    <option value="">Choose a resolution</option>
+                    <option value="Solved">Solved</option>
+                    <option value="Unsolved">Unsolved</option>
+                </select>
+            </div>
+            <div>
+                <label for="ventStudentUpdate" class="mb-1 block text-sm font-semibold">Update for the student (required)</label>
+                <p id="ventUpdateHint" class="mb-2 text-sm text-gray-600">Describe the outcome in plain language. The student can read this in My vents. Keep private case notes in the student's case record.</p>
+                <textarea id="ventStudentUpdate" name="student_update" rows="4" maxlength="1000" required aria-describedby="ventUpdateHint"
+                    class="w-full rounded-lg border border-gray-300 p-2.5"></textarea>
+            </div>
+            <div class="flex flex-wrap justify-end gap-3">
+                <button type="button" onclick="this.closest('dialog').close()" class="rounded-lg border border-gray-300 px-4 py-2">Cancel</button>
+                <button type="submit" class="rounded-lg bg-[#235D3A] px-4 py-2 font-semibold text-white">Save resolution</button>
+            </div>
+        </form>
+    </dialog>
+    <?php endif; ?>
     <script src="<?= base_url('js/screening-explanation.js?v=' . filemtime(FCPATH . 'js/screening-explanation.js')) ?>"></script>
 </body>
 

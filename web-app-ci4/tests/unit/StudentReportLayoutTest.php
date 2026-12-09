@@ -39,16 +39,16 @@ final class StudentReportLayoutTest extends CIUnitTestCase
         }
     }
 
-    public function testWorkspaceNavigationHasTheSameThreeDestinationsOnEveryPage(): void
+    public function testWorkspaceNavigationHasTheSameDestinationsOnEveryPage(): void
     {
         helper(['url', 'form']);
-        foreach (['vent', 'report', 'reports'] as $page) {
+        foreach (['vent', 'report', 'reports', 'vent-tracking'] as $page) {
             $dom = new DOMDocument();
             @$dom->loadHTML(view('partials/student_vent_header', ['page' => $page]));
             $xpath = new DOMXPath($dom);
             $links = $xpath->query('//nav[@aria-label="Student page navigation"]/a');
-            $this->assertCount(3, $links);
-            $this->assertSame(['Safe Space', 'Report Bullying', 'My reports'], array_map(
+            $this->assertCount(4, $links);
+            $this->assertSame(['Safe Space', 'Report Bullying', 'My reports', 'My vents'], array_map(
                 static fn ($link) => trim($link->textContent), iterator_to_array($links)
             ));
             $this->assertSame(1, $xpath->query('//nav/a[@aria-current="page"]')->length);
@@ -90,6 +90,6 @@ final class StudentReportLayoutTest extends CIUnitTestCase
         $this->assertSame(1, $xpath->query('//input[@name="evidence_file"][@type="file"][@accept="image/*,video/*"]')->length);
         $this->assertSame(1, $xpath->query('//button[@id="saveDraftBtn"][@type="button"]')->length);
         $this->assertSame(1, $xpath->query('//form[contains(@action,"/logout")]')->length);
-        $this->assertSame(1, $xpath->query('//nav//a[contains(@href,"student/vent")]')->length);
+        $this->assertSame(1, $xpath->query('//nav//a[@href="' . base_url('student/vent') . '"]')->length);
     }
 }

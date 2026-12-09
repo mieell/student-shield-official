@@ -7,6 +7,7 @@ use App\Libraries\ExplicitCrisisGuard;
 use App\Libraries\CrisisContext;
 use App\Libraries\SafeSpaceScreening;
 use App\Libraries\VentRiskAnalyzer;
+use App\Libraries\VentProgress;
 use App\Libraries\ViolentThreats;
 
 class VentController extends BaseController
@@ -20,6 +21,29 @@ class VentController extends BaseController
             'screeningOptions' => SafeSpaceScreening::OPTIONS,
             'questionnaireApproved' => SafeSpaceScreening::QUESTIONNAIRE_APPROVED,
         ]);
+    }
+
+    public function tracking()
+    {
+        if (!$this->hasRole(0)) return $this->forbidden();
+        $progress = new VentProgress(\Config\Database::connect());
+        $before = max(0, (int) $this->request->getGet('before'));
+        $entries = $progress->available() ? $progress->entries((int) session()->get('user_id'), $before) : [];
+        $hasMore = count($entries) > 50;
+        return $this->response->setHeader('Cache-Control', 'private, no-store')->setBody(view('vent_tracking', [
+            'entries' => array_slice($entries, 0, 50),
+            'hasMore' => $hasMore,
+        ]));
+    }
+
+    public function markUpdateRead(int $id)
+    {
+        if (!$this->hasRole(0)) return $this->forbidden();
+        $progress = new VentProgress(\Config\Database::connect());
+        if ($progress->available()) {
+            $progress->markRead((int) session()->get('user_id'), $id);
+        }
+        return redirect()->to(site_url('student/vent/tracking'));
     }
 
     public static function mergeFollowUp(string $ventText, string $followUpNote = ''): string
@@ -373,13 +397,20 @@ class VentController extends BaseController
 
     protected function triggerEmailAlert($parentEmail, $studentName = 'your child')
     {
-        $subject = 'StudentShield: Urgent Guidance Office follow-up';
-        $safeName = htmlspecialchars((string) $studentName, ENT_QUOTES, 'UTF-8');
+        $subject = 'Student Well-Being Support Notification';
+        $phone = trim((string) env('COUNSELOR_PHONE', ''));
+        $address = trim((string) env('COUNSELOR_EMAIL', ''));
+        $contacts = array_filter([$phone, filter_var($address, FILTER_VALIDATE_EMAIL) ? $address : '']);
+        $contactDetails = $contacts ? ' at ' . implode(' or ', $contacts) : ' through the school office';
         $htmlMessage = '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#173d30">'
-            . '<h1>Guidance Office follow-up</h1>'
-            . '<p>You are receiving this message as the recorded guardian or school-approved emergency contact for '
-            . $safeName . '.</p><p>A submission was flagged for urgent counselor review. Please contact the school Guidance Office promptly so staff can coordinate a safe response.</p>'
-            . '<p>St. Vincent Blessed School of Manila</p></div>';
+            . '<h1 style="font-size:22px">Student well-being support</h1>'
+            . '<p>Dear Parent, Guardian, or Emergency Contact,</p>'
+            . '<p>The Guidance Office would like to follow up on a well-being concern shared through StudentShield. '
+            . 'Please check in with the student now and contact our Guidance Office as soon as possible' . esc($contactDetails) . '.</p>'
+            . '<p>Try to find a quiet moment and let them know you are there to listen. Give them time to speak and respond with patience and care.</p>'
+            . '<p>Our guidance team can talk through what support may help and what to do next. If the student is in immediate danger, seek emergency help right away.</p>'
+            . '<p>Thank you for working with us to support the student.</p>'
+            . '<p>Warm regards,<br>Guidance and Counseling Office<br>St. Vincent Blessed School of Manila</p></div>';
 
         $accepted = false;
 
@@ -415,22 +446,15 @@ class VentController extends BaseController
             $email->setTo($parentEmail);
             $email->setSubject($subject);
 
-            // Attach the logo inline and replace the img src with its generated Content-ID (CID)
-            // This guarantees the image loads in Gmail even when running off offline localhost (Laragon)!
-            $logoPath = FCPATH . 'images/logo.png';
-            if (file_exists($logoPath)) {
-                $email->attach($logoPath, 'inline');
-                $cid = $email->setAttachmentCID($logoPath);
-                $htmlMessage = str_replace(base_url('images/logo.png'), "cid:" . $cid, $htmlMessage);
+            if (filter_var($address, FILTER_VALIDATE_EMAIL)) {
+                $email->setReplyTo($address);
             }
 
             $email->setMessage($htmlMessage);
 
-            if (!$email->send(false)) {
-                log_message('error', 'Auto Email Failed: ' . $email->printDebugger(['headers', 'subject']));
-            } else {
-                $accepted = true;
-                log_message('info', "Auto Email sent successfully to {$parentEmail} for student {$studentName}");
+            $accepted = $email->send(false);
+            if (!$accepted) {
+                log_message('error', 'Student well-being email was rejected by the configured mail transport.');
             }
         } catch (\Throwable $e) {
             log_message('error', 'Auto Email Exception: ' . $e->getMessage());

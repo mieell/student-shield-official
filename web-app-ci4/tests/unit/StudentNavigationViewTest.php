@@ -41,7 +41,7 @@ final class StudentNavigationViewTest extends CIUnitTestCase
     public function testEveryStudentWorkspaceHasDirectSecureSignOutAndPageLinks(): void
     {
         helper(['url', 'form']);
-        foreach (['vent', 'report', 'reports'] as $page) {
+        foreach (['vent', 'report', 'reports', 'vent-tracking'] as $page) {
             $dom = new \DOMDocument();
             @$dom->loadHTML(view('partials/student_vent_header', ['page' => $page]));
             $xpath = new \DOMXPath($dom);
@@ -50,7 +50,7 @@ final class StudentNavigationViewTest extends CIUnitTestCase
             $this->assertCount(1, $xpath->query($logout . '/button[@type="submit"][contains(.,"Sign Out")]'));
             $this->assertCount(1, $xpath->query($logout . '/input[@name="' . csrf_token() . '"]'));
             $this->assertCount(0, $xpath->query('//details | //summary'));
-            $this->assertCount(3, $xpath->query('//nav[@aria-label="Student page navigation"]/a'));
+            $this->assertCount(4, $xpath->query('//nav[@aria-label="Student page navigation"]/a'));
             $this->assertCount(1, $xpath->query('//nav/a[@aria-current="page"]'));
         }
     }

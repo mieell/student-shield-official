@@ -40,7 +40,7 @@ final class RoleAccess
             '#^admin/students/[0-9]+/(?:guardian-safety|reporting-lock)$#',
         ];
         foreach ($counselor as $pattern) if (preg_match($pattern, $path)) return $role === 1;
-        if (preg_match('#^student/(dashboard|vent(?:/submit)?|api/meeting/status|meeting/(request|cancel-request))$#', $path)
+        if (preg_match('#^student/(dashboard|vent(?:/submit|/tracking(?:/read/[0-9]+)?)?|api/meeting/status|meeting/(request|cancel-request))$#', $path)
             || in_array($path, ['report-bullying', 'report-bullying/submit', 'report/bullying', 'report/bullying/submit', 'report/bullying/directory'], true)) return $role === 0;
         if (preg_match('#^meeting/join/[0-9]+$#', $path)) return in_array($role, [0, 1], true);
         return false;

@@ -119,5 +119,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     // Student Routes
     $routes->get('/student/dashboard', 'StudentDashboardController::index');
     $routes->get('/student/vent', 'VentController::index');
+    $routes->get('/student/vent/tracking', 'VentController::tracking');
+    $routes->post('/student/vent/tracking/read/(:num)', 'VentController::markUpdateRead/$1');
     $routes->post('/student/vent/submit', 'VentController::submit');
 });

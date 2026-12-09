@@ -21,7 +21,9 @@ final class SchoolSummaryWorkbook
         ];
         foreach ([
             'registered' => 'Students registered in period', 'active' => 'Active student accounts registered in period',
-            'events' => 'Events in period', 'attention' => 'Students needing counselor attention',
+            'enrolled' => 'Total Enrolled Students (school-wide)',
+            'vents' => 'Total Vent Submissions', 'bullying' => 'Total Bullying Reports',
+            'events' => 'Total Combined Submissions', 'attention' => 'Students needing counselor attention',
             'today_count' => 'Events today', 'week_count' => 'Events this week', 'month_count' => 'Events this month',
         ] as $key => $label) {
             $summary[] = [[$label, $report['metrics'][$key]], count($summary) % 2 ? 0 : 4];
@@ -30,9 +32,14 @@ final class SchoolSummaryWorkbook
         $change = $report['change_percent'];
         $summary[] = [['Change vs previous period', $change === null ? 'No previous baseline' : $change / 100], 0, $change !== null ? 5 : 0];
 
-        $daily = [[['DAILY EVENTS'], 1], [["{$f['start']} to {$f['end']}"], 2], [['Date (YYYY-MM-DD)', 'Events'], 3]];
+        $daily = [
+            [['DAILY EVENTS'], 1],
+            [["{$f['start']} to {$f['end']} · Counts reflect the selected filters."], 2],
+            [['Date (YYYY-MM-DD)', 'Vent Submissions', 'Bullying Reports', 'Combined Submissions'], 3],
+            [['Period totals', $report['metrics']['vents'], $report['metrics']['bullying'], $report['metrics']['events']], 3],
+        ];
         foreach ($report['groups']['trend'] as $row) {
-            $daily[] = [[$row['label'], $row['total']], count($daily) % 2 ? 0 : 4];
+            $daily[] = [[$row['label'], $row['vents'], $row['bullying'], $row['total']], count($daily) % 2 ? 0 : 4];
         }
         $groups = [[['EVENT BREAKDOWNS'], 1], [['Counts reflect the selected filters.'], 2], [['Group', 'Label', 'Events'], 3]];
         foreach (['category' => 'Event type', 'risk' => 'Safe Space risk', 'grade' => 'Grade level', 'section' => 'Section'] as $key => $label) {
@@ -50,7 +57,7 @@ final class SchoolSummaryWorkbook
             'xl/workbook.xml' => self::xml('<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="Summary" sheetId="1" r:id="rId1"/><sheet name="Daily events" sheetId="2" r:id="rId2"/><sheet name="Breakdowns" sheetId="3" r:id="rId3"/></sheets></workbook>'),
             'xl/styles.xml' => self::styles(),
             'xl/worksheets/sheet1.xml' => self::sheet($summary, [58, 32]),
-            'xl/worksheets/sheet2.xml' => self::sheet($daily, [34, 18]),
+            'xl/worksheets/sheet2.xml' => self::sheet($daily, [24, 24, 24, 27]),
             'xl/worksheets/sheet3.xml' => self::sheet($groups, [26, 48, 16]),
         ]);
     }

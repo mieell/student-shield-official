@@ -224,3 +224,7 @@
     .student-form-page *::before,
     .student-form-page *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+.student-nav-count { border-radius: 999px; padding: 0.15rem 0.5rem; background: #fff1bb; color: #584109; font-weight: 700; font-size: 0.75rem; }
+.student-report-tracker .student-vent-update { white-space: pre-wrap; overflow-wrap: anywhere; }
+.student-mark-read { min-height: 44px; border: 0; background: transparent; color: #235d3a; font: inherit; text-decoration: underline; cursor: pointer; }

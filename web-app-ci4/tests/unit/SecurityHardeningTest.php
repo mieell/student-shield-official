@@ -325,6 +325,39 @@ final class SecurityHardeningTest extends CIUnitTestCase
         $this->assertFalse($cooldownMethod->invoke($controller, 'failed-smtp@example.test'));
     }
 
+    public function testGuardianWellbeingEmailUsesConfiguredContactAndReportsDelivery(): void
+    {
+        $_ENV['email.SMTPUser'] = $_SERVER['email.SMTPUser'] = 'sender@example.test';
+        $_ENV['email.SMTPPass'] = $_SERVER['email.SMTPPass'] = 'fixture-only';
+        $_ENV['COUNSELOR_EMAIL'] = $_SERVER['COUNSELOR_EMAIL'] = 'guidance@example.test';
+        $_ENV['COUNSELOR_PHONE'] = $_SERVER['COUNSELOR_PHONE'] = '+639170001234';
+
+        $mail = $this->createMock(\CodeIgniter\Email\Email::class);
+        $mail->expects($this->once())->method('setTo')->with('guardian@example.test');
+        $mail->expects($this->once())->method('setReplyTo')->with('guidance@example.test');
+        $mail->expects($this->once())->method('setSubject')->with('Student Well-Being Support Notification');
+        $mail->expects($this->once())->method('setMessage')->with($this->callback(
+            static fn (string $body): bool => str_contains($body, '+639170001234')
+                && str_contains($body, 'guidance@example.test')
+                && str_contains($body, 'as soon as possible')
+                && str_contains($body, 'patience and care')
+                && !str_contains($body, 'Private Student Name')
+                && !str_contains($body, 'CRITICAL')
+        ));
+        $mail->expects($this->once())->method('send')->with(false)->willReturn(true);
+        Services::injectMock('email', $mail);
+        try {
+            $method = new \ReflectionMethod(VentController::class, 'triggerEmailAlert');
+            $method->invoke(new VentController(), 'guardian@example.test', 'Private Student Name');
+            $logged = json_decode((string) file_get_contents(AlertLog::path()), true);
+            $this->assertTrue($logged[0]['accepted']);
+            $this->assertSame('Sent', $logged[0]['state']);
+            $this->assertStringNotContainsString('Private Student Name', $logged[0]['message']);
+        } finally {
+            Services::resetSingle('email');
+        }
+    }
+
     public function testConfigAppRejectsUntrustedHostHeaderAndSupportsProxyAndHttpsCookies(): void
     {
         $_SERVER['HTTP_HOST'] = 'evil-phishing.example';

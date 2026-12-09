@@ -56,6 +56,18 @@ class AdminController extends BaseController
         }
         $data['pending_meetings_count'] = $pendingMeetingsCount;
         $data['dashboard_page'] = $page;
+        $analytics = new \App\Libraries\SchoolAnalytics($db);
+        if ($page === 'vents') {
+            $data['total_enrolled'] = $analytics->totalEnrolledStudents();
+        } elseif ($page === 'analytics') {
+            try {
+                $filters = \App\Libraries\SchoolAnalytics::filters($this->request->getGet() + ['period' => 'last7']);
+                $data['school_activity'] = $analytics->summary($filters);
+            } catch (\InvalidArgumentException $e) {
+                return $this->response->setStatusCode(422)->setContentType('text/plain')->setBody($e->getMessage());
+            }
+            $data['total_enrolled'] = $data['school_activity']['metrics']['enrolled'];
+        }
 
         return view('admin_dashboard', $data);
     }
@@ -266,7 +278,7 @@ class AdminController extends BaseController
             $vent['screening_analysis'] = \App\Libraries\ScreeningExplanation::decode($vent['analysis_details'] ?? null);
             $vent['analysis_source'] = $vent['screening_analysis']['source'] ?? $sources[$vent['id']] ?? 'unknown';
             $vent['screening'] = \App\Libraries\SafeSpaceScreening::summarizeForCounselor($vent, $fallbackScreening);
-            unset($vent['analysis_details'], $vent['screening_data']);
+            unset($vent['analysis_details'], $vent['screening_data'], $vent['student_update'], $vent['student_update_read_at']);
         }
         unset($vent);
         $vents = \App\Libraries\VentRiskAnalyzer::recomputeBatchTrajectories($vents);
@@ -276,10 +288,29 @@ class AdminController extends BaseController
     public function resolveVent($id)
     {
         if (!$this->guardStaffAccess()) return $this->forbidden();
-        $db = \Config\Database::connect();
-        $db->table('vent_logs')->where('id', $id)->update(['status' => 'Reviewed'] + \App\Libraries\ManilaTime::stampFields($db, 'vent_logs', ['updated_at']));
+        $progress = new \App\Libraries\VentProgress(\Config\Database::connect());
+        $dashboard = redirect()->to(site_url('admin/vents'));
+        if (!$progress->available()) {
+            return $dashboard->with('error', 'Vent tracking is unavailable until the database update is applied.');
+        }
+        $outcome = $this->request->getPost('resolution_status');
+        $update = $this->request->getPost('student_update');
+        if (!is_string($outcome) || !is_string($update)) {
+            return $dashboard->with('error', 'A resolution and a student update are required.');
+        }
+        try {
+            $closed = $progress->close((int) $id, $outcome, $update);
+        } catch (\InvalidArgumentException $e) {
+            return $dashboard->with('error', $e->getMessage());
+        } catch (\Throwable $e) {
+            log_message('error', 'Could not save the vent resolution for entry {id}', ['id' => (int) $id]);
+            return $dashboard->with('error', 'The resolution could not be saved. Please try again.');
+        }
+        if (!$closed) {
+            return $dashboard->with('error', 'The vent is archived, unavailable, or already has an outcome.');
+        }
         $this->logAudit('RESOLVE', 'vent', (int) $id);
-        return redirect()->to('/admin/dashboard')->with('message', "Vent Entry #$id resolved.");
+        return $dashboard->with('message', 'Resolution saved and the student can view your update in My vents.');
     }
 
     public function deleteVent($id)

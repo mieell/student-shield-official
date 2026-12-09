@@ -29,7 +29,7 @@ final class RoleSeparationTest extends CIUnitTestCase
         foreach ([
             'users' => 'id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, password_hash TEXT, role_id INTEGER, is_active INTEGER DEFAULT 1, access_disabled INTEGER DEFAULT 0, registration_status TEXT DEFAULT "approved", auth_version INTEGER DEFAULT 1, remember_token TEXT, is_locked INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT, email TEXT, phone TEXT, student_id TEXT UNIQUE, lrn TEXT UNIQUE, grade_level TEXT, section TEXT, parent_email TEXT, parent_phone TEXT, adviser_name TEXT',
             'guardian_consents' => 'user_id INTEGER PRIMARY KEY, verified_by INTEGER, phone TEXT, verified_name TEXT, token_hash TEXT UNIQUE, notice TEXT, requested_at TEXT, expires_at TEXT, sms_state TEXT, response TEXT, guardian_name TEXT, responded_at TEXT',
-            'vent_logs' => 'id INTEGER PRIMARY KEY, user_id INTEGER, risk_level TEXT, status TEXT, created_at TEXT, deleted_at TEXT, raw_text TEXT',
+            'vent_logs' => 'id INTEGER PRIMARY KEY, user_id INTEGER, risk_level TEXT, status TEXT, created_at TEXT, updated_at TEXT, deleted_at TEXT, raw_text TEXT, resolution_status TEXT, student_update TEXT, student_update_read_at TEXT',
             'bully_reports' => 'id INTEGER PRIMARY KEY, reporter_student_id INTEGER, victim_student_id INTEGER, status TEXT, created_at TEXT, deleted_at TEXT, incident_details TEXT',
             'audit_logs' => 'id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, action TEXT, entity_type TEXT, entity_id INTEGER, ip_address TEXT, user_agent TEXT, created_at TEXT',
         ] as $table => $fields) $this->rbacDb->query("CREATE TABLE $table ($fields)");
@@ -98,6 +98,57 @@ final class RoleSeparationTest extends CIUnitTestCase
         foreach ([1, 2, 3] as $role) {
             $this->login($role);
             $this->assertSame(403, $this->controller(\App\Controllers\BullyReportController::class, 'report/bullying')->index()->getStatusCode());
+        }
+    }
+
+    public function testVentResolutionRequiresStudentUpdateAndStaysPrivate(): void
+    {
+        $config = new \Config\Encryption();
+        $config->key = random_bytes(32);
+        \CodeIgniter\Config\Factories::injectMock('config', 'Encryption', $config);
+        Services::resetSingle('encrypter');
+        $ventController = \App\Controllers\VentController::class;
+        try {
+            $this->login(0);
+            $this->assertSame(403, $this->controller(AdminController::class, 'admin/vent/resolve/1')->resolveVent(1)->getStatusCode());
+            $this->login(1);
+            $this->assertSame(403, $this->controller($ventController, 'student/vent/tracking')->tracking()->getStatusCode());
+            foreach ([
+                ['resolution_status' => 'Solved', 'student_update' => ' '],
+                ['resolution_status' => 'Still Processing', 'student_update' => 'Example'],
+                ['resolution_status' => 'Unsolved', 'student_update' => ['Invalid']],
+            ] as $invalid) {
+                $this->controller(AdminController::class, 'admin/vent/resolve/1', $invalid)->resolveVent(1);
+                $this->assertNull($this->rbacDb->table('vent_logs')->where('id', 1)->get()->getRowArray()['resolution_status']);
+            }
+            $post = ['resolution_status' => 'Unsolved', 'student_update' => 'Please check in with Guidance <tomorrow>.'];
+            $this->controller(AdminController::class, 'admin/vent/resolve/5', $post)->resolveVent(5);
+            $this->assertNull($this->rbacDb->table('vent_logs')->where('id', 5)->get()->getRowArray()['resolution_status']);
+            $this->controller(AdminController::class, 'admin/vent/resolve/1', $post)->resolveVent(1);
+            $this->controller(AdminController::class, 'admin/vent/resolve/1', ['resolution_status' => 'Solved', 'student_update' => 'Overwrite'])->resolveVent(1);
+            $closed = $this->rbacDb->table('vent_logs')->where('id', 1)->get()->getRowArray();
+            $this->assertSame('Reviewed', $closed['status']);
+            $this->assertSame('CRITICAL', $closed['risk_level']);
+            $this->assertSame('Unsolved', $closed['resolution_status']);
+            $this->assertStringNotContainsString('Guidance', $closed['student_update']);
+
+            $this->login(0);
+            $html = $this->controller($ventController, 'student/vent/tracking')->tracking()->getBody();
+            $this->assertStringContainsString('Vent #1', $html);
+            $this->assertStringContainsString('Please check in with Guidance &lt;tomorrow&gt;.', $html);
+            $this->assertStringContainsString('New update', $html);
+            $this->assertStringContainsString('Still Processing', $html);
+            $this->assertStringNotContainsString('Vent #3', $html);
+            $this->assertStringNotContainsString('PRIVATE_TEXT', $html);
+            session()->set('user_id', 11);
+            $this->controller($ventController, 'student/vent/tracking/read/1')->markUpdateRead(1);
+            $this->assertNull($this->rbacDb->table('vent_logs')->where('id', 1)->get()->getRowArray()['student_update_read_at']);
+            session()->set('user_id', 10);
+            $this->controller($ventController, 'student/vent/tracking/read/1')->markUpdateRead(1);
+            $this->assertNotNull($this->rbacDb->table('vent_logs')->where('id', 1)->get()->getRowArray()['student_update_read_at']);
+        } finally {
+            Services::resetSingle('encrypter');
+            \CodeIgniter\Config\Factories::reset('config', 'Encryption');
         }
     }
 
@@ -494,6 +545,11 @@ final class RoleSeparationTest extends CIUnitTestCase
         $analytics = new SchoolAnalytics($this->rbacDb);
         $report = $analytics->summary(SchoolAnalytics::filters(['period' => 'last7'], $today));
         $this->assertSame(4, $report['metrics']['events']);
+        $this->assertSame(3, $report['metrics']['vents']);
+        $this->assertSame(1, $report['metrics']['bullying']);
+        $this->assertSame(2, $report['metrics']['enrolled']);
+        $this->assertSame(['label' => '2026-10-18', 'total' => 3, 'vents' => 2, 'bullying' => 1], $report['groups']['trend'][6]);
+        $this->assertSame(['label' => '2026-10-12', 'total' => 0, 'vents' => 0, 'bullying' => 0], $report['groups']['trend'][0]);
         $this->assertSame(3, $report['metrics']['today_count']);
         $this->assertSame(2, $report['metrics']['attention']);
         $this->assertSame(2, $report['metrics']['registered']);
@@ -511,6 +567,9 @@ final class RoleSeparationTest extends CIUnitTestCase
         $this->assertSame([], $bullying['groups']['risk']);
         $empty = $analytics->summary(SchoolAnalytics::filters(['period' => 'last7', 'section' => "' OR 1=1 --"], $today));
         $this->assertSame(0, $empty['metrics']['events']);
+        $this->assertSame(2, $empty['metrics']['enrolled']);
+        $this->rbacDb->table('users')->insert(['id' => 13, 'name' => 'No submissions', 'role_id' => 0, 'access_disabled' => 1]);
+        $this->assertSame(3, $analytics->totalEnrolledStudents());
     }
 
     public function testCounselorCanGenerateAndExportTheSharedAggregateReport(): void
@@ -958,6 +1017,13 @@ final class RoleSeparationTest extends CIUnitTestCase
             $this->assertArrayNotHasKey($path, $get);
             $this->assertArrayHasKey($path, $post);
             $this->assertContains('auth', $routes->getFiltersForRoute($path, 'POST'));
+        }
+        $this->assertArrayHasKey('student/vent/tracking', $get);
+        $this->assertArrayNotHasKey('student/vent/tracking/read/([0-9]+)', $get);
+        $this->assertArrayHasKey('student/vent/tracking/read/([0-9]+)', $post);
+        foreach ([0, 1, 2, 3] as $role) {
+            $this->assertSame($role === 0, RoleAccess::allows($role, 'student/vent/tracking'));
+            $this->assertSame($role === 0, RoleAccess::allows($role, 'student/vent/tracking/read/1'));
         }
         foreach (['GET', 'POST'] as $verb) foreach ($routes->getRoutes($verb) as $pattern => $handler) {
             if (!in_array('auth', $routes->getFiltersForRoute($pattern, $verb), true)) continue;
