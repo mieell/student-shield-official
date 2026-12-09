@@ -148,6 +148,10 @@ final class SchoolAnalytics
             $stats['bullying'] += $bullying;
         }
         $stats['events'] = $stats['vents'] + $stats['bullying'];
+        $stats['events_overall'] = $this->rows(
+            "SELECT COUNT(*) AS total FROM $events WHERE e.occurred_at < ?",
+            [$today->modify('+1 day')->format('Y-m-d')]
+        )[0]['total'];
         $stats += $this->schoolPopulation();
         $stats['jhs_population'] = config(\Config\SchoolRoster::class)->jhsEnrollment;
         foreach ($groups as &$rows) foreach ($rows as &$row) $row['total'] = (int) $row['total'];

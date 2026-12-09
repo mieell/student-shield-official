@@ -129,4 +129,4 @@
 @media(max-width:380px) { .staff-layout #staffMain.principal-workspace .analytics-filters > label { grid-column:1 / -1; } }
 @media(prefers-reduced-motion:reduce) { .staff-layout #staffMain.principal-workspace * { scroll-behavior:auto; } }
 
-@media (min-width: 1280px) { .principal-workspace .overview-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .principal-workspace .overview-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
