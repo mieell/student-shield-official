@@ -12,7 +12,7 @@ final class SchoolSummaryWorkbook
             [[sprintf('Reporting period: %s to %s', $f['start'], $f['end'])], 2],
             [['Report filters', 'Selection'], 3],
             [['Period', ['today' => 'Today', 'yesterday' => 'Yesterday', 'last7' => 'Last 7 days',
-                'last30' => 'Last 30 days', 'week' => 'This week', 'month' => 'This month', 'custom' => 'Custom range'][$f['period']]], 0],
+                'last30' => 'Last 30 days', 'week' => 'This week', 'month' => 'This month', 'year' => 'Annually (year to date)', 'overall' => 'Overall (all time)', 'custom' => 'Custom range'][$f['period']]], 0],
             [['Grade level', $f['grade'] ?: 'All grades'], 0],
             [['Section', $f['section'] ?: 'All sections'], 4],
             [['Event type', $f['category'] === 'all' ? 'All event types' : $f['category']], 0],
@@ -28,9 +28,11 @@ final class SchoolSummaryWorkbook
         ] as $key => $label) {
             $summary[] = [[$label, $report['metrics'][$key]], count($summary) % 2 ? 0 : 4];
         }
-        $summary[] = [['Previous period events', $report['previous_events']], 4];
-        $change = $report['change_percent'];
-        $summary[] = [['Change vs previous period', $change === null ? 'No previous baseline' : $change / 100], 0, $change !== null ? 5 : 0];
+        if ($f['period'] !== 'overall') {
+            $summary[] = [['Previous period events', $report['previous_events']], 4];
+            $change = $report['change_percent'];
+            $summary[] = [['Change vs previous period', $change === null ? 'No previous baseline' : $change / 100], 0, $change !== null ? 5 : 0];
+        }
 
         $daily = [
             [['DAILY EVENTS'], 1],

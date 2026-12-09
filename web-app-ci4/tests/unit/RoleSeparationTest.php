@@ -572,6 +572,24 @@ final class RoleSeparationTest extends CIUnitTestCase
         $this->assertSame(3, $analytics->totalEnrolledStudents());
     }
 
+    public function testAnnualAndOverallPeriodsKeepDashboardAndExportCountsAligned(): void
+    {
+        $today = new \DateTimeImmutable('2026-10-18');
+        $analytics = new SchoolAnalytics($this->rbacDb);
+        $this->rbacDb->table('vent_logs')->where('id', 1)->update(['created_at' => '2024-12-31 08:00:00']);
+        $annual = $analytics->summary(SchoolAnalytics::filters(['period' => 'year'], $today));
+        $overall = $analytics->summary(SchoolAnalytics::filters(['period' => 'overall'], $today));
+
+        $this->assertSame('2026-01-01', $annual['filters']['start']);
+        $this->assertSame('2026-10-18', $annual['filters']['end']);
+        $this->assertSame('2024-12-31', $overall['filters']['start']);
+        $this->assertSame($annual['metrics']['events'] + 1, $overall['metrics']['events']);
+        $this->assertSame($overall['metrics']['events'], array_sum(array_column($overall['groups']['trend'], 'total')));
+        $this->assertNull($overall['previous_events']);
+        $this->assertStringContainsString('Annually (year to date)', \App\Libraries\SchoolSummaryWorkbook::build($annual));
+        $this->assertStringContainsString('Overall (all time)', \App\Libraries\SchoolSummaryWorkbook::build($overall));
+    }
+
     public function testCounselorCanGenerateAndExportTheSharedAggregateReport(): void
     {
         $this->login(1);

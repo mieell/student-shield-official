@@ -16,9 +16,13 @@ final class SchoolAnalytics
         $ranges = [
             'today' => [$today, $today], 'yesterday' => [$today->modify('-1 day'), $today->modify('-1 day')],
             'last7' => [$today->modify('-6 days'), $today], 'last30' => [$today->modify('-29 days'), $today],
+            'year' => [$today->setDate((int) $today->format('Y'), 1, 1), $today],
             'week' => [$today->modify('monday this week'), $today], 'month' => [$today->modify('first day of this month'), $today],
         ];
-        if ($preset === 'custom') {
+        if ($preset === 'overall') {
+            $start = null;
+            $end = $today;
+        } elseif ($preset === 'custom') {
             $dates = [];
             foreach (['start', 'end'] as $key) {
                 $value = (string) ($input[$key] ?? '');
@@ -29,14 +33,14 @@ final class SchoolAnalytics
             [$start, $end] = $dates;
         } elseif (isset($ranges[$preset])) [$start, $end] = $ranges[$preset];
         else throw new InvalidArgumentException('Choose a valid date period.');
-        if ($start > $end || $end > $today || $start->diff($end)->days > 365) throw new InvalidArgumentException('Use a date range of up to 366 days ending today or earlier.');
+        if ($start !== null && ($start > $end || $end > $today || $start->diff($end)->days > 365)) throw new InvalidArgumentException('Use a date range of up to 366 days ending today or earlier.');
         $category = (string) ($input['category'] ?? 'all');
         $risk = (string) ($input['risk'] ?? 'all');
         if (!in_array($category, ['all', 'Safe Space', 'Bullying'], true) || !in_array($risk, ['all', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'], true)) throw new InvalidArgumentException('Invalid category or risk filter.');
         $grade = trim((string) ($input['grade'] ?? ''));
         $section = trim((string) ($input['section'] ?? ''));
         if (mb_strlen($grade) > 50 || mb_strlen($section) > 100) throw new InvalidArgumentException('Invalid grade or section.');
-        return ['period' => $preset, 'start' => $start->format('Y-m-d'), 'end' => $end->format('Y-m-d'),
+        return ['period' => $preset, 'start' => $start?->format('Y-m-d'), 'end' => $end->format('Y-m-d'),
             'grade' => $grade, 'section' => $section, 'category' => $category, 'risk' => $risk, 'today' => $today->format('Y-m-d')];
     }
 
@@ -78,8 +82,15 @@ final class SchoolAnalytics
     public function summary(array $f): array
     {
         ManilaTime::syncDatabaseSession($this->db);
-        [$where, $params] = $this->where($f);
         $events = $this->events();
+        if ($f['period'] === 'overall') {
+            $first = $this->rows("SELECT MIN(first_date) AS first_date FROM (
+                SELECT MIN(DATE(created_at)) AS first_date FROM users WHERE role_id = 0
+                UNION ALL SELECT MIN(DATE(e.occurred_at)) FROM $events
+            ) history", [])[0]['first_date'];
+            $f['start'] = min($first ?? $f['end'], $f['end']);
+        }
+        [$where, $params] = $this->where($f);
         $today = new DateTimeImmutable($f['today'], ManilaTime::zone());
         $stats = $this->rows("SELECT
             SUM(CASE WHEN e.occurred_at >= ? AND e.occurred_at < ? THEN 1 ELSE 0 END) AS today_count,
@@ -99,10 +110,15 @@ final class SchoolAnalytics
         $students = $this->rows("SELECT COUNT(*) AS registered, SUM(CASE WHEN u.is_active = 1 AND u.access_disabled = 0 AND u.registration_status = 'approved' THEN 1 ELSE 0 END) AS active
             FROM users u WHERE $studentWhere", $studentParams)[0];
         $start = new DateTimeImmutable($f['start'], ManilaTime::zone()); $end = new DateTimeImmutable($f['end'], ManilaTime::zone());
-        $days = $start->diff($end)->days + 1;
-        $previous = $f; $previous['end'] = $start->modify('-1 day')->format('Y-m-d'); $previous['start'] = $start->modify("-$days days")->format('Y-m-d');
-        [$previousWhere, $previousParams] = $this->where($previous);
-        $prior = (int) $this->rows("SELECT COUNT(*) AS n FROM $events WHERE $previousWhere", $previousParams)[0]['n'];
+        $prior = null;
+        if ($f['period'] !== 'overall') {
+            $days = $start->diff($end)->days + 1;
+            $previous = $f;
+            $previous['end'] = $start->modify('-1 day')->format('Y-m-d');
+            $previous['start'] = $start->modify("-$days days")->format('Y-m-d');
+            [$previousWhere, $previousParams] = $this->where($previous);
+            $prior = (int) $this->rows("SELECT COUNT(*) AS n FROM $events WHERE $previousWhere", $previousParams)[0]['n'];
+        }
         $groups = [];
         foreach (['category' => 'e.category', 'risk' => 'e.risk', 'grade' => "COALESCE(NULLIF(e.grade, ''), 'Not specified')", 'section' => "COALESCE(NULLIF(e.section, ''), 'Not specified')"] as $key => $expr) {
             $riskOnly = $key === 'risk' ? " AND e.category = 'Safe Space'" : '';

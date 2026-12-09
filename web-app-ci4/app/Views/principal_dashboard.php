@@ -1,6 +1,6 @@
 <?php
 $f = $report['filters']; $m = $report['metrics']; $groups = $report['groups'];
-$periodLabels = ['today' => 'Today', 'yesterday' => 'Yesterday', 'last7' => 'Last 7 days', 'last30' => 'Last 30 days', 'week' => 'This week', 'month' => 'This month', 'custom' => 'Custom date range'];
+$periodLabels = ['today' => 'Today', 'yesterday' => 'Yesterday', 'last7' => 'Last 7 days', 'last30' => 'Last 30 days', 'week' => 'This week', 'month' => 'This month', 'year' => 'Annually (year to date)', 'overall' => 'Overall (all time)', 'custom' => 'Custom date range'];
 $riskCounts = array_fill_keys(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'], 0);
 foreach ($groups['risk'] as $row) if (isset($riskCounts[$row['label']])) $riskCounts[$row['label']] = (int) $row['total'];
 $riskTotal = array_sum($riskCounts);
@@ -38,7 +38,7 @@ $riskTotal = array_sum($riskCounts);
 <div class="metric"><span>Total Enrolled Students</span><strong><?= number_format($m['enrolled']) ?></strong><small>School-wide</small></div>
 <?php foreach (['registered' => 'Students registered in period', 'active' => 'Active student accounts', 'events' => 'Events in period', 'attention' => 'Need counselor attention'] as $key => $label): ?><div class="metric"><span><?= esc($label) ?></span><strong><?= number_format($m[$key]) ?></strong></div><?php endforeach; ?>
 </section>
-<div class="report-context"><div class="report-current-counts"><?php foreach (['today_count' => 'Today', 'week_count' => 'This week', 'month_count' => 'This month'] as $key => $label): ?><span><?= $label ?> <strong><?= number_format($m[$key]) ?></strong></span><?php endforeach; ?></div><p><strong><?= $report['change_percent'] === null ? 'No baseline' : esc(($report['change_percent'] > 0 ? '+' : '') . $report['change_percent'] . '%') ?></strong> events vs previous <?= count($groups['trend']) ?> days · <?= (int) $report['previous_events'] ?> previous events</p></div>
+<div class="report-context"><div class="report-current-counts"><?php foreach (['today_count' => 'Today', 'week_count' => 'This week', 'month_count' => 'This month'] as $key => $label): ?><span><?= $label ?> <strong><?= number_format($m[$key]) ?></strong></span><?php endforeach; ?></div><?php if ($f['period'] !== 'overall'): ?><p><strong><?= $report['change_percent'] === null ? 'No baseline' : esc(($report['change_percent'] > 0 ? '+' : '') . $report['change_percent'] . '%') ?></strong> events vs previous <?= count($groups['trend']) ?> days · <?= (int) $report['previous_events'] ?> previous events</p><?php endif; ?></div>
 <div class="analytics-charts"><section class="role-panel" aria-labelledby="trendTitle"><h2 id="trendTitle">Events over time</h2>
 <?= view('partials/daily_trend_chart', ['trendRows' => $groups['trend']]) ?>
 <details><summary>View daily counts</summary><div class="aggregate-scroll"><table class="aggregate-table"><thead><tr><th scope="col">Date</th><th scope="col">Vent submissions</th><th scope="col">Bullying reports</th><th scope="col">Combined submissions</th></tr></thead><tbody><?php foreach ($groups['trend'] as $row): ?><tr><td><?= esc($row['label']) ?></td><td><?= $row['vents'] ?></td><td><?= $row['bullying'] ?></td><td><?= $row['total'] ?></td></tr><?php endforeach; ?></tbody></table></div></details>
