@@ -35,7 +35,7 @@ $riskTotal = array_sum($riskCounts);
 
 <div class="report-workspace">
 <section class="metric-grid overview-metrics" aria-label="School overview metrics">
-<?php foreach (['enrolled' => 'Total Enrolled Students', 'registered_overall' => 'Total Registrations', 'active_overall' => 'Active Student Accounts'] as $key => $label): ?>
+<?php foreach (['jhs_population' => 'Total JHS Enrollment', 'enrolled' => 'Approved StudentShield Accounts', 'registered_overall' => 'Total Registrations', 'active_overall' => 'Active Student Accounts'] as $key => $label): ?>
 <div class="metric"><span><?= esc($label) ?></span><strong><?= number_format($m[$key]) ?></strong><small>School-wide</small></div>
 <?php endforeach; ?>
 <?php foreach (['registered' => 'Students registered in period', 'active' => 'Active accounts registered in period', 'events' => 'Events in period', 'attention' => 'Need counselor attention'] as $key => $label): ?><div class="metric"><span><?= esc($label) ?></span><strong><?= number_format($m[$key]) ?></strong></div><?php endforeach; ?>

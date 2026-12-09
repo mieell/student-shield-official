@@ -644,7 +644,7 @@ $pageDescriptions = [
                 </div>
                 <?php if ($dashboardPage === 'vents'): ?>
                 <div class="stat-card green-accent p-3.5 sm:p-5">
-                    <p class="text-xs font-semibold text-gray-600">Total Enrolled Students</p>
+                    <p class="text-xs font-semibold text-gray-600">Approved StudentShield Accounts</p>
                     <p class="text-xl font-bold text-[#235D3A]"><?= number_format($total_enrolled ?? 0) ?></p>
                 </div>
                 <?php endif; ?>
@@ -964,8 +964,8 @@ $pageDescriptions = [
         <?php if ($activityMetrics): ?>
         <section class="dashboard-card p-5 sm:p-6 mb-6" aria-labelledby="counselorPopulationTitle">
             <h2 id="counselorPopulationTitle" class="text-base font-semibold text-[#235D3A]">School-wide student counts</h2>
-            <dl class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                <?php foreach (['enrolled' => 'Total Enrolled Students', 'registered_overall' => 'Total Registrations', 'active_overall' => 'Active Student Accounts'] as $metric => $label): ?>
+            <dl class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                <?php foreach (['jhs_population' => 'Total JHS Enrollment', 'enrolled' => 'Approved StudentShield Accounts', 'registered_overall' => 'Total Registrations', 'active_overall' => 'Active Student Accounts'] as $metric => $label): ?>
                 <div class="stat-card p-3.5"><dt class="text-gray-600"><?= esc($label) ?></dt><dd class="text-xl font-bold text-[#235D3A]"><?= number_format($activityMetrics[$metric]) ?></dd></div>
                 <?php endforeach; ?>
             </dl>

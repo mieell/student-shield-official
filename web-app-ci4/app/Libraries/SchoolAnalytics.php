@@ -149,6 +149,7 @@ final class SchoolAnalytics
         }
         $stats['events'] = $stats['vents'] + $stats['bullying'];
         $stats += $this->schoolPopulation();
+        $stats['jhs_population'] = config(\Config\SchoolRoster::class)->jhsEnrollment;
         foreach ($groups as &$rows) foreach ($rows as &$row) $row['total'] = (int) $row['total'];
         unset($rows, $row);
         return ['filters' => $f, 'metrics' => array_map('intval', $stats + $students), 'previous_events' => $prior,

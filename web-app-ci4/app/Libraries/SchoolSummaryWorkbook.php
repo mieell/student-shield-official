@@ -21,7 +21,8 @@ final class SchoolSummaryWorkbook
         ];
         foreach ([
             'registered' => 'Students registered in period', 'active' => 'Active student accounts registered in period',
-            'enrolled' => 'Total Enrolled Students (school-wide)',
+            'jhs_population' => 'Total JHS Enrollment (school-provided)',
+            'enrolled' => 'Approved StudentShield Accounts (school-wide)',
             'vents' => 'Total Vent Submissions', 'bullying' => 'Total Bullying Reports',
             'events' => 'Total Combined Submissions', 'attention' => 'Students needing counselor attention',
             'today_count' => 'Events today', 'week_count' => 'Events this week', 'month_count' => 'Events this month',

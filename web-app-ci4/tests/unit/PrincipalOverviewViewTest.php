@@ -10,7 +10,7 @@ final class PrincipalOverviewViewTest extends CIUnitTestCase
     {
         $filters = \App\Libraries\SchoolAnalytics::filters(['section' => '=1+2']);
         $report = [
-            'filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'enrolled', 'registered_overall', 'active_overall', 'vents', 'bullying', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0),
+            'filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'enrolled', 'jhs_population', 'registered_overall', 'active_overall', 'vents', 'bullying', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0),
             'change_percent' => -25.0, 'previous_events' => 4,
             'groups' => ['trend' => [['label' => $filters['start'], 'total' => 3, 'vents' => 2, 'bullying' => 1]], 'risk' => [], 'category' => [], 'grade' => [], 'section' => []],
         ];
@@ -40,7 +40,7 @@ final class PrincipalOverviewViewTest extends CIUnitTestCase
         helper(['url', 'form']);
         session()->set(['role' => 3, 'name' => 'Principal']);
         $filters = \App\Libraries\SchoolAnalytics::filters(['grade' => '<script>alert(1)</script>']);
-        $report = ['filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'enrolled', 'registered_overall', 'active_overall', 'vents', 'bullying', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0), 'change_percent' => null, 'previous_events' => 0, 'groups' => array_fill_keys(['trend', 'risk', 'category', 'grade', 'section'], [])];
+        $report = ['filters' => $filters, 'metrics' => array_fill_keys(['registered', 'active', 'enrolled', 'jhs_population', 'registered_overall', 'active_overall', 'vents', 'bullying', 'events', 'attention', 'today_count', 'week_count', 'month_count'], 0), 'change_percent' => null, 'previous_events' => 0, 'groups' => array_fill_keys(['trend', 'risk', 'category', 'grade', 'section'], [])];
         $html = view('principal_dashboard', ['report' => $report, 'options' => ['grades' => [], 'sections' => []]]);
         $dom = new \DOMDocument();
         @$dom->loadHTML($html);

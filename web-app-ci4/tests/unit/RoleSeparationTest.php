@@ -568,6 +568,7 @@ final class RoleSeparationTest extends CIUnitTestCase
         $empty = $analytics->summary(SchoolAnalytics::filters(['period' => 'last7', 'section' => "' OR 1=1 --"], $today));
         $this->assertSame(0, $empty['metrics']['events']);
         $this->assertSame(2, $empty['metrics']['enrolled']);
+        $this->assertSame(300, $empty['metrics']['jhs_population']);
         $this->assertSame(3, $empty['metrics']['registered_overall']);
         $this->assertSame($report['metrics']['active_overall'], $empty['metrics']['active_overall']);
         $this->assertSame($report['metrics']['registered_overall'], $empty['metrics']['registered_overall']);
