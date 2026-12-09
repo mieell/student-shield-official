@@ -1,8 +1,9 @@
 <!-- StudentShield Session Inactivity Warning Modal (Shared Computer Safety) -->
-<div id="sessionIdleModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="idleModalTitle">
+<style>#sessionIdleModal[hidden] { display: none !important; }</style>
+<div id="sessionIdleModal" hidden class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="idleModalTitle">
     <div class="bg-[#131A15] border border-amber-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center transform transition-all duration-300 scale-95" id="idleModalCard">
         <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center mx-auto mb-4 animate-pulse">
-            <svg class="w-8 h-8 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg width="32" height="32" aria-hidden="true" class="w-8 h-8 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
             </svg>
         </div>
@@ -79,7 +80,7 @@
         secondsRemaining = COUNTDOWN_TOTAL_SEC;
         updateCountdownDisplay();
         
-        modal.classList.remove('hidden');
+        modal.hidden = false;
         setTimeout(() => {
             card.classList.remove('scale-95');
             card.classList.add('scale-100');
@@ -102,7 +103,7 @@
         clearInterval(countdownInterval);
         card.classList.remove('scale-100');
         card.classList.add('scale-95');
-        modal.classList.add('hidden');
+        modal.hidden = true;
         resetIdleTimer();
     }
 

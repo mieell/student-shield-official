@@ -55,6 +55,20 @@ final class StudentNavigationViewTest extends CIUnitTestCase
         }
     }
 
+    public function testVentTrackingUsesTheStyledSessionWarningAndHidesItInitially(): void
+    {
+        helper(['url', 'form']);
+        $html = view('vent_tracking', ['entries' => [], 'hasMore' => false]);
+        $dom = new \DOMDocument();
+        @$dom->loadHTML($html);
+        $xpath = new \DOMXPath($dom);
+        $this->assertCount(1, $xpath->query('//*[@id="sessionIdleModal"][@hidden]'));
+        $this->assertCount(1, $xpath->query('//*[@id="sessionIdleModal"]//*[local-name()="svg"][@width="32"][@height="32"]'));
+        $this->assertCount(1, $xpath->query('//head/script[contains(@src,"cdn.tailwindcss.com")]'));
+        $this->assertStringContainsString('modal.hidden = false;', $html);
+        $this->assertStringContainsString('modal.hidden = true;', $html);
+    }
+
     public function testRegistrationRetainsRequiredFieldsValidationAndTerms(): void
     {
         helper(['url', 'form']);
