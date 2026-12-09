@@ -79,6 +79,14 @@ final class SchoolAnalytics
         return $this->db->table('users')->where('role_id', 0)->where('registration_status', 'approved')->countAllResults();
     }
 
+    public function schoolPopulation(): array
+    {
+        return $this->rows("SELECT COUNT(*) AS registered_overall,
+            SUM(CASE WHEN registration_status = 'approved' THEN 1 ELSE 0 END) AS enrolled,
+            SUM(CASE WHEN registration_status = 'approved' AND is_active = 1 AND access_disabled = 0 THEN 1 ELSE 0 END) AS active_overall
+            FROM users WHERE role_id = 0", [])[0];
+    }
+
     public function summary(array $f): array
     {
         ManilaTime::syncDatabaseSession($this->db);
@@ -140,7 +148,7 @@ final class SchoolAnalytics
             $stats['bullying'] += $bullying;
         }
         $stats['events'] = $stats['vents'] + $stats['bullying'];
-        $stats['enrolled'] = $this->totalEnrolledStudents();
+        $stats += $this->schoolPopulation();
         foreach ($groups as &$rows) foreach ($rows as &$row) $row['total'] = (int) $row['total'];
         unset($rows, $row);
         return ['filters' => $f, 'metrics' => array_map('intval', $stats + $students), 'previous_events' => $prior,

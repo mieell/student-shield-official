@@ -66,7 +66,6 @@ class AdminController extends BaseController
             } catch (\InvalidArgumentException $e) {
                 return $this->response->setStatusCode(422)->setContentType('text/plain')->setBody($e->getMessage());
             }
-            $data['total_enrolled'] = $data['school_activity']['metrics']['enrolled'];
         }
 
         return view('admin_dashboard', $data);
