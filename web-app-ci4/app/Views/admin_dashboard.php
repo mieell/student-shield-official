@@ -610,7 +610,7 @@ $pageDescriptions = [
 
                 </div>
             </div>
-            <?php if ($dashboardPage === 'vents'): ?>
+            <?php if (in_array($dashboardPage, ['vents', 'analytics'], true)): ?>
             <div class="staff-metrics <?= $dashboardPage === 'vents' ? 'staff-metrics-compact' : '' ?> grid grid-cols-2 sm:grid-cols-3 gap-3 w-full md:w-auto">
                 <div class="stat-card green-accent flex items-center gap-3 p-3.5 sm:p-5">
                     <div class="h-9 w-9 rounded-lg bg-[#235D3A]/10 flex items-center justify-center flex-shrink-0">
@@ -642,10 +642,30 @@ $pageDescriptions = [
                             id="stat-critical">--</span>
                     </div>
                 </div>
+                <?php if ($dashboardPage === 'vents'): ?>
                 <div class="stat-card green-accent p-3.5 sm:p-5">
                     <p class="text-xs font-semibold text-gray-600">Approved StudentShield Accounts</p>
                     <p class="text-xl font-bold text-[#235D3A]"><?= number_format($total_enrolled ?? 0) ?></p>
                 </div>
+                <?php endif; ?>
+                <?php if ($dashboardPage === 'analytics'): ?>
+                <a href="<?= base_url('admin/sessions') ?>"
+                    class="stat-card flex items-center gap-3 p-3.5 sm:p-5 border-l-4 border-l-emerald-600 hover:border-emerald-700 col-span-2 sm:col-span-1 transition-all">
+                    <div class="h-9 w-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span
+                            class="text-[9px] sm:text-[10px] text-gray-600 font-semibold uppercase tracking-wider truncate">Session requests</span>
+                        <span class="text-xl sm:text-2xl font-bold text-emerald-700 leading-tight"
+                            id="stat-sessions"><?= esc($pending_meetings_count ?? 0) ?></span>
+                    </div>
+                </a>
+                <?php endif; ?>
             </div>
             <?php endif; ?>
         </div>
@@ -943,9 +963,9 @@ $pageDescriptions = [
         ?>
         <?php if ($activityMetrics): ?>
         <section class="dashboard-card p-5 sm:p-6 mb-6" aria-labelledby="counselorPopulationTitle">
-            <h2 id="counselorPopulationTitle" class="text-base font-semibold text-[#235D3A]">School overview</h2>
-            <dl class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                <?php foreach (['jhs_population' => 'Total JHS Enrollment', 'registered_overall' => 'Registered in StudentShield', 'events_overall' => 'Total Events'] as $metric => $label): ?>
+            <h2 id="counselorPopulationTitle" class="text-base font-semibold text-[#235D3A]">School-wide student counts</h2>
+            <dl class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                <?php foreach (['jhs_population' => 'Total JHS Enrollment', 'enrolled' => 'Approved StudentShield Accounts', 'registered_overall' => 'Total Registrations', 'active_overall' => 'Active Student Accounts'] as $metric => $label): ?>
                 <div class="stat-card p-3.5"><dt class="text-gray-600"><?= esc($label) ?></dt><dd class="text-xl font-bold text-[#235D3A]"><?= number_format($activityMetrics[$metric]) ?></dd></div>
                 <?php endforeach; ?>
             </dl>
