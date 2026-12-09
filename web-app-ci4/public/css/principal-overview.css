@@ -130,3 +130,7 @@
 @media(prefers-reduced-motion:reduce) { .staff-layout #staffMain.principal-workspace * { scroll-behavior:auto; } }
 
 @media (min-width: 1280px) { .principal-workspace .overview-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.principal-workspace .registration-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: .25rem 0 0; }
+.principal-workspace .registration-outcomes > div + div { border-inline-start: 1px solid #dce7df; padding-inline-start: .75rem; }
+.principal-workspace .registration-outcomes dd { margin: 0; }

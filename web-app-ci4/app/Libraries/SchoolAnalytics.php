@@ -83,6 +83,7 @@ final class SchoolAnalytics
     {
         return $this->rows("SELECT COUNT(*) AS registered_overall,
             SUM(CASE WHEN registration_status = 'approved' THEN 1 ELSE 0 END) AS enrolled,
+            SUM(CASE WHEN registration_status = 'rejected' THEN 1 ELSE 0 END) AS rejected_overall,
             SUM(CASE WHEN registration_status = 'approved' AND is_active = 1 AND access_disabled = 0 THEN 1 ELSE 0 END) AS active_overall
             FROM users WHERE role_id = 0", [])[0];
     }

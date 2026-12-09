@@ -35,9 +35,17 @@ $riskTotal = array_sum($riskCounts);
 
 <div class="report-workspace">
 <section class="metric-grid overview-metrics" aria-label="School overview metrics">
-<?php foreach (['jhs_population' => 'Total JHS Enrollment', 'enrolled' => 'Approved StudentShield Accounts', 'registered_overall' => 'Total Registrations', 'active_overall' => 'Active Student Accounts'] as $key => $label): ?>
+<?php foreach (['jhs_population' => 'Total JHS Enrollment', 'registered_overall' => 'Total Registrations'] as $key => $label): ?>
 <div class="metric"><span><?= esc($label) ?></span><strong><?= number_format($m[$key]) ?></strong><small>School-wide</small></div>
 <?php endforeach; ?>
+<div class="metric">
+    <small>School-wide</small>
+    <dl class="registration-outcomes" aria-label="Registration decisions">
+        <div><dt>Approved</dt><dd><strong><?= number_format($m['enrolled']) ?></strong></dd></div>
+        <div><dt>Rejected</dt><dd><strong><?= number_format($m['rejected_overall']) ?></strong></dd></div>
+    </dl>
+</div>
+<div class="metric"><span>Active Student Accounts</span><strong><?= number_format($m['active_overall']) ?></strong><small>School-wide</small></div>
 <?php foreach (['registered' => 'Students registered', 'active' => 'Active accounts registered', 'events' => 'Events', 'attention' => 'Need counselor attention'] as $key => $label): ?><div class="metric"><span><?= esc($label) ?></span><strong><?= number_format($m[$key]) ?></strong></div><?php endforeach; ?>
 </section>
 <div class="report-context"><div class="report-current-counts"><?php foreach (['today_count' => 'Today', 'week_count' => 'This week', 'month_count' => 'This month'] as $key => $label): ?><span><?= $label ?> <strong><?= number_format($m[$key]) ?></strong></span><?php endforeach; ?></div><?php if ($f['period'] !== 'overall'): ?><p><strong><?= $report['change_percent'] === null ? 'No baseline' : esc(($report['change_percent'] > 0 ? '+' : '') . $report['change_percent'] . '%') ?></strong> events vs previous <?= count($groups['trend']) ?> days · <?= (int) $report['previous_events'] ?> previous events</p><?php endif; ?></div>
