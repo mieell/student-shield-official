@@ -1,256 +1,1079 @@
-/* Safe Space keeps the school's colors and puts writing ahead of support options. */
-@media (max-width: 899px) {
-    body.student-form-page--vent .vent-support { gap: 18px; padding-top: 18px; }
-    body.student-form-page--vent .vent-support-intro { padding: 16px 18px; }
-    body.student-form-page--vent .vent-support-intro h2 { font-size: 21px; margin-bottom: 6px; }
-    body.student-form-page--vent .vent-session-support { padding-top: 0; border-top: 0; }
-    body.student-form-page--vent .vent-session-support > h2 { padding-left: 0; margin-bottom: 12px; }
-    body.student-form-page--vent .meet-icon-wrap { position: static; flex-shrink: 0; width: 44px; height: 44px; }
-    body.student-form-page--vent .meet-icon-wrap svg { width: 24px; height: 24px; }
-    body.student-form-page--vent .meet-card-header > div:last-child { padding-left: 0; min-width: 0; }
-    body.student-form-page--vent .meet-card-header { gap: 12px; margin-bottom: 14px; }
-    body.student-form-page--vent .vent-urgent-support { margin-top: 18px; padding-top: 18px; }
-    body.student-workspace-page .vent-footer { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 18px 12px calc(18px + env(safe-area-inset-bottom)); }
-    body.student-workspace-page .vent-footer-brand { justify-content: center; flex-wrap: wrap; gap: 8px; }
-    body.student-workspace-page .vent-footer-brand img { width: 28px; height: 28px; }
-    body.student-workspace-page .vent-copyright { font-size: 11px; line-height: 1.6; }
+/* StudentShield Student Workspace Header, Layout, Support Rail & Mobile Bottom Tab Bar */
+.student-workspace-page {
+    --form-background: var(--ss-canvas, #F6F5F0);
+    --form-surface: var(--ss-surface, #FFFEFC);
+    --form-surface-soft: var(--ss-surface-soft, #F1F4EF);
+    --form-surface-warm: var(--ss-surface-warm, #FCF9F0);
+    --form-primary: var(--ss-forest, #1B4D30);
+    --form-primary-hover: var(--ss-forest-deep, #123621);
+    --form-mint: var(--ss-forest-soft, #E9F2EC);
+    --form-gold: var(--ss-gold, #C8961E);
+    --form-gold-soft: var(--ss-gold-soft, #FDF6E2);
+    --form-text: var(--ss-ink, #17231C);
+    --form-text-secondary: var(--ss-ink-secondary, #43544A);
+    --form-muted: var(--ss-ink-muted, #5A6D62);
+    --form-border: var(--ss-border-strong, #C2D0C6);
+    --form-divider: var(--ss-border, #DCE4DE);
+    --form-font-display: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    --form-font-sans: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
 }
-.student-workspace-page { --form-background: #f5f8f5; --form-text: #203d2c; --form-border: #a5b7ab; --form-divider: #d8e3db; }
-.student-workspace-page *, .student-workspace-page *::before, .student-workspace-page *::after { box-sizing: border-box; }
-.student-workspace-page h1, .student-workspace-page h2, .student-workspace-page h3 { font-family: Nunito, sans-serif; }
-.vent-header { background: var(--school-green); color: white; border-bottom: 3px solid #f2c300; }
-.vent-header-inner { display: flex; align-items: center; gap: 24px; max-width: 1280px; min-height: 84px; margin: auto; padding: 12px 28px; }
-.vent-brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; text-decoration: none; color: white; }
-.vent-brand img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
-.vent-brand strong { display: block; font: 700 23px/1.25 Nunito, sans-serif; letter-spacing: -.7px; }
-.vent-brand > span > span { display: block; margin-top: 3px; font-size: 11px; color: #fff4c7; }
-.student-workspace-page .vent-header .student-form-nav { display: flex; margin: 0; gap: 12px; }
-.student-workspace-page .vent-header .nav-control { color: white; background: transparent; border: 0; padding-inline: 10px; font-size: 13px; }
-.student-workspace-page .vent-header .nav-control:hover { background: #ffffff18; }
-.student-workspace-page .vent-header :is(.report-link, .vent-link) { color: #fff4c7; border: 1px solid #f2c300; border-radius: 7px; }
-.vent-sign-out { flex-shrink: 0; margin: 0; }
-.vent-sign-out button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid #ffffff90; border-radius: 7px; background: transparent; color: white; font-size: 13px; font-weight: 600; cursor: pointer; }
-.vent-sign-out button:hover { background: #ffffff18; }
-.vent-sign-out button svg { width: 20px; height: 20px; flex-shrink: 0; }
-.student-workspace-page .vent-header a:focus-visible, .student-workspace-page .vent-header button:focus-visible { outline: 2px solid #f2c300; outline-offset: 3px; }
-.student-workspace-page .vent-content { max-width: 1280px; margin-inline: auto; padding: 36px 28px 24px; }
-.student-workspace-page .student-page-header { margin-bottom: 26px; max-width: 800px; }
-.student-workspace-page .student-section-label { font-size: 13px; margin-bottom: 10px; }
-.student-workspace-page .student-page-header h2 { font-size: 32px; line-height: 1.25; letter-spacing: -.8px; }
-.student-workspace-page .student-page-header p { max-width: 74ch; font-size: 14px; }
-.vent-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 28px; }
-.vent-composer { min-width: 0; }
-.student-workspace-page .student-entry-form { padding: 24px; border-radius: 10px; gap: 24px; }
-.student-workspace-page .textarea-field { min-height: 230px; border-radius: 8px; padding: 14px; font-size: 16px; line-height: 1.6; }
-.student-workspace-page .field-heading label { font-size: 15px; }
-.student-workspace-page .mood-help { font-size: 13px; margin: 3px 0 12px; }
-.student-workspace-page .mood-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--form-border); border-radius: 8px; background: white; font-size: 14px; font-weight: 500; cursor: pointer; list-style: none; }
-.mood-disclosure > summary::-webkit-details-marker { display: none; }
-.student-workspace-page .mood-toggle > svg { width: 18px; height: 18px; flex-shrink: 0; transition: none; }
-.mood-disclosure[open] > summary > svg { transform: rotate(180deg); }
-.mood-count { margin-left: auto; color: var(--form-muted); font-size: 12px; white-space: nowrap; }
-.student-workspace-page details:not([open]) > :not(summary) { display: none !important; }
-.student-workspace-page .mood-panel { margin-top: 10px; padding: 12px; border: 1px solid var(--form-divider); border-radius: 10px; background: white; }
-.student-workspace-page #moodSelect { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 2px; }
-.student-workspace-page .mood-btn { justify-content: flex-start; min-width: 0; min-height: 44px; padding: 8px 10px; gap: 7px; border-radius: 6px; box-shadow: none; font-size: 13px; transition: none; }
-.student-workspace-page .mood-btn:hover, .student-workspace-page .mood-btn:hover .mood-emoji, .student-workspace-page .mood-btn.active .mood-emoji { transform: none; box-shadow: none; }
-.student-workspace-page .mood-btn.active { box-shadow: inset 0 0 0 1px var(--form-primary); }
-.student-workspace-page .mood-done { display: block; width: 100%; min-height: 44px; margin-top: 12px; border: 1px solid var(--form-primary); border-radius: 6px; background: var(--form-mint); color: var(--form-primary); font-size: 14px; font-weight: 600; cursor: pointer; }
-.mood-selections { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.mood-selection-chip, .mood-selection-more { min-height: 44px; padding: 8px 12px; border-radius: 7px; border: 1px solid var(--form-divider); background: var(--form-mint); color: var(--form-primary); font-size: 13px; cursor: pointer; }
-.mood-selection-more { background: transparent; }
-.student-workspace-page .confidentiality-option { padding: 20px 0 0; border: 0; border-top: 1px solid var(--form-divider); border-radius: 0; background: transparent; gap: 12px; }
-.student-workspace-page .confidentiality-title { color: var(--form-text); font-size: 14px; }
-.student-workspace-page .confidentiality-help { font-size: 13px; line-height: 1.6; }
-.vent-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.vent-storage-note { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--form-muted); font-size: 12px; line-height: 1.5; }
-.vent-storage-note svg { width: 16px; height: 16px; flex-shrink: 0; }
-.student-workspace-page #submitBtn { width: auto; min-height: 48px; margin: 0; padding: 12px 24px; border-radius: 7px; background: var(--form-primary); flex-shrink: 0; }
-.student-workspace-page #submitBtn:hover { background: var(--form-primary-hover); }
-.student-workspace-page #btnText { font-size: 14px; }
-.vent-support { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.vent-support h2 { margin: 0 0 10px; font-size: 20px; font-weight: 650; line-height: 1.4; letter-spacing: -.4px; }
-.vent-support p { margin: 0; font-size: 13px; color: var(--form-muted); line-height: 1.7; }
-.vent-support-intro { padding-left: 16px; border-left: 4px solid #f2c300; }
-.vent-session-support, .vent-urgent-support { border-top: 1px solid var(--form-divider); padding-top: 24px; }
-.student-workspace-page .student-meet-card { padding: 0; border: 0; border-radius: 0; background: transparent; }
-.student-workspace-page .meet-card-title { font-family: Nunito, sans-serif; font-size: 14px; }
-.student-workspace-page .meet-card-header { margin-bottom: 16px; }
-.student-workspace-page .meet-btn { min-height: 44px; border-radius: 7px; background: transparent; }
-.student-workspace-page .meet-btn--request:hover, .student-workspace-page .meet-btn--join { background: var(--form-primary); }
-.student-workspace-page .meet-btn--join:hover { background: var(--form-primary-hover); }
-.student-workspace-page .vent-crisis-details { margin-top: 12px; border: 1px solid var(--form-divider); border-radius: 10px; background: var(--form-surface); font-size: 14px; }
-.student-workspace-page .vent-crisis-details > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 10px; color: var(--form-primary); font-size: 15px; font-weight: 700; line-height: 1.5; list-style: none; text-decoration: none; cursor: pointer; }
-.vent-crisis-details > summary::-webkit-details-marker { display: none; }
-.student-workspace-page .vent-crisis-details > summary::after { content: ''; width: 8px; height: 8px; margin-right: 3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; flex-shrink: 0; transform: rotate(45deg); }
-.student-workspace-page .vent-crisis-details[open] > summary::after { transform: rotate(225deg); }
-.student-workspace-page .vent-crisis-details > summary:hover { background: var(--form-mint); }
-.student-workspace-page .vent-crisis-details > summary:focus-visible, .student-workspace-page .vent-crisis-details a:focus-visible { outline: 2px solid var(--form-primary); outline-offset: 3px; }
-.student-workspace-page .vent-crisis-details > div { padding: 14px 16px 16px; border-top: 1px solid var(--form-divider); border-radius: 0 0 10px 10px; background: var(--form-mint); }
-.student-workspace-page .vent-crisis-details > div > p { margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-.student-workspace-page .vent-crisis-details > div > p:first-child { margin-bottom: 8px; color: var(--form-text); font-weight: 700; }
-.student-workspace-page .vent-crisis-details .vent-crisis-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.vent-crisis-contacts > span { flex-basis: 100%; }
-.student-workspace-page .vent-crisis-details a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 10px; border: 1px solid var(--form-border); border-radius: 6px; background: var(--form-surface); color: var(--form-primary); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.student-workspace-page .vent-crisis-details a:hover { border-color: var(--form-primary); background: var(--form-mint); }
-.vent-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--form-divider); font-size: 12px; color: var(--form-muted); }
-.vent-footer-brand { display: inline-flex; align-items: center; gap: 14px; color: var(--form-text); }
-.vent-footer-brand img { width: 40px; height: 40px; object-fit: contain; }
-.vent-section-chevron { color: #82958b; margin-left: 8px; }
-.student-workspace-page [hidden] { display: none !important; }
+
+.student-workspace-page *,
+.student-workspace-page *::before,
+.student-workspace-page *::after {
+    box-sizing: border-box;
+}
+
+.student-workspace-page h1,
+.student-workspace-page h2 {
+    font-family: var(--form-font-display);
+}
+
+.student-workspace-page h3 {
+    font-family: var(--form-font-sans);
+}
+
+/* Header: deep botanical forest canopy with antique-gold accent border.
+   Important: do NOT set transform, filter, or backdrop-filter on .vent-header or .vent-header-inner
+   so the fixed mobile bottom tab bar (.student-workspace-nav) anchors to the viewport cleanly. */
+.vent-header {
+    background: linear-gradient(135deg, var(--ss-forest, #1B4D30) 0%, var(--ss-forest-deep, #123621) 100%);
+    color: #FFFEFC;
+    border-bottom: 2px solid var(--ss-gold, #C8961E);
+    box-shadow: 0 4px 18px -10px rgba(18, 54, 33, 0.35);
+}
+
+.vent-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1280px;
+    min-height: 78px;
+    margin: auto;
+    padding: 12px 28px;
+}
+
+.vent-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: auto;
+    min-width: 0;
+    text-decoration: none;
+    color: #FFFEFC;
+    border-radius: 10px;
+}
+
+.vent-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.vent-brand strong {
+    display: block;
+    font: 600 22px/1.2 var(--form-font-display);
+    letter-spacing: -0.02em;
+    color: #FFFEFC;
+}
+
+.vent-brand > span > span {
+    display: block;
+    margin-top: 2px;
+    font: 600 11px/1.3 var(--form-font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #F7E2A6;
+}
+
+.student-workspace-page .vent-header .student-form-nav {
+    display: flex;
+    margin: 0;
+    gap: 6px;
+}
+
+.student-workspace-page .vent-header .student-workspace-nav {
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.student-workspace-page .vent-header .student-workspace-nav .nav-control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: rgba(255, 254, 252, 0.9);
+    background: transparent;
+    font: 600 14px/1.35 var(--form-font-sans);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.student-workspace-page .vent-header .student-workspace-nav .nav-control svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.student-workspace-page .vent-header .student-workspace-nav .nav-control:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFFEFC;
+}
+
+.student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] {
+    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-surface, #FFFEFC);
+    font-weight: 700;
+    box-shadow: 0 2px 8px -2px rgba(10, 30, 18, 0.25);
+}
+
+.student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] .student-nav-count {
+    background: var(--ss-gold-soft, #FDF6E2);
+    border-color: #E3CA86;
+    color: #6B4C07;
+}
+
+.vent-sign-out {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.vent-sign-out button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 254, 252, 0.34);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFEFC;
+    font: 600 13.5px/1.3 var(--form-font-sans);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.vent-sign-out button:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 254, 252, 0.55);
+}
+
+.vent-sign-out button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.student-workspace-page .vent-header a:focus-visible,
+.student-workspace-page .vent-header button:focus-visible {
+    outline: 2px solid var(--ss-gold, #C8961E);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.42);
+}
+
+/* Main workspace layout */
+.student-workspace-page .vent-content {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 32px 28px 28px;
+}
+
+body.student-workspace-page .student-page-header {
+    margin-bottom: 24px;
+    max-width: none;
+}
+
+body.student-workspace-page .student-section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--ss-forest, #1B4D30);
+}
+
+body.student-workspace-page .student-section-label svg {
+    display: none;
+}
+
+body.student-form-page--vent .student-section-label {
+    color: #8A6510;
+}
+
+body.student-workspace-page .student-page-header h1,
+body.student-workspace-page .student-page-header h2 {
+    font-family: var(--form-font-display);
+    font-size: clamp(30px, 2.8vw, 42px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--form-text);
+}
+
+body.student-workspace-page .student-page-header p {
+    max-width: 68ch;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--form-text-secondary);
+}
+
+.vent-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 28px;
+}
+
+.vent-composer {
+    min-width: 0;
+}
+
+body.student-workspace-page .student-entry-form {
+    padding: 28px;
+    border-radius: 22px;
+    gap: 22px;
+}
+
+body.student-workspace-page .textarea-field {
+    min-height: 220px;
+    border-radius: 12px;
+    border-color: var(--form-border);
+    background: #FCFDFB;
+    padding: 16px 18px;
+    font-size: 16px;
+    line-height: 1.68;
+}
+
+body.student-workspace-page .textarea-field:focus {
+    background: var(--form-surface);
+    border-color: var(--form-primary);
+    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+}
+
+body.student-workspace-page .char-count {
+    padding: 4px 10px;
+    background: var(--form-surface-soft);
+    border: 1px solid var(--form-divider);
+    border-radius: 9999px;
+    color: var(--form-muted);
+    font-size: 12px;
+}
+
+body.student-workspace-page .field-heading label {
+    font-size: 15.5px;
+    font-weight: 700;
+}
+
+body.student-workspace-page .mood-help {
+    font-size: 13.5px;
+    margin: 4px 0 12px;
+    color: var(--form-muted);
+}
+
+/* Mood disclosure & smooth chevron */
+body.student-workspace-page .mood-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid var(--form-border);
+    border-radius: 10px;
+    background: var(--form-surface);
+    color: var(--form-text);
+    font: 600 14.5px/1.4 var(--form-font-sans);
+    cursor: pointer;
+    list-style: none;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.student-workspace-page .mood-toggle:hover {
+    border-color: var(--form-primary);
+    background: var(--form-surface-soft);
+}
+
+.mood-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.student-workspace-page .mood-toggle > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--form-muted);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms ease;
+}
+
+.mood-disclosure[open] > summary {
+    border-color: var(--form-primary);
+    background: var(--form-mint);
+    color: var(--form-primary-hover);
+}
+
+.mood-disclosure[open] > summary > svg {
+    transform: rotate(180deg);
+    color: var(--form-primary);
+}
+
+.mood-count {
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    background: var(--form-mint);
+    color: var(--form-primary);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mood-disclosure[open] .mood-count {
+    background: var(--form-surface);
+}
+
+.student-workspace-page details:not([open]) > :not(summary) {
+    display: none !important;
+}
+
+.student-workspace-page .mood-panel {
+    margin-top: 10px;
+    padding: 14px;
+    border: 1px solid var(--form-divider);
+    border-radius: 16px;
+    background: var(--form-surface-soft);
+}
+
+.student-workspace-page #moodSelect {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 2px;
+}
+
+.student-workspace-page .mood-btn {
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 10px;
+    font-size: 13.5px;
+}
+
+.student-workspace-page .mood-btn:hover,
+.student-workspace-page .mood-btn:hover .mood-emoji,
+.student-workspace-page .mood-btn.active .mood-emoji {
+    transform: none;
+}
+
+.student-workspace-page .mood-btn.active {
+    box-shadow: inset 0 0 0 1px var(--form-primary);
+}
+
+.student-workspace-page .mood-done {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    border: 1px solid var(--form-primary);
+    border-radius: 10px;
+    background: var(--form-primary);
+    color: #FFFEFC;
+    font: 700 14px/1.3 var(--form-font-sans);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+.student-workspace-page .mood-done:hover {
+    background: var(--form-primary-hover);
+}
+
+/* Sage-tinted mood selection chips */
+.mood-selections {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.student-workspace-page .mood-selection-chip,
+.student-workspace-page .mood-selection-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font: 600 13px/1.3 var(--form-font-sans);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.student-workspace-page .mood-selection-chip {
+    border: 1px solid #C2D8C9;
+    background: var(--form-mint);
+    color: var(--form-primary);
+}
+
+.student-workspace-page .mood-selection-chip:hover {
+    background: #DCECE1;
+    border-color: var(--form-primary);
+    color: var(--form-primary-hover);
+}
+
+.student-workspace-page .mood-selection-more {
+    border: 1px solid var(--form-border);
+    background: var(--form-surface);
+    color: var(--form-text-secondary);
+}
+
+.student-workspace-page .mood-selection-more:hover {
+    border-color: var(--form-primary);
+    background: var(--form-surface-soft);
+    color: var(--form-primary);
+}
+
+/* Confidentiality & submit bar */
+body.student-workspace-page .confidentiality-option {
+    padding: 16px 20px;
+    border: 1px solid var(--form-divider);
+    border-radius: 16px;
+    background: var(--form-surface-soft);
+}
+
+body.student-workspace-page .confidentiality-title {
+    color: var(--form-primary);
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+body.student-workspace-page .confidentiality-help {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--form-text-secondary);
+}
+
+body.student-workspace-page .vent-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 4px;
+}
+
+body.student-workspace-page .vent-storage-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--form-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+body.student-workspace-page .vent-storage-note svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--form-primary);
+}
+
+body.student-workspace-page #submitBtn {
+    width: auto;
+    min-width: 220px;
+    min-height: 52px;
+    margin: 0;
+    padding: 12px 26px;
+    border-radius: 10px;
+    background: var(--form-primary);
+    flex-shrink: 0;
+}
+
+body.student-workspace-page #submitBtn:hover:not(:disabled) {
+    background: var(--form-primary-hover);
+}
+
+body.student-workspace-page #btnText {
+    font-size: 15px;
+}
+
+/* Support rail */
+.vent-support {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.vent-support h2 {
+    margin: 0 0 8px;
+    font-family: var(--form-font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--form-text);
+}
+
+.vent-support p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--form-text-secondary);
+    line-height: 1.65;
+}
+
+.student-workspace-page .vent-support-intro {
+    min-height: 0;
+    padding: 20px 22px;
+    border: 1px solid #E7D9B4;
+    border-left: 4px solid var(--form-gold);
+    border-radius: 16px;
+    background: var(--form-surface-warm);
+}
+
+.student-workspace-page .vent-support-intro h2 {
+    font-family: var(--form-font-display);
+    font-size: 22px;
+    padding-left: 0;
+    margin-bottom: 8px;
+}
+
+.student-workspace-page .vent-support-intro h2::before {
+    display: none;
+}
+
+.student-workspace-page .vent-support-intro p {
+    padding-left: 0;
+}
+
+.student-workspace-page .vent-session-support {
+    min-height: 0;
+    padding: 20px;
+    border: 1px solid var(--form-divider);
+    border-radius: 16px;
+    background: var(--form-surface);
+}
+
+.student-workspace-page .vent-urgent-support {
+    min-height: 0;
+    padding: 18px 20px;
+    margin-top: 0;
+    border: 1px solid #E7D9B4;
+    border-radius: 16px;
+    background: var(--form-surface-warm);
+}
+
+.student-workspace-page .vent-urgent-support h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.student-workspace-page .student-meet-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.student-workspace-page .meet-card-title {
+    font-family: var(--form-font-sans);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.student-workspace-page .meet-card-header {
+    margin-bottom: 14px;
+}
+
+.student-workspace-page .meet-btn {
+    min-height: 44px;
+    border-radius: 10px;
+}
+
+/* Crisis accordion */
+.student-workspace-page .vent-crisis-details {
+    margin-top: 12px;
+    border: 1px solid #E4D2A4;
+    border-radius: 12px;
+    background: var(--form-surface);
+    font-size: 14px;
+    overflow: hidden;
+}
+
+.student-workspace-page .vent-crisis-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    color: var(--form-primary);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.vent-crisis-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.student-workspace-page .vent-crisis-details > summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-right: 3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    flex-shrink: 0;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.student-workspace-page .vent-crisis-details[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+.student-workspace-page .vent-crisis-details > summary:hover {
+    background: var(--form-mint);
+}
+
+.student-workspace-page .vent-crisis-details > div {
+    padding: 14px 16px 16px;
+    border-top: 1px solid var(--form-divider);
+    background: var(--form-surface-soft);
+}
+
+.student-workspace-page .vent-crisis-details > div > p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.student-workspace-page .vent-crisis-details > div > p:first-child {
+    margin-bottom: 8px;
+    color: var(--form-text);
+    font-weight: 700;
+}
+
+.student-workspace-page .vent-crisis-details .vent-crisis-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.vent-crisis-contacts > span {
+    flex-basis: 100%;
+    font-size: 12.5px;
+    color: var(--form-muted);
+}
+
+.student-workspace-page .vent-crisis-details a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--form-border);
+    border-radius: 9999px;
+    background: var(--form-surface);
+    color: var(--form-primary);
+    font-weight: 700;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.student-workspace-page .vent-crisis-details a:hover {
+    border-color: var(--form-primary);
+    background: var(--form-mint);
+}
+
+/* Footer */
+.vent-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 18px 0 8px;
+    border-top: 1px solid var(--form-divider);
+    font-size: 12.5px;
+    color: var(--form-muted);
+}
+
+.vent-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--form-text);
+    font-weight: 600;
+}
+
+.vent-footer-brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.vent-section-chevron {
+    color: var(--form-muted);
+    margin-left: 6px;
+}
+
+.student-workspace-page [hidden] {
+    display: none !important;
+}
+
+/* Desktop proportions */
 @media (min-width: 900px) {
-    .vent-header-inner, .student-workspace-page .vent-content { max-width: none; padding-inline: 28px; }
-    .vent-header { background: var(--school-green); border-bottom-width: 5px; }
-    .vent-header-inner { min-height: 93px; padding-block: 10px; }
-    .vent-brand { gap: 20px; }
-    .vent-brand img { width: 74px; height: 74px; }
-    .vent-brand strong { font-size: 26px; }
-    .vent-brand > span > span { text-transform: uppercase; letter-spacing: 4px; font-size: 11px; font-weight: 600; }
-    .student-workspace-page .vent-header .nav-control, .vent-sign-out button { min-height: 50px; padding: 10px 20px; font-size: 16px; border-radius: 10px; }
-    .student-workspace-page .vent-header :is(.report-link, .vent-link) { color: #f2c300; border-color: #f2c300; }
-    .student-workspace-page .vent-header .student-form-nav { gap: 24px; }
-    .student-workspace-page .vent-header .back-link { border-right: 1px solid #ffffff80; border-radius: 0; padding-right: 30px; }
-    .student-workspace-page .vent-header .nav-control svg { width: 21px; height: 21px; }
-    .student-workspace-page .vent-content { padding-top: 28px; }
-    .vent-workspace { grid-template-columns: minmax(0, 2.3fr) minmax(300px, 1fr); gap: 24px; }
-    .student-workspace-page .student-page-header { margin-bottom: 24px; max-width: none; padding-inline: 0; }
-    .student-workspace-page .student-section-label { font-size: 16px; margin-bottom: 8px; }
-    .student-workspace-page .student-page-header h2 { font-family: Nunito, sans-serif; font-size: clamp(32px, 2.8vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -1.2px; color: var(--form-text); }
-    .student-workspace-page .student-page-header p { font-size: 17px; max-width: none; margin-top: 10px; }
-    .student-workspace-page .student-entry-form { padding: 24px; gap: 22px; }
-    .student-workspace-page .field-heading { margin-bottom: 16px; }
-    .student-workspace-page .textarea-field { min-height: 184px; height: 184px; font-size: 18px !important; }
-    .student-workspace-page .textarea-field::placeholder { color: #89918e; }
-    .student-workspace-page .field-heading label, .student-workspace-page .mood-prompt { font-size: 18px; font-weight: 650; }
-    .student-workspace-page .char-count { font-size: 14px; }
-    .student-workspace-page .mood-help, .student-workspace-page .confidentiality-help { font-size: 16px; line-height: 1.4; }
-    .student-workspace-page .confidentiality-title { font-size: 17px; }
-    .student-workspace-page .confidentiality-option { gap: 22px; }
-    .student-workspace-page .vent-submit-row { margin-top: 0; padding-top: 18px; border-top: 1px solid var(--form-divider); }
-    .vent-storage-note { font-size: 14px; }
-    .student-workspace-page #submitBtn { min-width: 300px; min-height: 54px; }
-    .student-workspace-page #btnText { font-size: 17px; }
-    .vent-support { padding-top: 0; gap: 24px; }
-    .vent-support-intro, .vent-session-support, .vent-urgent-support { padding: 26px; border: 1px solid var(--form-divider); border-radius: 10px; background: white; }
-    .vent-support-intro { min-height: 212px; padding-top: 32px; }
-    .vent-support-intro h2 { position: relative; padding-left: 32px; border: 0; }
-    .vent-support-intro h2::before { content: ''; position: absolute; left: 3px; top: 0; bottom: 0; width: 8px; border-radius: 5px; background: #f2c300; }
-    .vent-support-intro p { padding-left: 32px; }
-    .vent-session-support { min-height: 250px; }
-    .vent-urgent-support { min-height: 224px; }
-    .vent-support h2 { font-family: Nunito, sans-serif; font-size: clamp(24px, 1.8vw, 29px); font-weight: 750; line-height: 1.25; color: var(--form-text); margin-bottom: 18px; }
-    .vent-support p { font-size: 17px; line-height: 1.6; }
-    .student-workspace-page .meet-card-header { gap: 20px; margin-block: 4px 24px; }
-    .student-workspace-page .meet-icon-wrap { width: 50px; height: 50px; border: 0; border-radius: 12px; background: #e1f0e7; color: #00843b; }
-    .student-workspace-page .meet-card-title { font-size: 17px; font-weight: 650; }
-    .student-workspace-page .meet-card-subtitle { font-size: 15px; }
-    .student-workspace-page .meet-btn { min-height: 56px; font-size: 17px; border-radius: 8px; }
-    .vent-footer { font-size: 13px; }
+    .vent-header-inner,
+    .student-workspace-page .vent-content {
+        max-width: 1320px;
+        padding-inline: 32px;
+    }
+    .vent-header-inner {
+        min-height: 80px;
+        padding-block: 10px;
+    }
+    .vent-brand {
+        gap: 14px;
+    }
+    .vent-brand img {
+        width: 52px;
+        height: 52px;
+    }
+    .vent-brand strong {
+        font-size: 23px;
+    }
+    .student-workspace-page .vent-content {
+        padding-top: 30px;
+    }
+    .vent-workspace {
+        grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr);
+        gap: 24px;
+    }
+    .student-workspace-page .student-page-header {
+        margin-bottom: 24px;
+    }
+    .student-workspace-page .student-page-header h1,
+    .student-workspace-page .student-page-header h2 {
+        font-size: clamp(32px, 2.8vw, 44px);
+    }
+    .student-workspace-page .student-page-header p {
+        font-size: 16px;
+        margin-top: 8px;
+    }
+    .student-workspace-page .mood-toggle {
+        min-height: 50px;
+        font-size: 15px;
+    }
+    .student-workspace-page #submitBtn {
+        min-width: 240px;
+        min-height: 52px;
+    }
+    .vent-footer {
+        font-size: 13px;
+    }
 }
+
 @media (max-width: 1099px) {
-    .student-workspace-page #moodSelect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vent-submit-row { flex-direction: column; align-items: stretch; gap: 14px; }
+    body.student-workspace-page #moodSelect {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    body.student-workspace-page .vent-submit-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
 }
+
 @media (max-width: 899px) {
-    .vent-workspace { grid-template-columns: minmax(0, 1fr); }
-    .vent-support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .vent-support-intro { grid-column: 1 / -1; }
+    .vent-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .vent-support {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
 }
+
+/* Tablet header navigation (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    .student-workspace-page .vent-header-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0;
+        padding: 0;
+    }
+    .student-workspace-page .vent-brand {
+        margin: 10px 20px;
+    }
+    .student-workspace-page .vent-sign-out {
+        grid-column: 2;
+        grid-row: 1;
+        margin-right: 16px;
+    }
+    .student-workspace-page .vent-header .student-workspace-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        padding: 8px 16px 10px;
+        gap: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(0, 0, 0, 0.08);
+    }
+    .student-workspace-page .vent-header .student-workspace-nav .nav-control {
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile Layout & Fixed Frosted Bottom Tab Bar (<= 767px) */
 @media (max-width: 767px) {
-    .vent-header { border: 0; }
-    .vent-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; padding: 0; }
-    .vent-brand { margin: 10px 18px; gap: 10px; min-height: 44px; }
-    .vent-brand img { width: 40px; height: 40px; }
-    .vent-brand strong { font-size: 18px; }
-    .vent-brand > span > span { font-size: 10px; margin-top: 1px; }
-    .vent-sign-out { grid-column: 2; grid-row: 1; margin-right: 12px; }
-    .vent-sign-out button { padding: 8px 10px; gap: 7px; font-size: 12px; }
-    .student-workspace-page .vent-header .student-form-nav { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 3px solid #f2c300; padding: 8px 12px 0; background: var(--form-background); }
-    .student-workspace-page .vent-header .student-form-nav .nav-control { color: var(--form-primary); padding: 8px 6px; min-height: 44px; border: 0; background: transparent; font-size: 12px; }
-    .student-workspace-page .vent-header .student-form-nav :is(.report-link, .vent-link) { color: #796000; }
-    .student-workspace-page .vent-header .back-link { margin-right: auto; }
-    .student-workspace-page .vent-header .student-form-nav .nav-control:focus-visible { outline-color: var(--form-primary); }
-    .student-workspace-page .vent-content { padding: 18px 16px 24px; max-width: 720px; }
-    .student-workspace-page .student-section-label { display: none; }
-    .student-workspace-page .student-page-header { margin-bottom: 22px; }
-    .student-workspace-page .student-page-header h2 { font-size: 27px; line-height: 1.25; letter-spacing: -.6px; }
-    .student-workspace-page .student-page-header p { font-size: 14px; line-height: 1.6; margin-top: 8px; }
-    .student-workspace-page .student-entry-form { padding: 16px; border: 1px solid var(--form-divider); border-radius: 10px; background: white; gap: 22px; }
-    .student-workspace-page .field-heading label { font-size: 14px; }
-    .student-workspace-page .char-count { font-size: 11px; padding: 3px 6px; }
-    .student-workspace-page .textarea-field { min-height: 190px; padding: 12px; }
-    .student-workspace-page .mood-toggle { padding-inline: 12px; gap: 6px; }
-    .student-workspace-page .mood-panel { padding: 10px; }
-    .student-workspace-page #moodSelect { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .student-workspace-page .mood-btn { font-size: 12px; padding-inline: 6px; gap: 5px; overflow-wrap: anywhere; }
-    .student-workspace-page .mood-emoji { flex-shrink: 0; }
-    .mood-selection-chip, .mood-selection-more { font-size: 12px; padding-inline: 10px; }
-    .student-workspace-page .confidentiality-title { font-size: 13px; }
-    .student-workspace-page .confidentiality-help { font-size: 12px; }
-    .vent-submit-row { gap: 16px; }
-    .student-workspace-page #submitBtn { width: 100%; }
-    .vent-support { display: flex; gap: 22px; }
-    .vent-support-intro { display: none; }
-    .vent-session-support, .vent-urgent-support { padding-top: 22px; }
-    .vent-session-support > h2 { border-left: 4px solid #f2c300; padding-left: 12px; }
-    .vent-footer { flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; padding: 18px 0 calc(4px + env(safe-area-inset-bottom)); text-align: center; }
-    .vent-footer-brand { justify-content: center; gap: 8px; font-size: 12px; line-height: 1.5; }
-    .vent-footer-brand img { width: 28px; height: 28px; }
-    .vent-copyright { font-size: 11px; line-height: 1.6; color: var(--form-muted); }
-}
+    body.student-workspace-page {
+        padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+    .vent-header {
+        border-bottom: 2px solid var(--ss-gold, #C8961E);
+    }
+    .vent-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 64px;
+        padding: 8px 14px;
+    }
+    .vent-brand {
+        margin: 0;
+        gap: 10px;
+        min-height: 44px;
+    }
+    .vent-brand img {
+        width: 38px;
+        height: 38px;
+    }
+    .vent-brand strong {
+        font-size: 18px;
+    }
+    .vent-brand > span > span {
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        margin-top: 1px;
+    }
+    .vent-sign-out {
+        margin: 0;
+    }
+    .vent-sign-out button {
+        min-height: 40px;
+        padding: 7px 12px;
+        gap: 6px;
+        font-size: 12.5px;
+    }
+    .vent-sign-out button svg {
+        width: 16px;
+        height: 16px;
+    }
 
-/* Approved student mockup: shared bright school green and compact page gutters. */
-.student-workspace-page .student-page-header { max-width: none; }
-.student-workspace-page .student-section-label { text-transform: uppercase; letter-spacing: 1px; font-size: 13px; font-weight: 700; }
-.student-workspace-page .student-section-label svg { display: none; }
-.student-form-page--vent .student-section-label { color: #8a6500; }
-.student-workspace-page .vent-support-intro { min-height: 0; padding: 24px; border: 1px solid #efdfad; border-radius: 10px; background: #fffaeb; }
-.student-workspace-page .vent-support-intro h2 { padding-left: 18px; }
-.student-workspace-page .vent-support-intro h2::before { width: 5px; left: 0; }
-.student-workspace-page .vent-support-intro p { padding-left: 18px; }
-.student-workspace-page .vent-session-support { min-height: 0; padding: 24px; border: 1px solid var(--form-divider); border-radius: 10px; background: white; }
+    /* Fixed Botanical Frosted Bottom Tab Bar */
+    .student-workspace-page .vent-header .student-workspace-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        width: 100%;
+        margin: 0;
+        padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+        background: rgba(255, 254, 252, 0.96);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--ss-border, #DCE4DE);
+        box-shadow: 0 -6px 24px -8px rgba(18, 54, 33, 0.14);
+    }
+    .student-workspace-page .vent-header .student-workspace-nav .nav-control {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-width: 0;
+        width: 100%;
+        min-height: 52px;
+        height: auto;
+        padding: 6px 4px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--ss-ink-muted, #5A6D62);
+        font: 600 11px/1.2 var(--form-font-sans);
+        text-align: center;
+        white-space: normal;
+    }
+    .student-workspace-page .vent-header .student-workspace-nav .nav-control svg {
+        width: 20px;
+        height: 20px;
+    }
+    .student-workspace-page .vent-header .student-workspace-nav .nav-control:hover {
+        background: var(--ss-surface-soft, #F1F4EF);
+        color: var(--ss-forest, #1B4D30);
+    }
+    .student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] {
+        background: var(--ss-forest-soft, #E9F2EC);
+        border-color: #C2D8C9;
+        color: var(--ss-forest, #1B4D30);
+        font-weight: 700;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .student-workspace-page .vent-header .student-workspace-nav .student-nav-count {
+        position: absolute;
+        top: 3px;
+        right: 6px;
+        padding: 1px 5px;
+        font-size: 10px;
+        line-height: 1.3;
+        background: var(--ss-gold, #C8961E);
+        border-color: var(--ss-gold, #C8961E);
+        color: #FFFEFC;
+    }
 
-.student-workspace-page .vent-urgent-support { min-height: 0; padding: 20px 0 0; margin-top: 24px; border: 0; border-top: 1px solid var(--form-divider); border-radius: 0; }
-.student-workspace-page .vent-urgent-support h2 { font-size: 18px; margin-bottom: 6px; }
-.student-workspace-page .meet-card-header { flex-direction: column; text-align: center; gap: 12px; }
-.student-workspace-page .meet-icon-wrap { width: 76px; height: 76px; border-radius: 50%; background: var(--form-mint); color: var(--school-green); }
-.student-workspace-page .meet-icon-wrap svg { width: 38px; height: 38px; }
-.student-workspace-page .mood-selection-chip { border: 0; border-radius: 24px; background: #fff4cf; color: var(--form-text); }
-.student-workspace-page .mood-selection-more { border-radius: 24px; }
-@media (min-width: 900px) {
-    .student-workspace-page .vent-header-inner { min-height: 92px; }
-    .student-workspace-page .vent-brand img { width: 68px; height: 68px; }
-    .student-workspace-page .vent-support { gap: 16px; }
-    .student-form-page--vent .textarea-field { min-height: 200px; }
-    .student-workspace-page .mood-toggle { min-height: 52px; font-size: 16px; }
-}
-@media (max-width: 767px) {
-    .student-workspace-page .vent-session-support { padding: 18px; }
-    .student-workspace-page .vent-support { gap: 16px; }
-    .student-workspace-page .vent-content { padding-inline: 12px; }
-}
+    /* Lift fixed toast alerts clear of bottom tab bar */
+    .student-form-page > .fixed.bottom-6 {
+        bottom: calc(86px + env(safe-area-inset-bottom));
+    }
 
-@media (min-width: 900px) {
-    .student-form-page--vent .vent-support p { font-size: 15px; line-height: 1.5; }
-    .student-form-page--vent .vent-support h2 { margin-bottom: 12px; }
-
-    .student-workspace-page .meet-card-header { margin-bottom: 16px; }
-    .student-workspace-page .vent-urgent-support { margin-top: 18px; padding-top: 14px; }
-    .student-workspace-page .vent-urgent-support > p { font-size: 14px; }
-    .student-workspace-page .vent-crisis-details > summary { min-height: 44px; font-size: 15px; }
-}
-
-/* Stable destinations in the green header; the brand links back to home. */
-.student-workspace-page .vent-header .student-workspace-nav { gap: 6px; flex-wrap: nowrap; }
-.student-workspace-page .vent-header .student-workspace-nav .nav-control { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px; border: 1px solid transparent; border-radius: 8px; color: #fff; background: transparent; font: 700 14px/1.4 Nunito, sans-serif; white-space: nowrap; text-decoration: none; }
-.student-workspace-page .vent-header .student-workspace-nav .nav-control svg { width: 20px; height: 20px; flex-shrink: 0; }
-.student-workspace-page .vent-header .student-workspace-nav .nav-control:hover { background: #ffffff18; }
-.student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] { background: #fff; color: #235d3a; border-color: #fff; }
-@media (max-width: 1023px) {
- .student-workspace-page .vent-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; padding: 0; }
- .student-workspace-page .vent-brand { margin: 10px 18px; }
- .student-workspace-page .vent-sign-out { grid-column: 2; grid-row: 1; margin-right: 12px; }
- .student-workspace-page .vent-header .student-workspace-nav { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; padding: 8px 12px 10px; gap: 6px; border-top: 1px solid #ffffff40; background: transparent; }
- .student-workspace-page .vent-header .student-workspace-nav .nav-control { display: grid; grid-template-rows: 20px 28px; align-content: center; justify-items: center; gap: 2px; min-width: 0; width: 100%; height: 64px; padding: 5px 2px; font-size: 12px; line-height: 14px; text-align: center; white-space: normal; }
- .student-workspace-page .vent-header .student-nav-count { position: absolute; inset: 2px 2px auto auto; padding: 0.05rem 0.3rem; }
+    body.student-workspace-page .vent-content {
+        padding: 18px 14px 20px;
+        max-width: 720px;
+    }
+    body.student-workspace-page .student-section-label {
+        display: none;
+    }
+    body.student-workspace-page .student-page-header {
+        margin-bottom: 18px;
+    }
+    body.student-workspace-page .student-page-header h1,
+    body.student-workspace-page .student-page-header h2 {
+        font-size: 27px;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+    }
+    body.student-workspace-page .student-page-header p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-top: 6px;
+    }
+    body.student-workspace-page .student-entry-form {
+        padding: 18px 16px;
+        border: 1px solid var(--form-divider);
+        border-radius: 16px;
+        background: var(--form-surface);
+        gap: 20px;
+    }
+    body.student-workspace-page .field-heading label {
+        font-size: 14.5px;
+    }
+    body.student-workspace-page .char-count {
+        font-size: 11.5px;
+        padding: 3px 8px;
+    }
+    body.student-workspace-page .textarea-field {
+        min-height: 180px;
+        padding: 14px;
+    }
+    body.student-workspace-page .mood-toggle {
+        padding-inline: 14px;
+        gap: 8px;
+    }
+    body.student-workspace-page .mood-panel {
+        padding: 12px;
+    }
+    body.student-workspace-page #moodSelect {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    body.student-workspace-page .mood-btn {
+        font-size: 12.5px;
+        padding-inline: 8px;
+        gap: 6px;
+        overflow-wrap: anywhere;
+    }
+    body.student-workspace-page .mood-emoji {
+        flex-shrink: 0;
+    }
+    body.student-workspace-page .confidentiality-title {
+        font-size: 14px;
+    }
+    body.student-workspace-page .confidentiality-help {
+        font-size: 13px;
+    }
+    body.student-workspace-page .vent-submit-row {
+        gap: 14px;
+    }
+    body.student-workspace-page #submitBtn {
+        width: 100%;
+        min-width: 0;
+    }
+    body.student-workspace-page .vent-support {
+        gap: 16px;
+    }
+    body.student-workspace-page .vent-support-intro {
+        display: block;
+        padding: 16px 18px;
+    }
+    body.student-workspace-page .vent-support-intro h2 {
+        font-size: 20px;
+    }
+    body.student-workspace-page .vent-session-support {
+        padding: 18px;
+    }
+    .vent-footer {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 24px;
+        padding: 16px 0 8px;
+        text-align: center;
+    }
+    .vent-footer-brand {
+        justify-content: center;
+        gap: 8px;
+        font-size: 12.5px;
+    }
+    .vent-footer-brand img {
+        width: 28px;
+        height: 28px;
+    }
+    .vent-copyright {
+        font-size: 11.5px;
+        line-height: 1.5;
+    }
 }

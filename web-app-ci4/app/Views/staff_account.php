@@ -16,7 +16,7 @@ $description = ['profile' => 'Your identity and access within StudentShield.', '
 ?>
 <main id="staffMain" class="staff-main role-main account-page">
 <header class="account-page-heading"><div><h1><?= esc(ucfirst($page)) ?></h1><p><?= esc($description[$page]) ?></p></div><a class="account-back" href="<?= $home ?>">&larr; Back to workspace</a></header>
-<?php foreach (['success', 'error'] as $key): if ($message = session()->getFlashdata($key)): ?><p class="role-notice" role="status"><?= esc($message) ?></p><?php endif; endforeach; ?>
+<?php foreach (['success', 'error'] as $key): if ($message = session()->getFlashdata($key)): ?><p class="role-notice role-notice--<?= $key ?>" role="<?= $key === 'error' ? 'alert' : 'status' ?>"><?= esc($message) ?></p><?php endif; endforeach; ?>
 <?php if ($page === 'profile'): ?>
 <div class="account-page-grid">
 <section class="account-identity"><div class="account-monogram" aria-hidden="true"><?= esc($initial) ?></div><h2><?= esc($account['name']) ?></h2><span class="account-role-label"><?= esc($roleName) ?></span><div class="identity-rule"></div><p>School workspace</p><strong>StudentShield</strong><p>St. Vincent Blessed School of Manila</p></section>

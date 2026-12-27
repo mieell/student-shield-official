@@ -10,50 +10,62 @@
     <title>StudentShield - Incident Report</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <?= view('partials/school_brand') ?>
-        <script>
+    <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { 
-                        sans: ['Nunito', 'sans-serif'],
-                        heading: ['Nunito', 'sans-serif']
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Nunito', 'system-ui', 'sans-serif'],
+                        heading: ['Fraunces', 'Georgia', 'serif'],
+                        display: ['Fraunces', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFFFF', // Anti-glare soft white
-                        black: '#131A15', // Softened black
+                        white: '#FFFEFC',
+                        black: '#17231C',
                         gray: {
-                            50: '#F4F7F5',
-                            100: '#E6EBE8',
-                            200: '#CFD9D4',
-                            300: '#AAB8B1',
-                            400: '#82958B',
-                            500: '#526259',
-                            600: '#4D5D55',
-                            700: '#3D4943',
-                            800: '#2E3833',
-                            900: '#24352B', // Replaces harsh text-gray-900 with deep sage
+                            50: '#F6F5F0',
+                            100: '#F1F4EF',
+                            200: '#DCE4DE',
+                            300: '#C2D0C6',
+                            400: '#8DA094',
+                            500: '#5A6D62',
+                            600: '#43544A',
+                            700: '#314238',
+                            800: '#223128',
+                            900: '#17231C',
                         },
                         red: {
-                            50: '#FDF7F7',
-                            100: '#FAEDED',
-                            200: '#F4D6D6',
-                            400: '#B3261E',
-                            500: '#B3261E', // Muted red for report and error accents
-                            600: '#B3261E',
-                            700: '#A33535',
+                            50: '#FDF3EF',
+                            100: '#FAE6DF',
+                            200: '#EFC9BC',
+                            400: '#A83A28',
+                            500: '#A83A28',
+                            600: '#A83A28',
+                            700: '#8B2D1F',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FCEEA1', dark: '#B5881D' },
-                        calm: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 600: '#16a34a' }
+                        gold: { DEFAULT: '#C8961E', light: '#E5BC54', bright: '#FDF6E2', dark: '#9A7214' },
+                        calm: {
+                            50: '#F2F7F3',
+                            100: '#E2EFE6',
+                            200: '#C5DFCD',
+                            300: '#9BC4A9',
+                            400: '#6BA27F',
+                            500: '#3D7D56',
+                            600: '#27633F',
+                            700: '#1B4D30',
+                            800: '#143B24',
+                            900: '#0E2919',
+                        }
                     }
                 }
             }
         }
     </script>
+    <?= view('partials/ui_polish') ?>
     <link rel="stylesheet" href="<?= base_url('css/student-forms.css?v=' . filemtime(FCPATH . 'css/student-forms.css')) ?>">
     <link rel="stylesheet" href="<?= base_url('css/student-vent.css?v=' . filemtime(FCPATH . 'css/student-vent.css')) ?>">
     <link rel="stylesheet" href="<?= base_url('css/student-report.css?v=' . filemtime(FCPATH . 'css/student-report.css')) ?>">
-<?= view('partials/ui_polish') ?>
 </head>
 <body class="student-form-page student-form-page--report student-workspace-page antialiased min-h-screen">
 
@@ -70,7 +82,7 @@
                     <p><?= $showReportHistory ? 'Check the status of your submitted bullying reports.' : 'Your guidance counselor will review your report and help with the next steps.' ?></p>
                 </header>
 
-                <div class="report-notices">
+                <div class="report-notices<?= $showReportHistory ? ' report-notices--history' : '' ?>">
                     <p class="report-urgent-note"><strong>If you are in immediate danger,</strong> seek help from a trusted adult or school staff right away.</p>
                     <p class="report-expectation-note"><?= $showReportHistory ? '' : 'Your report will be submitted for counselor review. You can check its progress in My reports. ' ?>If you need help while waiting, please approach the Guidance Office or a trusted school staff member.</p>
                 </div>
@@ -118,11 +130,11 @@
                             <p class="role-prompt mb-2.5">I am reporting as:</p>
                             <input type="hidden" name="reporter_type" id="roleInput" value="self">
                             <div class="role-options">
-                                <button type="button" onclick="setRole('self', this)" data-role="self" aria-pressed="true" class="role-btn active px-4 py-2.5 rounded-xl border border-calm-300 bg-calm-50 text-[13px] font-bold text-calm-700 transition-all shadow-[0_2px_10px_rgba(74,155,110,0.12)] flex items-center gap-2">
+                                <button type="button" onclick="setRole('self', this)" data-role="self" aria-pressed="true" class="role-btn active flex items-center gap-2">
                                     <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                     I am the victim
                                 </button>
-                                <button type="button" onclick="setRole('bystander', this)" data-role="bystander" aria-pressed="false" class="role-btn px-4 py-2.5 rounded-xl border border-gray-300 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] bg-white text-[13px] font-semibold text-gray-500 transition-all hover:bg-gray-50 flex items-center gap-2">
+                                <button type="button" onclick="setRole('bystander', this)" data-role="bystander" aria-pressed="false" class="role-btn flex items-center gap-2">
                                     <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     I am a bystander
                                 </button>
@@ -151,7 +163,7 @@
                                 <svg class="w-3 h-3 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 Include who was involved, what happened, where and when it occurred.
                             </p>
-                            <textarea id="incident_details" name="incident_details" aria-describedby="incidentHelp" maxlength="2000" class="w-full flex-1 min-h-[140px] px-5 py-4 textarea-field rounded-2xl outline-none resize-none text-gray-900 placeholder-gray-400/60 leading-[1.6] text-[15px] shadow-sm font-medium" placeholder="Describe the incident in your own words…" required></textarea>
+                            <textarea id="incident_details" name="incident_details" aria-describedby="incidentHelp" maxlength="2000" class="w-full flex-1 textarea-field" placeholder="Describe the incident in your own words…" required></textarea>
                         </div>
                         
                         <div class="report-evidence">
@@ -159,8 +171,10 @@
                                 <label id="evidenceLabel" for="evidence_file">Attach evidence (optional)</label>
                                 <button type="button" id="clearEvidenceBtn" hidden class="text-xs font-semibold text-red-600 hover:text-red-800 hover:underline bg-transparent border-0 cursor-pointer">Remove file</button>
                             </div>
-                            <div class="report-upload">
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 16V3m-5 5 5-5 5 5"/></svg>
+                            <div id="evidenceDropzone" class="report-upload">
+                                <span class="report-upload-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 16V3m-5 5 5-5 5 5"/></svg>
+                                </span>
                                 <span class="report-upload-copy"><span id="evidenceFileName" role="status">Choose a photo or video</span><span id="evidenceHelp">Maximum file size: 10 MB</span></span>
                                 <span class="report-upload-button" aria-hidden="true">Choose file</span>
                                 <input type="file" name="evidence_file" id="evidence_file" accept="image/*,video/*" aria-labelledby="evidenceLabel" aria-describedby="evidenceHelp">
@@ -169,17 +183,17 @@
                     </div>
                     <div class="report-actions">
                     <!-- Save as Draft -->
-                    <button type="button" id="saveDraftBtn" class="group flex items-center justify-center gap-2 w-full text-center py-2 text-[12px] font-semibold text-calm-600 hover:text-calm-800 transition-colors bg-transparent border-0 cursor-pointer">
-                        <svg class="w-4 h-4 text-calm-500 group-hover:text-calm-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                    <button type="button" id="saveDraftBtn" class="group flex items-center justify-center gap-2 text-center text-calm-700 hover:text-calm-800 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 text-calm-600 group-hover:text-calm-800 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
                         <span id="saveDraftText">Save as draft</span>
                     </button>
 
 <!-- Submit -->
                     <button type="submit" id="submitBtn"
-                        class="submit-btn w-full text-white font-bold py-4 px-6 rounded-2xl shadow-[0_8px_20px_-6px_rgba(11,94,46,0.25)] focus:outline-none focus:ring-4 focus:ring-calm-200 flex items-center justify-center gap-3 h-14 lg:h-16 group transition-transform mb-2">
-                        <span id="btnText" class="font-heading text-[18px] lg:text-[20px] tracking-wide">Submit report securely</span>
-                        <svg id="btnIcon" class="h-5 w-5 text-gold/80 group-hover:-translate-y-0.5 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
-                        <svg id="btnSpinner" class="animate-spin h-5 w-5 text-white hidden" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        class="submit-btn w-full text-white font-bold py-3.5 px-6 rounded-[10px] flex items-center justify-center gap-3 group transition-all">
+                        <span id="btnText" class="tracking-wide">Submit report securely</span>
+                        <svg id="btnIcon" class="h-5 w-5 text-gold-bright group-hover:-translate-y-0.5 transition-transform" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
+                        <svg id="btnSpinner" class="animate-spin h-5 w-5 text-white hidden" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                     </button>
                     
                     </div>
@@ -217,20 +231,20 @@
 
     <!-- Empathy Modal -->
     <div id="empathyModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-black/30 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
-        <div class="bg-white p-8 sm:p-10 max-w-md w-[90%] rounded-2xl text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
-            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-calm-50 to-calm-100 mb-5">
-                <svg class="h-8 w-8 text-calm-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+        <div class="absolute inset-0 bg-[#17231C]/45 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
+        <div class="bg-[#FFFEFC] border border-[#DCE4DE] p-8 sm:p-10 max-w-md w-[90%] rounded-[22px] text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-calm-50 to-calm-100 border border-calm-200 mb-5">
+                <svg class="h-8 w-8 text-calm-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
             </div>
-            <h2 class="text-2xl font-heading font-bold text-gray-900 mb-2">We hear you.</h2>
+            <h2 class="text-2xl font-heading font-semibold text-gray-900 mb-2">We hear you.</h2>
             <p class="text-gray-500 leading-relaxed mb-2 text-sm">
                 You've taken a brave step by sharing what you feel.
             </p>
             <p class="text-gray-600 leading-relaxed mb-6 text-sm">
                 Remember — you don't have to carry this alone.<br>
-                <span class="text-primary font-semibold">Our counseling team has been notified and is ready to support you.</span>
+                <span class="text-calm-700 font-semibold">Our counseling team has been notified and is ready to support you.</span>
             </p>
-            <button id="closeModalBtn" class="w-full submit-btn text-white font-bold py-3.5 px-6 rounded-xl shadow-lg">I understand</button>
+            <button id="closeModalBtn" class="w-full submit-btn text-white font-bold py-3.5 px-6 rounded-[10px] shadow-sm">I understand</button>
         </div>
     </div>
 
@@ -289,8 +303,8 @@
 
         // Role Toggle Logic
         function setRole(role, btnElement) {
-            const activeRoleClasses = "role-btn active px-4 py-2.5 rounded-xl border border-calm-300 bg-calm-50 text-[13px] font-bold text-calm-700 transition-all shadow-[0_2px_10px_rgba(74,155,110,0.12)] flex items-center gap-2";
-            const inactiveRoleClasses = "role-btn px-4 py-2.5 rounded-xl border border-gray-300 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] bg-white text-[13px] font-semibold text-gray-500 transition-all hover:bg-gray-50 flex items-center gap-2";
+            const activeRoleClasses = "role-btn active flex items-center gap-2";
+            const inactiveRoleClasses = "role-btn flex items-center gap-2";
 
             // Reset all buttons
             document.querySelectorAll('.role-btn').forEach(b => {
@@ -349,6 +363,7 @@
         }
 
         const evidenceInput = document.getElementById('evidence_file');
+        const evidenceDropzone = document.getElementById('evidenceDropzone');
         const evidenceFileName = document.getElementById('evidenceFileName');
         const clearEvidenceBtn = document.getElementById('clearEvidenceBtn');
         const MAX_EVIDENCE_BYTES = 10 * 1024 * 1024;
@@ -357,17 +372,20 @@
             const file = this.files[0];
             if (!file) {
                 evidenceFileName.textContent = 'Choose a photo or video';
+                evidenceDropzone?.classList.remove('report-upload--has-file');
                 if (clearEvidenceBtn) clearEvidenceBtn.hidden = true;
                 return;
             }
             if (file.size > MAX_EVIDENCE_BYTES) {
                 this.value = '';
                 evidenceFileName.textContent = 'Choose a photo or video';
+                evidenceDropzone?.classList.remove('report-upload--has-file');
                 if (clearEvidenceBtn) clearEvidenceBtn.hidden = true;
                 showBullyingValidationError('Evidence file must be 10 MB or smaller.');
                 return;
             }
             evidenceFileName.textContent = file.name;
+            evidenceDropzone?.classList.add('report-upload--has-file');
             if (clearEvidenceBtn) clearEvidenceBtn.hidden = false;
             const box = document.getElementById('bullyingClientError');
             if (box) box.hidden = true;
@@ -376,6 +394,7 @@
         clearEvidenceBtn?.addEventListener('click', function () {
             evidenceInput.value = '';
             evidenceFileName.textContent = 'Choose a photo or video';
+            evidenceDropzone?.classList.remove('report-upload--has-file');
             clearEvidenceBtn.hidden = true;
         });
 

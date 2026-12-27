@@ -101,16 +101,16 @@ function showScreeningExplanation(vent) {
 
     const followUpSection = document.createElement('section');
     followUpSection.id = 'modalFollowUpContext';
-    followUpSection.className = 'mt-4 border border-[#e7d9a7] rounded-xl p-4 bg-[#fffcf0]';
+    followUpSection.className = 'mt-4 border border-[#E5D49E] border-l-4 border-l-[#C8961E] rounded-xl p-4 bg-[#FDFBF2]';
 
     const followUpHeading = document.createElement('h4');
-    followUpHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#8a6500] mb-1.5';
+    followUpHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#7A5908] mb-1.5';
     followUpHeading.textContent = 'Student follow-up context';
 
     const followUpBody = document.createElement('p');
     followUpBody.className = followUpText
-        ? 'text-sm text-[#2d3b32] leading-relaxed whitespace-pre-wrap'
-        : 'text-xs text-[#61756B] italic';
+        ? 'text-sm text-[#17231C] leading-relaxed whitespace-pre-wrap'
+        : 'text-xs text-[#5A6D62] italic';
     followUpBody.textContent = followUpText || 'No additional context described by the student.';
 
     followUpSection.append(followUpHeading, followUpBody);
@@ -119,10 +119,10 @@ function showScreeningExplanation(vent) {
 
     const feelingsSection = document.createElement('section');
     feelingsSection.id = 'modalStudentFeelings';
-    feelingsSection.className = 'mt-4 border border-[#d8e3db] rounded-xl p-3.5 bg-white';
+    feelingsSection.className = 'mt-4 border border-[#DCE4DE] rounded-xl p-4 bg-[#FFFEFC]';
 
     const feelingsHeading = document.createElement('h4');
-    feelingsHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#235D3A] mb-2';
+    feelingsHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#1B4D30] mb-2.5';
     feelingsHeading.textContent = 'Student-selected feelings';
     feelingsSection.append(feelingsHeading);
 
@@ -132,7 +132,7 @@ function showScreeningExplanation(vent) {
         chipList.className = 'flex flex-wrap gap-2';
         parsedFeelings.forEach(({ label, emoji }) => {
             const chip = document.createElement('span');
-            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#fff4cf] text-[#203d2c] border border-[#ebd794]';
+            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#17231C] border border-[#E7D49A]';
             if (emoji) {
                 const emojiSpan = document.createElement('span');
                 emojiSpan.setAttribute('aria-hidden', 'true');
@@ -147,7 +147,7 @@ function showScreeningExplanation(vent) {
         feelingsSection.append(chipList);
     } else {
         const emptyNote = document.createElement('p');
-        emptyNote.className = 'text-xs text-[#61756B]';
+        emptyNote.className = 'text-xs text-[#5A6D62]';
         emptyNote.textContent = 'None selected by student';
         feelingsSection.append(emptyNote);
     }
@@ -159,14 +159,14 @@ function showScreeningExplanation(vent) {
     if (screening.guardian_alert_held) {
         const holdSection = document.createElement('section');
         holdSection.id = 'modalGuardianHold';
-        holdSection.className = 'mt-4 border border-amber-300 rounded-xl p-4 bg-amber-50';
+        holdSection.className = 'mt-4 border border-[#F2D2AE] border-l-4 border-l-[#B85D0C] rounded-xl p-4 bg-[#FEF5EB]';
 
         const holdHeading = document.createElement('h4');
-        holdHeading.className = 'text-xs font-bold uppercase tracking-wider text-amber-900 mb-1';
+        holdHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#8A4409] mb-1';
         holdHeading.textContent = 'Guardian SMS held for student safety';
 
         const holdReason = document.createElement('p');
-        holdReason.className = 'text-sm text-amber-900 leading-relaxed';
+        holdReason.className = 'text-sm text-[#6E3506] leading-relaxed';
         holdReason.textContent = screening.guardian_hold_label || 'Parent or guardian contact was held to protect student safety.';
 
         holdSection.append(holdHeading, holdReason);
@@ -176,38 +176,41 @@ function showScreeningExplanation(vent) {
 
     const qSection = document.createElement('section');
     qSection.id = 'modalQuestionnaires';
-    qSection.className = 'mt-4 border border-[#d8e3db] rounded-xl p-4 bg-white';
+    qSection.className = 'mt-4 border border-[#DCE4DE] rounded-xl p-4 bg-[#FFFEFC]';
 
     const qHeading = document.createElement('h4');
-    qHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#235D3A] mb-2';
+    qHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#1B4D30] mb-2.5';
     qHeading.textContent = 'PHQ-9 and GAD-7 check-in scores';
     qSection.append(qHeading);
 
     const qGrid = document.createElement('div');
-    qGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+    qGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+    const hasPhq9 = screening.completed && Number.isFinite(Number(screening.phq9_score));
+    const hasGad7 = screening.completed && Number.isFinite(Number(screening.gad7_score));
 
     const phqCard = document.createElement('div');
-    phqCard.className = 'rounded-lg border border-[#e3ebe6] bg-[#f8fbf9] px-3.5 py-2.5';
+    phqCard.className = 'rounded-xl border border-[#DCE4DE] bg-[#F1F4EF] px-4 py-3';
     const phqLabel = document.createElement('p');
-    phqLabel.className = 'text-xs font-semibold text-[#435e51]';
+    phqLabel.className = 'text-xs font-semibold text-[#43544A] uppercase tracking-wider';
     phqLabel.textContent = 'PHQ-9';
     const phqValue = document.createElement('p');
-    phqValue.className = 'text-sm font-bold text-[#1b3629] mt-0.5';
-    phqValue.textContent = screening.completed && Number.isFinite(Number(screening.phq9_score))
-        ? `${Number(screening.phq9_score)} / 27`
-        : 'Not completed';
+    phqValue.className = hasPhq9
+        ? 'text-base font-bold tabular-nums text-[#17231C] mt-1'
+        : 'text-sm font-semibold text-[#5A6D62] mt-1';
+    phqValue.textContent = hasPhq9 ? `${Number(screening.phq9_score)} / 27` : 'Not completed';
     phqCard.append(phqLabel, phqValue);
 
     const gadCard = document.createElement('div');
-    gadCard.className = 'rounded-lg border border-[#e3ebe6] bg-[#f8fbf9] px-3.5 py-2.5';
+    gadCard.className = 'rounded-xl border border-[#DCE4DE] bg-[#F1F4EF] px-4 py-3';
     const gadLabel = document.createElement('p');
-    gadLabel.className = 'text-xs font-semibold text-[#435e51]';
+    gadLabel.className = 'text-xs font-semibold text-[#43544A] uppercase tracking-wider';
     gadLabel.textContent = 'GAD-7';
     const gadValue = document.createElement('p');
-    gadValue.className = 'text-sm font-bold text-[#1b3629] mt-0.5';
-    gadValue.textContent = screening.completed && Number.isFinite(Number(screening.gad7_score))
-        ? `${Number(screening.gad7_score)} / 21`
-        : 'Not completed';
+    gadValue.className = hasGad7
+        ? 'text-base font-bold tabular-nums text-[#17231C] mt-1'
+        : 'text-sm font-semibold text-[#5A6D62] mt-1';
+    gadValue.textContent = hasGad7 ? `${Number(screening.gad7_score)} / 21` : 'Not completed';
     gadCard.append(gadLabel, gadValue);
 
     qGrid.append(phqCard, gadCard);
@@ -216,13 +219,13 @@ function showScreeningExplanation(vent) {
     if (screening.phq9_item9_positive) {
         const item9Banner = document.createElement('p');
         item9Banner.id = 'modalItem9Alert';
-        item9Banner.className = 'mt-2.5 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-xs font-bold text-red-800';
+        item9Banner.className = 'mt-3 px-3.5 py-2.5 rounded-xl bg-[#FDF1F0] border border-[#F1C4C1] text-xs font-bold text-[#A62620]';
         item9Banner.textContent = 'PHQ-9 Item 9 positive — Prompt counselor review recommended.';
         qSection.append(item9Banner);
     }
 
     const qNote = document.createElement('p');
-    qNote.className = 'text-[11px] text-[#526259] mt-2';
+    qNote.className = 'text-xs text-[#5A6D62] mt-2.5 leading-relaxed';
     qNote.textContent = 'Scored separately from the vent review priority and excluded from guardian SMS triggers.';
     qSection.append(qNote);
 
@@ -233,13 +236,13 @@ function showScreeningExplanation(vent) {
     if (!panel) {
         panel = document.createElement('section');
         panel.id = 'screeningExplanation';
-        panel.className = 'mt-4 border border-[#cfe0d5] rounded-xl p-4 bg-[#f4f8f5]';
+        panel.className = 'mt-4 border border-[#C9D8CE] rounded-xl p-4 sm:p-5 bg-[#F1F4EF]';
     }
     anchor.after(panel);
     panel.replaceChildren();
 
     const title = document.createElement('h4');
-    title.className = 'font-semibold text-[#164a36] mb-3';
+    title.className = 'text-sm font-bold text-[#123621] tracking-tight mb-3.5 pb-2.5 border-b border-[#DCE4DE]';
     title.textContent = 'Screening analysis';
     panel.append(title);
 
@@ -247,24 +250,28 @@ function showScreeningExplanation(vent) {
     const numericScore = Number(vent.risk_percent);
     const formattedScore = Number.isFinite(numericScore) ? `${Math.round(numericScore)}%` : '—';
     const badgeStyles = {
-        CRITICAL: 'bg-red-100 text-red-800 border-red-200',
-        HIGH: 'bg-orange-100 text-orange-800 border-orange-200',
-        MEDIUM: 'bg-blue-100 text-blue-800 border-blue-200',
-        LOW: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        CRITICAL: { pill: 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]', dot: 'bg-[#C4322B]' },
+        HIGH: { pill: 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]', dot: 'bg-[#D97706]' },
+        MEDIUM: { pill: 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]', dot: 'bg-[#2558A8]' },
+        LOW: { pill: 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]', dot: 'bg-[#1B6B3D]' },
     };
+    const riskStyle = badgeStyles[riskLevel] || { pill: 'bg-[#FFFEFC] text-[#43544A] border-[#DCE4DE]', dot: 'bg-[#5A6D62]' };
 
     const priorityBlock = document.createElement('div');
-    priorityBlock.className = 'mb-3';
+    priorityBlock.className = 'mb-4';
     const priorityTerm = document.createElement('p');
-    priorityTerm.className = 'text-xs font-semibold text-[#435e51] mb-1.5';
+    priorityTerm.className = 'text-xs font-semibold text-[#43544A] mb-1.5';
     priorityTerm.textContent = 'Review priority';
     const priorityRow = document.createElement('div');
-    priorityRow.className = 'flex items-center flex-wrap gap-2';
+    priorityRow.className = 'flex items-center flex-wrap gap-2.5';
     const priorityBadge = document.createElement('span');
-    priorityBadge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeStyles[riskLevel] || 'bg-gray-100 text-gray-800 border-gray-200'}`;
-    priorityBadge.textContent = riskLevel;
+    priorityBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${riskStyle.pill}`;
+    const priorityDot = document.createElement('span');
+    priorityDot.className = `w-2 h-2 rounded-full ${riskStyle.dot}`;
+    priorityDot.setAttribute('aria-hidden', 'true');
+    priorityBadge.append(priorityDot, document.createTextNode(riskLevel));
     const priorityScore = document.createElement('span');
-    priorityScore.className = 'text-sm font-medium text-[#203d30]';
+    priorityScore.className = 'text-sm font-semibold tabular-nums text-[#17231C] bg-[#FFFEFC] border border-[#DCE4DE] rounded-lg px-2.5 py-0.5';
     priorityScore.textContent = `Severity score: ${formattedScore}`;
     priorityRow.append(priorityBadge, priorityScore);
     priorityBlock.append(priorityTerm, priorityRow);
@@ -282,12 +289,12 @@ function showScreeningExplanation(vent) {
 
     const cleanedReasoning = cleanScreeningText(vent.screening_analysis?.reasoning, riskLevel);
     const explanationBlock = document.createElement('div');
-    explanationBlock.className = 'mb-3';
+    explanationBlock.className = 'mb-3.5';
     const explanationTerm = document.createElement('p');
-    explanationTerm.className = 'text-xs font-semibold text-[#435e51] mb-1.5';
+    explanationTerm.className = 'text-xs font-semibold text-[#43544A] mb-1.5';
     explanationTerm.textContent = 'Why this priority was suggested';
     const explanationBox = document.createElement('p');
-    explanationBox.className = 'text-sm text-[#1b3629] leading-relaxed whitespace-pre-line bg-white border border-[#dce8e0] rounded-lg px-3.5 py-2.5';
+    explanationBox.className = 'text-sm text-[#17231C] leading-relaxed whitespace-pre-line bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-4 py-3';
     explanationBox.textContent = cleanedReasoning || (riskLevel === 'CRITICAL'
         ? 'Critical priority was recorded. A detailed reason is unavailable for this entry. Review the full message promptly.'
         : 'No detailed explanation was recorded for this entry. Review the student message directly.');
@@ -297,14 +304,14 @@ function showScreeningExplanation(vent) {
     const clarifications = Array.isArray(screening.clarifications) ? screening.clarifications : [];
     const clarBlock = document.createElement('div');
     clarBlock.id = 'modalClarifications';
-    clarBlock.className = 'mb-3';
+    clarBlock.className = 'mb-3.5';
     const clarTerm = document.createElement('p');
-    clarTerm.className = 'text-xs font-semibold text-[#435e51] mb-1.5';
+    clarTerm.className = 'text-xs font-semibold text-[#43544A] mb-1.5';
     clarTerm.textContent = 'What still needs clarification';
     clarBlock.append(clarTerm);
     if (clarifications.length > 0) {
         const clarList = document.createElement('ul');
-        clarList.className = 'list-disc pl-5 space-y-1 text-sm text-[#1b3629] bg-white border border-[#dce8e0] rounded-lg px-4 py-2.5';
+        clarList.className = 'list-disc pl-5 space-y-1.5 text-sm text-[#17231C] bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-4 py-3';
         clarifications.forEach(item => {
             const li = document.createElement('li');
             li.textContent = item;
@@ -313,7 +320,7 @@ function showScreeningExplanation(vent) {
         clarBlock.append(clarList);
     } else {
         const clarEmpty = document.createElement('p');
-        clarEmpty.className = 'text-xs text-[#61756B] bg-white border border-[#dce8e0] rounded-lg px-3.5 py-2';
+        clarEmpty.className = 'text-xs text-[#5A6D62] bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-4 py-2.5';
         clarEmpty.textContent = 'No automated clarification flags were raised for this entry.';
         clarBlock.append(clarEmpty);
     }
@@ -331,23 +338,26 @@ function showScreeningExplanation(vent) {
         metaRows.push(['Recent 14-day pattern', trajectories[vent.trajectory]]);
     }
 
+    const metaGrid = document.createElement('div');
+    metaGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5';
     metaRows.forEach(([label, value]) => {
         const block = document.createElement('div');
-        block.className = 'mb-3 last:mb-0';
+        block.className = 'bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-3.5 py-2.5';
         const term = document.createElement('p');
-        term.className = 'text-xs font-semibold text-[#435e51] mb-1';
+        term.className = 'text-xs font-semibold text-[#5A6D62] mb-0.5';
         term.textContent = label;
         const detail = document.createElement('p');
-        detail.className = 'text-sm text-[#203d30] leading-relaxed whitespace-pre-line';
+        detail.className = 'text-sm font-medium text-[#17231C] leading-snug whitespace-pre-line';
         detail.textContent = value;
         block.append(term, detail);
-        panel.append(block);
+        metaGrid.append(block);
     });
+    panel.append(metaGrid);
 
     const note = document.createElement('p');
-    note.className = 'text-xs text-[#435e51] border-t border-[#cfe0d5] pt-3 mt-1';
+    note.className = 'text-xs text-[#43544A] leading-relaxed border-t border-[#DCE4DE] pt-3 mt-1';
     const reminderLabel = document.createElement('strong');
-    reminderLabel.className = 'font-semibold text-[#164a36]';
+    reminderLabel.className = 'font-semibold text-[#123621]';
     reminderLabel.textContent = 'Clinical reminder: ';
     note.append(
         reminderLabel,

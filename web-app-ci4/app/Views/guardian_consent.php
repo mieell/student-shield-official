@@ -10,16 +10,39 @@
     <link rel="shortcut icon" type="image/png" href="<?= base_url('images/logo.png?v=6') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ss-font-display: 'Fraunces', Georgia, serif;
+            --ss-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --ss-canvas: #F6F5F0;
+            --ss-surface: #FFFEFC;
+            --ss-forest: #1B4D30;
+            --ss-forest-deep: #123621;
+            --ss-forest-night: #0A2214;
+            --ss-gold: #C8961E;
+            --ss-gold-bright: #E9C358;
+            --ss-border: #DCE4DE;
+            --ss-ink: #17231C;
+            --ss-ink-secondary: #43544A;
+            --ss-ink-muted: #5A6D62;
+            --ss-radius-sm: 10px;
+            --ss-radius-md: 16px;
+            --ss-radius-lg: 22px;
+            --ss-shadow-lg: 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56);
+            --ss-focus-ring: 0 0 0 3px rgba(200, 150, 30, 0.35);
+        }
+
         * { box-sizing: border-box; }
+
         body {
             margin: 0;
             min-height: 100dvh;
             padding: clamp(1.25rem, 5vw, 3.5rem) 1rem;
-            background-color: #094d23;
-            color: #173a2a;
-            font: 400 1rem/1.6 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--ss-forest-deep);
+            color: var(--ss-ink);
+            font: 400 1rem/1.6 var(--ss-font-sans);
+            font-variant-numeric: tabular-nums;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -27,13 +50,14 @@
             isolation: isolate;
             overflow-x: hidden;
         }
+
         .consent-scene {
             position: fixed;
             inset: 0;
             z-index: 0;
             overflow: hidden;
             pointer-events: none;
-            background: linear-gradient(160deg, #128f42 0%, #0b5f30 55%, #06381b 100%);
+            background: linear-gradient(160deg, var(--ss-forest) 0%, var(--ss-forest-deep) 55%, var(--ss-forest-night) 100%);
         }
         .consent-scene-art {
             width: 100%;
@@ -46,41 +70,40 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse at 50% 10%, rgba(217, 170, 46, 0.16) 0%, transparent 55%),
-                linear-gradient(180deg, rgba(9, 58, 28, 0.22) 0%, rgba(6, 44, 21, 0.52) 60%, rgba(4, 29, 14, 0.68) 100%);
+                radial-gradient(ellipse at 50% 10%, rgba(200, 150, 30, 0.14) 0%, transparent 55%),
+                linear-gradient(180deg, rgba(10, 34, 20, 0.20) 0%, rgba(10, 34, 20, 0.48) 60%, rgba(10, 34, 20, 0.66) 100%);
         }
+
         @media (prefers-reduced-motion: no-preference) {
-            .consent-scene-art { animation: consent-scene-arrive 700ms ease-out; }
+            .consent-scene-art { animation: consent-scene-arrive 600ms ease-out; }
             @keyframes consent-scene-arrive {
-                from { opacity: 0.78; }
+                from { opacity: 0.85; }
                 to { opacity: 1; }
             }
         }
+
         main {
             position: relative;
             z-index: 1;
             width: 100%;
             max-width: 42rem;
-            background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(225, 232, 202, 0.85);
-            border-top: 5px solid #0f8a3a;
-            border-radius: 20px;
-            box-shadow:
-                0 28px 64px -20px rgba(4, 28, 14, 0.55),
-                0 4px 16px -4px rgba(5, 52, 24, 0.25);
-            padding: clamp(1.35rem, 4vw, 2.5rem);
+            background: var(--ss-surface);
+            border: 1px solid rgba(220, 228, 222, 0.92);
+            border-top: 5px solid var(--ss-forest);
+            border-radius: var(--ss-radius-lg);
+            box-shadow: var(--ss-shadow-lg);
+            padding: clamp(1.5rem, 4vw, 2.5rem);
         }
+
         .consent-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 14px;
-            padding-bottom: 1.15rem;
-            margin-bottom: 1.35rem;
-            border-bottom: 1px solid #e3ede6;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.4rem;
+            border-bottom: 1px solid var(--ss-border);
         }
         .consent-identity {
             display: flex;
@@ -90,16 +113,20 @@
         .consent-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.35rem 0.75rem;
+            gap: 0.45rem;
+            padding: 0.4rem 0.8rem;
             border-radius: 9999px;
-            background: #eef7f1;
-            border: 1px solid #cfe3d5;
-            color: #0e5a2b;
-            font-size: 0.72rem;
+            background: var(--ss-canvas);
+            border: 1px solid var(--ss-border);
+            color: var(--ss-forest);
+            font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.015em;
             white-space: nowrap;
+        }
+        .consent-badge svg {
+            color: var(--ss-gold);
+            flex-shrink: 0;
         }
         .consent-logo {
             width: 48px;
@@ -111,102 +138,215 @@
             margin: 0 0 2px;
             font-size: 0.78rem;
             font-weight: 600;
-            color: #526b5b;
+            color: var(--ss-ink-muted);
         }
         .brand {
-            font-family: 'Nunito', 'Inter', system-ui, sans-serif;
-            font-size: 1.1rem;
-            font-weight: 800;
+            font-family: var(--ss-font-display);
+            font-variation-settings: "SOFT" 50;
+            font-size: 1.18rem;
+            font-weight: 700;
             letter-spacing: -0.02em;
-            color: #0f8a3a;
+            color: var(--ss-forest);
         }
-        .brand span { color: #b98916; }
+        .brand span { color: var(--ss-gold); }
+
         h1 {
             margin: 0 0 0.75rem;
-            font-family: 'Nunito', 'Inter', system-ui, sans-serif;
-            font-size: clamp(1.5rem, 3vw, 1.85rem);
-            font-weight: 800;
-            line-height: 1.2;
-            color: #123c22;
+            font-family: var(--ss-font-display);
+            font-variation-settings: "SOFT" 50;
+            font-size: clamp(1.55rem, 3.2vw, 1.95rem);
+            font-weight: 700;
+            line-height: 1.18;
+            color: var(--ss-ink);
             letter-spacing: -0.02em;
         }
-        p { margin: 0 0 1rem; color: #364c3f; font-size: 0.96rem; }
-        .message {
-            padding: 0.9rem 1.05rem;
-            border-radius: 10px;
-            border: 1px solid #cfe2d4;
-            background: #edf6ef;
-            color: #123c22;
-            font-weight: 600;
+
+        p {
+            margin: 0 0 1rem;
+            color: var(--ss-ink-secondary);
+            font-size: 0.96rem;
         }
+
+        /* Distinct status (sage) vs error (crimson) cards */
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.9rem 1.05rem;
+            margin: 0 0 1.25rem;
+            border-radius: var(--ss-radius-sm);
+            font-size: 0.94rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .message-icon {
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+        .message--status {
+            background: #EDF5EF;
+            border: 1px solid #C2DAC9;
+            border-left: 4px solid var(--ss-forest);
+            color: var(--ss-forest-deep);
+        }
+        .message--status .message-icon {
+            color: var(--ss-forest);
+        }
+        .message--error {
+            background: #FDF3F2;
+            border: 1px solid #EBC5C0;
+            border-left: 4px solid #B83B3B;
+            color: #6E1F1F;
+        }
+        .message--error .message-icon {
+            color: #B83B3B;
+        }
+
         .notice {
             white-space: pre-wrap;
             overflow-wrap: anywhere;
             margin: 1rem 0 1.35rem;
-            padding: 1rem 1.1rem;
-            background: #fffdf6;
-            border: 1px solid #eadca8;
-            border-left: 4px solid #d9aa2e;
-            border-radius: 10px;
-            color: #243b2e;
+            padding: 1.05rem 1.15rem;
+            background: var(--ss-canvas);
+            border: 1px solid #E5DEC4;
+            border-left: 4px solid var(--ss-gold);
+            border-radius: var(--ss-radius-sm);
+            color: var(--ss-ink);
             font-size: 0.94rem;
-            line-height: 1.6;
+            line-height: 1.65;
         }
+
         label {
             display: block;
             font-size: 0.875rem;
             font-weight: 700;
-            color: #1f3c2a;
+            color: var(--ss-ink);
             margin-bottom: 0.4rem;
         }
-        input[type="text"], input[type="tel"] {
+
+        input[type="text"],
+        input[type="tel"] {
             display: block;
             width: 100%;
-            min-height: 46px;
-            padding: 0.65rem 0.85rem;
-            border: 1.5px solid #9ab3a3;
-            border-radius: 10px;
-            font: inherit;
-            color: #173a2a;
-            background: #ffffff;
+            min-height: 48px;
+            padding: 0.7rem 0.9rem;
+            border: 1.5px solid #B8C8BE;
+            border-radius: var(--ss-radius-sm);
+            font: 500 1rem/1.4 var(--ss-font-sans);
+            color: var(--ss-ink);
+            background: var(--ss-surface);
             margin: 0 0 1.25rem;
             transition: border-color 150ms ease, box-shadow 150ms ease;
         }
-        input[type="text"]:focus, input[type="tel"]:focus {
-            outline: none;
-            border-color: #0f8a3a;
-            box-shadow: 0 0 0 3px rgba(15, 138, 58, 0.16);
+        input[type="text"]::placeholder,
+        input[type="tel"]::placeholder {
+            color: var(--ss-ink-muted);
+            opacity: 0.85;
         }
-        input.code-input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
-        .helper { color: #3d5d4d; font-size: .92rem; margin-top: -.25rem; margin-bottom: 1.25rem; }
-        .nav-link { display: inline-block; margin-top: 1rem; color: #0f8a3a; font-weight: 600; text-decoration: none; }
-        .nav-link:hover { text-decoration: underline; }
-        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+        input[type="text"]:focus,
+        input[type="tel"]:focus {
+            outline: none;
+            border-color: var(--ss-gold);
+            box-shadow: var(--ss-focus-ring);
+        }
+        input.code-input {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .helper {
+            color: var(--ss-ink-secondary);
+            font-size: 0.93rem;
+            margin-top: -0.2rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
         button {
             min-height: 46px;
-            padding: 0.7rem 1.35rem;
-            background: #0f8a3a;
-            color: #ffffff;
-            border: 1px solid #0f8a3a;
-            border-radius: 10px;
-            font: 700 0.95rem/1.2 'Inter', system-ui, sans-serif;
+            padding: 0.72rem 1.4rem;
+            background: var(--ss-forest);
+            color: var(--ss-surface);
+            border: 1px solid var(--ss-forest);
+            border-radius: var(--ss-radius-sm);
+            font: 700 0.95rem/1.2 var(--ss-font-sans);
             cursor: pointer;
-            transition: background-color 150ms ease, transform 120ms ease;
+            transition: background-color 150ms ease, border-color 150ms ease;
         }
-        button:hover { background: #0c7230; }
-        button.secondary { background: #ffffff; color: #174d30; border-color: #bfd2c5; }
-        button.secondary:hover { background: #f2f8f4; border-color: #0f8a3a; }
-        button:focus-visible { outline: 2px solid #d9aa2e; outline-offset: 2px; }
+        button:hover:not(:disabled) {
+            background: var(--ss-forest-deep);
+            border-color: var(--ss-forest-deep);
+        }
+        button.secondary {
+            background: var(--ss-surface);
+            color: var(--ss-forest);
+            border-color: #B8C8BE;
+        }
+        button.secondary:hover:not(:disabled) {
+            background: var(--ss-canvas);
+            border-color: var(--ss-forest);
+        }
+
+        .consent-footer {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--ss-border);
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-height: 44px;
+            padding: 0.35rem 0.5rem;
+            margin-left: -0.5rem;
+            border-radius: var(--ss-radius-sm);
+            color: var(--ss-forest);
+            font-size: 0.93rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 150ms ease, color 150ms ease;
+        }
+        .nav-link:hover {
+            background: var(--ss-canvas);
+            color: var(--ss-forest-deep);
+            text-decoration: underline;
+            text-underline-offset: 0.22em;
+        }
+
+        /* Unified antique-gold focus ring */
+        :is(a, button, input):focus-visible {
+            outline: 2px solid var(--ss-gold);
+            outline-offset: 2px;
+            box-shadow: var(--ss-focus-ring);
+        }
+
         @media (max-width: 799px) {
             body {
                 padding-top: clamp(6.5rem, 24vw, 9rem);
                 align-items: flex-start;
             }
             .consent-scene-art { object-position: top center; }
+            main { border-radius: var(--ss-radius-md); }
         }
         @media (max-width: 520px) {
             .actions { flex-direction: column; }
             button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation: none !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
@@ -230,12 +370,37 @@
                 <div class="brand">Student<span>Shield</span></div>
             </div>
         </div>
-        <span class="consent-badge">&#128274; Official Parent &amp; Guardian Portal</span>
+        <span class="consent-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Official Parent &amp; Guardian Portal
+        </span>
     </div>
+
     <h1>Guardian consent</h1>
-    <?php $flashError = session()->getFlashdata('error'); ?>
-    <?php $displayMessage = $flashError ?: $message; ?>
-    <?php if ($displayMessage !== ''): ?><p class="message" role="status"><?= esc($displayMessage) ?></p><?php endif; ?>
+
+    <?php $flashError = (string) (session()->getFlashdata('error') ?? ''); ?>
+    <?php if ($flashError !== ''): ?>
+        <div class="message message--error" role="alert">
+            <svg class="message-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span><?= esc($flashError) ?></span>
+        </div>
+    <?php elseif (($message ?? '') !== ''): ?>
+        <div class="message message--status" role="status">
+            <svg class="message-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span><?= esc($message) ?></span>
+        </div>
+    <?php endif; ?>
+
     <?php if (!empty($showLookup)): ?>
         <p class="helper">Enter the verified parent or guardian mobile number and the 8-character code from your StudentShield SMS.</p>
         <form method="post" action="<?= esc(site_url('guardian-consent'), 'attr') ?>">
@@ -248,6 +413,15 @@
                 <button type="submit">View consent form</button>
             </div>
         </form>
+        <div class="consent-footer">
+            <a class="nav-link" href="<?= esc(site_url('login'), 'attr') ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Return to sign-in</span>
+            </a>
+        </div>
     <?php elseif ($notice !== null): ?>
         <p>Complete this form only if you are the parent or guardian the school contacted. Contact the guidance office if you received this notice by mistake or have questions.</p>
         <p>The school uses the student’s registration details and your verified contact information to match this request to the correct account. Your name and consent decision are recorded for Guidance Office review.</p>
@@ -267,7 +441,15 @@
             </div>
         </form>
     <?php else: ?>
-        <a class="nav-link" href="<?= esc(site_url('login'), 'attr') ?>">Return to StudentShield sign-in</a>
+        <div class="consent-footer">
+            <a class="nav-link" href="<?= esc(site_url('login'), 'attr') ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Return to StudentShield sign-in</span>
+            </a>
+        </div>
     <?php endif; ?>
 </main>
 <script>

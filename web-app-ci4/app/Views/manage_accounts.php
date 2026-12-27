@@ -99,7 +99,7 @@ $createRole = isset($createOld['role']) && in_array((string) $createOld['role'],
 </div>
 </article>
 <?php endforeach; ?>
-<div id="noAccountsFound" class="hidden text-center py-8 text-gray-500 text-sm">No accounts match your search query.</div>
+<div id="noAccountsFound" class="hidden text-center py-10 text-[#5A6D62] text-sm font-medium">No accounts match your search query.</div>
 </div><div class="directory-pagination" hidden><span id="accountPageLabel"></span><div><button type="button" id="accountPrevious" class="secondary">Previous</button><button type="button" id="accountNext" class="secondary">Next</button></div></div></section>
 <aside id="accountInspector" class="role-panel account-inspector" aria-label="Account details" hidden>
 <div class="inspector-heading"><h2>Account details</h2><button type="button" id="closeAccountInspector" class="secondary" aria-label="Close account details">×</button></div>

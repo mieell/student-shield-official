@@ -1,174 +1,567 @@
-/* Incident reporting uses the same page grid and account header as Safe Space. */
-/* Keep Safari's scrolling form surfaces opaque and avoid animating input geometry. */
+/* Incident Reporting, Student Directory Picker, My Reports, and My Vents Tracker ("Botanical Sanctuary") */
 .student-form-page--report .student-entry-form input[type="text"],
-.student-form-page--report .report-description .textarea-field { background: #fff; box-shadow: none; transition: border-color .15s ease; }
+.student-form-page--report .report-description .textarea-field {
+    background: var(--ss-surface, #FFFEFC);
+    box-shadow: inset 0 1px 2px rgba(18, 54, 33, 0.03);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
 @media (max-width: 1099px) {
-    .student-form-page--report .vent-workspace { grid-template-columns: minmax(0, 1fr); }
-    .student-form-page--report .report-support { display: block; width: 100%; }
-    .student-form-page--report .report-guidance-card { width: 100%; }
-}
-.student-form-page--report .student-section-label { color: var(--school-green); }
-.student-form-page--report .report-fields { display: grid; gap: 24px; min-width: 0; }
-.student-form-page--report .report-fields label.block, .student-form-page--report .report-fields label, .student-form-page--report .role-prompt { display: block; margin-bottom: 10px; color: var(--form-text); font-size: 16px; font-weight: 600; line-height: 1.4; }
-.student-form-page--report .role-options { gap: 12px; }
-.student-form-page--report .role-btn { position: relative; justify-content: flex-start; min-height: 48px; padding: 10px 16px; border-radius: 8px; color: var(--form-muted); background: white; font-size: 15px; }
-.student-form-page--report .role-btn.active { color: var(--form-primary); background: var(--form-mint); border-color: var(--form-primary); box-shadow: none; }
-.student-form-page--report .role-btn.active::after { content: ''; position: absolute; right: 12px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--form-primary); color: white; font-size: 12px; }
-.student-form-page--report .role-btn svg { flex-shrink: 0; width: 19px; height: 19px; }
-.student-form-page--report .report-people { align-items: start; }
-.student-form-page--report .student-entry-form input[type="text"] { min-height: 44px; padding: 10px 16px; border-radius: 8px; line-height: 1.4; }
-.student-form-page--report .field-heading { margin-bottom: 8px; }
-.student-form-page--report .field-heading label { margin-bottom: 0; }
-.student-form-page--report .field-help { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
-.student-form-page--report .report-description .textarea-field { display: block; resize: vertical; font-size: 16px !important; }
-.report-upload { position: relative; display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 16px 20px; border: 1px dashed var(--form-border); border-radius: 8px; background: #fbfdfb; }
-.report-upload > svg { width: 26px; height: 26px; flex-shrink: 0; color: var(--form-text); }
-.report-upload-copy { display: block; flex: 1; min-width: 0; color: var(--form-text); font-size: 14px; line-height: 1.5; }
-.report-upload-copy > span { display: block; overflow-wrap: anywhere; }
-.report-upload-copy #evidenceHelp { color: var(--form-muted); font-size: 12px; margin-top: 2px; }
-.report-upload-button { flex-shrink: 0; padding: 12px 18px; border-radius: 7px; background: var(--form-mint); color: var(--form-primary); font-size: 13px; font-weight: 600; }
-.student-workspace-page .report-upload #evidence_file { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; margin: 0; border: 0; opacity: 0; cursor: pointer; }
-.report-upload:hover { border-color: var(--form-primary); }
-.report-upload:focus-within { outline: 2px solid var(--form-primary); outline-offset: 3px; }
-.report-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 16px; border-top: 1px solid var(--form-divider); }
-.report-actions #saveDraftBtn { width: auto; min-height: 54px; margin: 0; padding: 10px 12px; font-size: 15px; color: var(--form-primary); border-radius: 7px; }
-.report-actions #saveDraftBtn:hover { background: var(--form-mint); }
-.report-actions #saveDraftBtn svg { width: 22px; height: 22px; }
-.student-form-page--report .report-actions #submitBtn { min-width: 0; width: 38%; min-height: 54px; font-size: 16px; }
-.student-form-page--report .student-entry-form > .report-review-note { margin-top: -14px; font-size: 12px; line-height: 1.6; color: var(--form-muted); }
-.report-guidance-card { padding: 24px; border: 1px solid var(--form-divider); border-radius: 10px; background: white; }
-.report-guidance-card > h2 { position: relative; padding-left: 20px; font-size: 24px; }
-.report-guidance-card > h2::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 5px; border-radius: 3px; background: #f2c300; }
-.report-guidance-list { display: grid; gap: 14px; margin: 24px 0; padding: 0; list-style: none; }
-.report-guidance-list li { position: relative; padding-left: 32px; color: var(--form-muted); font-size: 15px; line-height: 1.5; }
-.report-support .report-guidance-note { border-top: 1px solid var(--form-divider); padding-top: 20px; }
-.report-urgent { border-top: 1px solid var(--form-divider); margin-top: 24px; padding-top: 20px; }
-.report-urgent h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.4; }
-@media (min-width: 900px) {
-    .student-form-page--report .vent-header-inner { min-height: 84px; padding-block: 8px; }
-    .student-form-page--report .vent-brand img { width: 64px; height: 64px; }
-    .student-form-page--report .vent-content { padding-top: 24px; }
-    .student-form-page--report .student-page-header { margin-bottom: 16px; }
-    .student-form-page--report .student-page-header p { line-height: 1.4; }
-    .student-form-page--report .student-entry-form { gap: 22px; }
-    .student-form-page--report .report-fields { gap: 20px; }
-    .student-form-page--report .report-support { gap: 20px; }
-    .student-form-page--report .report-description .textarea-field { min-height: 124px; height: 124px; }
-    .student-form-page--report .report-upload { min-height: 80px; padding-block: 14px; }
-    .student-form-page--report .report-actions #saveDraftBtn, .student-form-page--report .report-actions #submitBtn { min-height: 52px; }
-    .student-form-page--report .report-support h2 { font-size: 25px; }
-    .student-form-page--report .report-support p { font-size: 15px; }
-    .student-form-page--report .vent-header .back-link { color: var(--form-primary); background: white; border: 0; border-radius: 9px; padding-inline: 20px; }
-}
-@media (max-width: 1099px) {
-    .student-form-page--report .report-actions #submitBtn { width: auto; padding-inline: 18px; }
-    .student-form-page--report #btnText { font-size: 14px; }
-    .report-actions #saveDraftBtn { font-size: 14px; }
-}
-@media (max-width: 767px) {
-    .student-form-page--report .report-fields { gap: 22px; }
-    .student-form-page--report .report-fields label.block, .student-form-page--report .report-fields label, .student-form-page--report .role-prompt { font-size: 14px; }
-    .student-form-page--report .role-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .student-form-page--report .role-btn { min-height: 48px; padding: 8px; font-size: 12px; }
-    .student-form-page--report .role-btn.active::after { display: none; }
-    .student-form-page--report .report-people { grid-template-columns: minmax(0, 1fr); }
-    .student-form-page--report .field-help { font-size: 12px; align-items: flex-start; }
-    .student-form-page--report .field-help svg { margin-top: 2px; }
-    .report-upload { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 14px; }
-    .report-upload > svg { width: 22px; height: 22px; }
-    .report-upload-copy { font-size: 13px; }
-    .report-upload-button { grid-column: 1 / -1; text-align: center; min-height: 44px; padding: 10px; }
-    .report-actions { flex-direction: column; align-items: stretch; gap: 8px; }
-    .student-form-page--report .report-actions #submitBtn, .report-actions #saveDraftBtn { width: 100%; min-height: 48px; }
-    .student-form-page--report .student-entry-form > .report-review-note { margin-top: -8px; }
-    .report-guidance-card { padding: 18px; }
-    .report-guidance-card > h2 { font-size: 21px; }
-    .report-guidance-list li { font-size: 14px; }
-    .report-support p { font-size: 13px; }
+    .student-form-page--report .vent-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .student-form-page--report .report-support {
+        display: block;
+        width: 100%;
+    }
+    .student-form-page--report .report-guidance-card {
+        width: 100%;
+    }
 }
 
-/* One continuous guidance panel, matching the approved incident-report mockup. */
-.report-guidance-card { background: #fffaeb; border-color: #efdfad; }
-.report-guidance-card > h2 { padding-left: 0; }
-.report-guidance-card > h2::before { display: none; }
-.report-guidance-list { gap: 24px; }
-.report-guidance-list li { padding-left: 54px; }
-.report-guidance-list strong, .report-guidance-list span { display: block; }
-.report-guidance-list strong { color: var(--form-text); margin-bottom: 4px; }
-.report-guidance-list span { font-size: 14px; }
-.student-form-page--report .report-actions #saveDraftBtn { border: 1px solid var(--form-border); padding-inline: 20px; min-height: 48px; }
-.student-form-page--report .report-upload-button { border: 1px solid var(--school-green); background: white; }
-.student-form-page--report .report-description { padding-top: 20px; border-top: 1px solid var(--form-divider); }
-.student-form-page--report .vent-header .back-link { color: white; background: transparent; }
-.student-form-page--report .vent-header .vent-link { color: white; border-color: white; }
-@media (min-width: 900px) {
-    .student-form-page--report .report-description .textarea-field { min-height: 124px; }
+body.student-form-page--report .student-section-label {
+    color: #9D411E;
 }
 
-.student-form-page--report .role-btn { padding-left: 48px; }
-.student-form-page--report .role-btn svg, .student-form-page--report .role-btn.active::after { display: none; }
-.student-form-page--report .role-btn::before { content: ''; position: absolute; left: 16px; width: 22px; height: 22px; border: 2px solid #829187; border-radius: 50%; background: white; }
-.student-form-page--report .role-btn.active::before { border-color: var(--school-green); background: var(--school-green); box-shadow: inset 0 0 0 4px white; }
-@media (max-width: 767px) {
-    .student-form-page--report .role-btn { padding-left: 30px; text-align: left; }
-    .student-form-page--report .role-btn::before { left: 8px; width: 16px; height: 16px; }
-    .student-form-page--report .role-btn.active::before { box-shadow: inset 0 0 0 2px white; }
+/* Urgent & Expectation Notices */
+body.student-form-page--report .report-notices {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 24px;
 }
 
-.report-guidance-list li::before { display: none; }
-.report-guidance-list .report-tip-icon { position: absolute; top: 2px; left: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ffe69a; color: #705313; }
-.report-tip-icon svg { width: 23px; height: 23px; }
-/* Student-owned report status; no investigation details are displayed. */
-.student-report-tracker { margin-bottom: 24px; border: 1px solid #cfd9d4; border-radius: 12px; background: white; overflow: hidden; }
-.student-report-tracker-body { padding: 20px; font-size: 14px; color: #3d4943; }
-.student-report-tracker-body a { display: inline-flex; align-items: center; min-height: 44px; color: #235d3a; text-decoration: underline; }
-.student-report-tracker-body ul { list-style: none; padding: 0; margin: 8px 0 0; }
-.student-report-tracker-body li { padding: 16px 0; border-top: 1px solid #e6ebe8; }
-.student-report-tracker-body li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
-.student-report-tracker-body li p { margin: 8px 0; }
-.student-report-status { padding: 4px 10px; border-radius: 6px; background: #edf6ef; color: #235d3a; font-weight: 600; }
-.student-report-date { font-size: 12px; color: #526259; overflow-wrap: anywhere; }
-.student-report-panel[hidden] { display: none !important; }
+body.student-form-page--report .report-urgent-note {
+    margin: 0;
+    padding: 14px 18px;
+    border: 1px solid #E7D29C;
+    border-left: 4px solid var(--ss-gold, #C8961E);
+    border-radius: 14px;
+    background: var(--ss-surface-warm, #FCF9F0);
+    color: var(--ss-ink, #17231C);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
 
-.student-form-page--report .report-expectation-note { margin: 0 0 24px; padding: 14px 16px; border: 1px solid #cfd9d4; border-radius: 8px; background: #edf6ef; color: #3d4943; font-size: 14px; line-height: 1.6; }
+body.student-form-page--report .report-urgent-note strong {
+    font-weight: 700;
+    color: #6B4C07;
+}
 
-.student-form-page--report .report-urgent-note { margin: -12px 0 24px; color: #3d4943; font-size: 14px; line-height: 1.6; }
-.student-report-tracker-body .report-progress { display: flex; list-style: none; padding: 0; margin: 20px 0; }
-.student-report-tracker-body .report-progress li { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 3px; border: 0; color: #526259; font-size: 12px; line-height: 1.4; text-align: center; }
-.report-progress li:not(:first-child)::before { content: ''; position: absolute; height: 2px; background: #cfd9d4; left: -50%; right: 50%; top: 13px; }
-.student-report-tracker-body .report-progress .report-progress-reached::before { background: #235d3a; }
-.report-progress-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #82958b; border-radius: 50%; color: #526259; background: white; font-size: 12px; }
-.report-progress-reached .report-progress-dot { background: #235d3a; border-color: #235d3a; color: white; }
-.report-progress li[aria-current="step"] { color: #235d3a; font-weight: 700; }
+body.student-form-page--report .report-expectation-note {
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--ss-ink-secondary, #43544A);
+    font-size: 14px;
+    line-height: 1.6;
+}
 
-/* Anchor the student suggestions to their search field. */
+/* Tighter notices when viewing My Reports history */
+body.student-form-page--report .report-notices--history {
+    gap: 6px;
+    margin: 0 0 16px;
+}
+
+body.student-form-page--report .report-notices--history .report-urgent-note {
+    padding: 10px 15px;
+    font-size: 13.5px;
+    border-radius: 12px;
+}
+
+body.student-form-page--report .report-notices--history .report-expectation-note {
+    font-size: 13px;
+}
+
+/* Incident Form Card */
+body.student-form-page--report .vent-workspace {
+    gap: 24px;
+    box-shadow: none;
+}
+
+body.student-form-page--report .student-entry-form {
+    border-radius: 22px;
+    border: 1px solid var(--ss-border, #DCE4DE);
+    background: var(--ss-surface, #FFFEFC);
+    box-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+.student-form-page--report .report-fields {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+}
+
+.student-form-page--report .report-fields label.block,
+.student-form-page--report .report-fields label,
+.student-form-page--report .role-prompt {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ss-ink, #17231C);
+    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* Tactile Role Radio Cards */
+.student-form-page--report .role-options {
+    gap: 12px;
+}
+
+.student-form-page--report .role-btn {
+    position: relative;
+    justify-content: flex-start;
+    min-height: 54px;
+    padding: 12px 16px 12px 48px;
+    border-radius: 12px;
+    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    color: var(--ss-ink-secondary, #43544A);
+    background: var(--ss-surface, #FFFEFC);
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.03);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.student-form-page--report .role-btn:hover {
+    background: var(--ss-surface-soft, #F1F4EF);
+    border-color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #1B4D30);
+}
+
+.student-form-page--report .role-btn.active {
+    color: var(--ss-forest-deep, #123621);
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-color: var(--ss-forest, #1B4D30);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--ss-forest, #1B4D30);
+}
+
+.student-form-page--report .role-btn svg,
+.student-form-page--report .role-btn.active::after {
+    display: none;
+}
+
+.student-form-page--report .role-btn::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #8EA396;
+    border-radius: 50%;
+    background: var(--ss-surface, #FFFEFC);
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.student-form-page--report .role-btn.active::before {
+    border-color: var(--ss-forest, #1B4D30);
+    background: var(--ss-forest, #1B4D30);
+    box-shadow: inset 0 0 0 4px var(--ss-surface, #FFFEFC);
+}
+
+.student-form-page--report .report-people {
+    align-items: start;
+}
+
+.student-form-page--report .report-description {
+    padding-top: 20px;
+    border-top: 1px solid var(--ss-border, #DCE4DE);
+}
+
+.student-form-page--report .field-heading {
+    margin-bottom: 6px;
+}
+
+.student-form-page--report .field-heading label {
+    margin-bottom: 0;
+}
+
+.student-form-page--report .field-help {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ss-ink-muted, #5A6D62);
+}
+
+.student-form-page--report .report-description .textarea-field {
+    display: block;
+    resize: vertical;
+    min-height: 144px;
+    font-size: 16px;
+}
+
+/* Tactile Evidence Upload Dropzone */
+body.student-workspace-page .report-upload {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 88px;
+    padding: 16px 20px;
+    border: 1.5px dashed var(--ss-border-strong, #C2D0C6);
+    border-radius: 16px;
+    background: var(--ss-surface-soft, #F1F4EF);
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.report-upload-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--ss-surface, #FFFEFC);
+    border: 1px solid var(--ss-border, #DCE4DE);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--ss-forest, #1B4D30);
+    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.04);
+}
+
+.report-upload-icon svg,
+.report-upload > svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: var(--ss-forest, #1B4D30);
+}
+
+.report-upload-copy {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    color: var(--ss-ink, #17231C);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.report-upload-copy > span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.report-upload-copy #evidenceHelp {
+    color: var(--ss-ink-muted, #5A6D62);
+    font-size: 12.5px;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.report-upload-button {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--ss-forest, #1B4D30);
+    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-forest, #1B4D30);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.student-workspace-page .report-upload #evidence_file {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.report-upload:hover {
+    border-color: var(--ss-forest, #1B4D30);
+    background: var(--ss-forest-soft, #E9F2EC);
+}
+
+.report-upload:hover .report-upload-button {
+    background: var(--ss-forest, #1B4D30);
+    color: #FFFEFC;
+}
+
+.report-upload:focus-within {
+    outline: 2px solid var(--ss-gold, #C8961E);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+}
+
+.report-upload.report-upload--has-file {
+    border-style: solid;
+    border-color: var(--ss-forest, #1B4D30);
+    background: var(--ss-forest-soft, #E9F2EC);
+}
+
+.report-upload.report-upload--has-file #evidenceFileName {
+    color: var(--ss-forest-deep, #123621);
+    font-weight: 700;
+}
+
+/* Form Action Bar — balanced desktop widths (replaces awkward 38%) */
+.report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ss-border, #DCE4DE);
+}
+
+.student-form-page--report .report-actions #saveDraftBtn {
+    width: auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface, #FFFEFC);
+    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border-radius: 10px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.student-form-page--report .report-actions #saveDraftBtn:hover {
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-color: var(--ss-forest, #1B4D30);
+}
+
+.report-actions #saveDraftBtn svg {
+    width: 18px;
+    height: 18px;
+    color: var(--ss-forest, #1B4D30);
+}
+
+.student-form-page--report .report-actions #submitBtn {
+    width: auto;
+    min-width: 248px;
+    min-height: 52px;
+    padding: 12px 28px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.student-form-page--report .student-entry-form > .report-review-note {
+    margin-top: -10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ss-ink-muted, #5A6D62);
+}
+
+/* Guidance Rail Card */
+body.student-form-page--report .report-guidance-card {
+    padding: 26px;
+    border: 1px solid #E7D9B4;
+    border-radius: 22px;
+    background: var(--ss-surface-warm, #FCF9F0);
+    box-shadow: 0 2px 4px -1px rgba(18, 54, 33, .04), 0 10px 24px -12px rgba(18, 54, 33, .08);
+}
+
+.report-guidance-card > h2 {
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ss-ink, #17231C);
+    margin: 0 0 8px;
+    padding-left: 0;
+}
+
+.report-guidance-card > h2::before {
+    display: none;
+}
+
+.report-guidance-list {
+    display: grid;
+    gap: 20px;
+    margin: 22px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.report-guidance-list li {
+    position: relative;
+    padding-left: 52px;
+    color: var(--ss-ink-secondary, #43544A);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.report-guidance-list li::before {
+    display: none;
+}
+
+.report-guidance-list strong,
+.report-guidance-list span {
+    display: block;
+}
+
+.report-guidance-list strong {
+    color: var(--ss-ink, #17231C);
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.report-guidance-list .report-tip-icon {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--ss-gold-soft, #FDF6E2);
+    border: 1px solid #E6D094;
+    color: #7D5A0A;
+}
+
+.report-tip-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.report-support .report-guidance-note {
+    border-top: 1px solid #E7D9B4;
+    padding-top: 20px;
+}
+
+.report-support .report-guidance-note h2 {
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.report-urgent {
+    border-top: 1px solid #E7D9B4;
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+.report-urgent h3 {
+    margin: 0 0 6px;
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-size: 18.5px;
+    font-weight: 600;
+    color: var(--ss-ink, #17231C);
+}
+
+/* =========================================================
+   Student Directory Picker (Harmonized with student-forms.css)
+   ========================================================= */
+.student-picker {
+    padding: 16px;
+    border: 1px solid var(--ss-border, #DCE4DE);
+    border-radius: 16px;
+    background: var(--ss-surface-soft, #F1F4EF);
+}
+
+.student-picker label {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: var(--ss-ink-secondary, #43544A) !important;
+    margin-bottom: 5px !important;
+}
+
+.student-picker select.directory-grade,
+.student-picker select.directory-section,
+.student-picker input.directory-search,
+.student-picker input.directory-description {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border-radius: 10px;
+    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-ink, #17231C);
+    font-size: 14.5px;
+    line-height: 1.4;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.student-picker select:disabled,
+.student-picker input:disabled {
+    background: #E8EEE9;
+    border-color: var(--ss-border, #DCE4DE);
+    color: var(--ss-ink-muted, #5A6D62);
+    cursor: not-allowed;
+}
+
+.student-picker select:focus-visible,
+.student-picker input:focus-visible {
+    border-color: var(--ss-forest, #1B4D30);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+}
+
+.student-picker .directory-unlisted {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    margin-top: 2px;
+    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border-radius: 9999px;
+    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-forest, #1B4D30);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.student-picker .directory-unlisted:hover,
+.student-picker .directory-unlisted[aria-pressed="true"] {
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest-deep, #123621);
+}
+
+.student-picker .directory-status {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ss-ink-muted, #5A6D62);
+}
+
 .directory-search-wrap {
     position: relative;
 }
 
 .directory-popup {
     position: absolute;
-    z-index: 20;
+    z-index: 25;
     inset-inline: 0;
     top: calc(100% - 6px);
     overflow: hidden;
-    border: 1px solid #558363;
+    border: 1px solid var(--ss-forest, #1B4D30);
     border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 8px 24px rgba(20, 63, 38, 0.24);
+    background: var(--ss-surface, #FFFEFC);
+    box-shadow: 0 8px 24px -6px rgba(18, 54, 33, 0.22);
 }
 
 .directory-popup-label {
     padding: 8px 14px;
-    background: #e0efe4;
-    border-bottom: 1px solid #c7dfcd;
-    color: #19452b;
-    font-size: 0.8rem;
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-bottom: 1px solid var(--ss-border, #DCE4DE);
+    color: var(--ss-forest-deep, #123621);
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 .directory-matches {
-    max-height: 12rem;
+    max-height: 13rem;
     overflow-y: auto;
 }
 
@@ -176,24 +569,503 @@
     display: block;
     width: 100%;
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 10px 14px;
     border: 0;
     border-radius: 0;
-    background: #fff;
-    color: #173e28;
+    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-ink, #17231C);
+    font-size: 14px;
+    font-weight: 500;
     text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
     cursor: pointer;
+    transition: background-color 120ms ease;
 }
 
 .student-picker button.directory-match + button.directory-match {
-    border-top: 1px solid #e4ede6;
+    border-top: 1px solid var(--ss-border, #DCE4DE);
 }
 
 .student-picker button.directory-match:hover,
 .student-picker button.directory-match:focus-visible {
-    background: #eaf5ed;
-    outline: 2px solid #398454;
+    background: var(--ss-forest-soft, #E9F2EC);
+    color: var(--ss-forest-deep, #123621);
+    outline: 2px solid var(--ss-gold, #C8961E);
     outline-offset: -2px;
+}
+
+/* =========================================================
+   Student Trackers: My Reports & My Vents
+   ========================================================= */
+.student-report-panel[hidden] {
+    display: none !important;
+}
+
+body.student-workspace-page .student-report-panel {
+    box-shadow: none;
+    border-radius: 22px;
+}
+
+body.student-workspace-page .student-report-tracker {
+    margin-bottom: 0;
+    border: 1px solid var(--ss-border, #DCE4DE);
+    border-radius: 22px;
+    background: var(--ss-surface, #FFFEFC);
+    box-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+    overflow: hidden;
+}
+
+body.student-workspace-page .student-report-tracker-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 26px;
+    font-size: 14.5px;
+    color: var(--ss-ink-secondary, #43544A);
+}
+
+body.student-workspace-page .student-report-tracker-body > p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+body.student-workspace-page .student-report-tracker-body > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border-radius: 10px;
+    background: var(--ss-surface-soft, #F1F4EF);
+    color: var(--ss-forest, #1B4D30);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+body.student-workspace-page .student-report-tracker-body > a:hover {
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-color: var(--ss-forest, #1B4D30);
+}
+
+/* Full-width empty state & pagination across grid columns */
+.student-report-tracker-body .student-tracker-empty,
+.student-report-tracker-body .student-tracker-pagination,
+.student-report-tracker-body > p:only-of-type:last-of-type {
+    grid-column: 1 / -1;
+}
+
+.student-tracker-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 40px 24px;
+    border: 1px dashed var(--ss-border-strong, #C2D0C6);
+    border-radius: 16px;
+    background: var(--ss-surface-soft, #F1F4EF);
+}
+
+.student-tracker-empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--ss-surface, #FFFEFC);
+    border: 1px solid var(--ss-border, #DCE4DE);
+    color: var(--ss-forest, #1B4D30);
+    display: grid;
+    place-items: center;
+}
+
+.student-tracker-empty p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ss-ink-secondary, #43544A);
+}
+
+.student-tracker-empty a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    background: var(--ss-forest, #1B4D30);
+    color: #FFFEFC;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.student-tracker-empty a:hover {
+    background: var(--ss-forest-deep, #123621);
+}
+
+.student-tracker-pagination {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.student-tracker-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border-radius: 9999px;
+    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-forest, #1B4D30);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.student-tracker-pagination a:hover {
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-color: var(--ss-forest, #1B4D30);
+}
+
+/* Tracker Cards List */
+body.student-workspace-page .student-report-tracker-body > ul {
+    grid-column: 1 / -1;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+    display: grid;
+    gap: 16px;
+}
+
+body.student-workspace-page .student-report-tracker-body > ul > li {
+    padding: 20px 22px;
+    border: 1px solid var(--ss-border, #DCE4DE);
+    border-radius: 16px;
+    background: #FCFDFB;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+body.student-workspace-page .student-report-tracker-body > ul > li:hover {
+    border-color: var(--ss-border-strong, #C2D0C6);
+    box-shadow: 0 4px 16px -8px rgba(18, 54, 33, 0.1);
+}
+
+body.student-workspace-page .student-report-tracker-body > ul > li.student-vent-entry--unread {
+    border-left: 4px solid var(--ss-gold, #C8961E);
+    background: #FFFDF8;
+}
+
+body.student-workspace-page .student-report-tracker-body > ul > li > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+body.student-workspace-page .student-report-tracker-body > ul > li > div > strong {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ss-ink, #17231C);
+    font-variant-numeric: tabular-nums;
+}
+
+.student-vent-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-unread-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ss-gold, #C8961E);
+    flex-shrink: 0;
+}
+
+.student-report-tracker-body > ul > li > p {
+    margin: 10px 0 12px;
+    line-height: 1.62;
+    color: var(--ss-ink-secondary, #43544A);
+}
+
+.student-vent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ss-border, #DCE4DE);
+}
+
+.student-vent-meta .student-report-date {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.student-vent-meta form {
+    margin: 0;
+}
+
+/* Semantic Status Badges (including closed_unverified & confirmed_false) */
+body.student-workspace-page .student-report-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid #C2D8C9;
+    background: var(--ss-forest-soft, #E9F2EC);
+    color: var(--ss-forest, #1B4D30);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+body.student-workspace-page .student-report-status.student-report-status--pending_review {
+    background: var(--ss-gold-tint, #FDF6E2);
+    border-color: #E8D093;
+    color: #705008;
+}
+
+body.student-workspace-page .student-report-status.student-report-status--verified {
+    background: #EBF2FA;
+    border-color: #C3D8EE;
+    color: #1B4A78;
+}
+
+body.student-workspace-page .student-report-status.student-report-status--resolved {
+    background: var(--ss-forest-soft, #E9F2EC);
+    border-color: #BDD8C6;
+    color: var(--ss-forest, #1B4D30);
+}
+
+body.student-workspace-page .student-report-status.student-report-status--closed_unverified {
+    background: #F0F3F1;
+    border-color: #CFDAD2;
+    color: var(--ss-ink-secondary, #43544A);
+}
+
+body.student-workspace-page .student-report-status.student-report-status--confirmed_false {
+    background: #FDF1F0;
+    border-color: #EBC5C1;
+    color: #8F2C23;
+}
+
+body.student-workspace-page .student-report-status.student-report-status--rejected_fake {
+    background: #F0F3F1;
+    border-color: #CFDAD2;
+    color: var(--ss-ink-secondary, #43544A);
+}
+
+body.student-workspace-page .student-report-date {
+    display: block;
+    padding-top: 12px;
+    border-top: 1px solid var(--ss-border, #DCE4DE);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ss-ink-muted, #5A6D62);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+body.student-workspace-page .student-vent-meta .student-report-date {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* Report Review Progress Stepper (3px connector + active halo ring) */
+.student-report-tracker-body .report-progress {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    max-width: 620px;
+    margin: 22px auto 18px;
+}
+
+.student-report-tracker-body .report-progress li {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ss-ink-muted, #5A6D62);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.student-report-tracker-body .report-progress li:hover {
+    box-shadow: none;
+}
+
+.report-progress li:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    height: 3px;
+    border-radius: 9999px;
+    background: var(--ss-border, #DCE4DE);
+    left: -50%;
+    right: 50%;
+    top: 13.5px;
+}
+
+.student-report-tracker-body .report-progress .report-progress-reached::before {
+    background: var(--ss-forest, #1B4D30);
+}
+
+.report-progress-dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--ss-border-strong, #C2D0C6);
+    border-radius: 50%;
+    color: var(--ss-ink-muted, #5A6D62);
+    background: var(--ss-surface, #FFFEFC);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-progress-reached .report-progress-dot {
+    background: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #1B4D30);
+    color: #FFFEFC;
+}
+
+.student-report-tracker-body .report-progress li[aria-current="step"] {
+    color: var(--ss-forest, #1B4D30);
+    font-weight: 700;
+}
+
+.student-report-tracker-body .report-progress li[aria-current="step"] .report-progress-dot {
+    background: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #1B4D30);
+    color: #FFFEFC;
+    box-shadow: 0 0 0 4px rgba(27, 77, 48, 0.16), 0 0 0 7px rgba(200, 150, 30, 0.22);
+}
+
+@media (min-width: 900px) {
+    .student-form-page--report .vent-content {
+        padding-top: 28px;
+    }
+    .student-form-page--report .student-page-header {
+        margin-bottom: 18px;
+    }
+    .student-form-page--report .report-fields {
+        gap: 20px;
+    }
+    .student-form-page--report .report-description .textarea-field {
+        min-height: 140px;
+    }
+}
+
+@media (max-width: 767px) {
+    .student-form-page--report .report-fields {
+        gap: 20px;
+    }
+    .student-form-page--report .report-fields label.block,
+    .student-form-page--report .report-fields label,
+    .student-form-page--report .role-prompt {
+        font-size: 14px;
+    }
+    .student-form-page--report .role-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .student-form-page--report .role-btn {
+        min-height: 48px;
+        padding: 10px 10px 10px 34px;
+        font-size: 12.5px;
+    }
+    .student-form-page--report .role-btn::before {
+        left: 10px;
+        width: 16px;
+        height: 16px;
+    }
+    .student-form-page--report .role-btn.active::before {
+        box-shadow: inset 0 0 0 3px var(--ss-surface, #FFFEFC);
+    }
+    .student-form-page--report .report-people {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.student-workspace-page .report-upload {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+    .report-upload-button {
+        grid-column: 1 / -1;
+        text-align: center;
+        min-height: 44px;
+        padding: 10px;
+    }
+    .report-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    body.student-form-page--report .report-actions #submitBtn,
+    body.student-form-page--report .report-actions #saveDraftBtn {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+    }
+    body.student-form-page--report .student-entry-form > .report-review-note {
+        margin-top: -6px;
+    }
+    body.student-form-page--report .report-guidance-card {
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+    body.student-form-page--report .report-guidance-card > h2 {
+        font-size: 21px;
+    }
+    body.student-workspace-page .student-report-tracker {
+        border-radius: 18px;
+    }
+    body.student-workspace-page .student-report-tracker-body {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px 16px;
+        gap: 14px;
+    }
+    body.student-workspace-page .student-report-tracker-body > a {
+        justify-self: start;
+    }
+    body.student-workspace-page .student-report-tracker-body > ul > li {
+        padding: 16px;
+    }
+    .student-vent-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .student-mark-read {
+        width: 100%;
+    }
 }

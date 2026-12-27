@@ -7,42 +7,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Two-Factor Authentication | StudentShield</title>
+    <link rel="preload" as="image" href="<?= base_url('images/logo.png?v=6') ?>">
     <script src="https://cdn.tailwindcss.com"></script>
     <?= view('partials/school_brand', ['studentPalette' => true]) ?>
-        <script>
+    <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { 
-                        sans: ['Inter', 'sans-serif'], 
-                        heading: ['Nunito', 'sans-serif']
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Fraunces', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FBFDFB', // Anti-glare soft white
-                        black: '#131A15', // Softened black
+                        white: '#FFFEFC',
+                        black: '#17231C',
                         gray: {
-                            50: '#F4F7F5',
-                            100: '#E6EBE8',
-                            200: '#CFD9D4',
-                            300: '#AAB8B1',
-                            400: '#82958B',
-                            500: '#61756B',
-                            600: '#4D5D55',
-                            700: '#3D4943',
-                            800: '#2E3833',
-                            900: '#212825', // Replaces harsh text-gray-900 with deep sage
+                            50: '#F6F5F0',
+                            100: '#ECECE5',
+                            200: '#DCE4DE',
+                            300: '#B8C6BD',
+                            400: '#889B90',
+                            500: '#5A6D62',
+                            600: '#43544A',
+                            700: '#314037',
+                            800: '#212D26',
+                            900: '#17231C',
                         },
                         red: {
-                            50: '#FDF7F7',
-                            100: '#FAEDED',
-                            200: '#F4D6D6',
-                            500: '#D95A5A', // Less neon, softer warning red
-                            600: '#C24545',
-                            700: '#A33535',
+                            50: '#FDF6F5',
+                            100: '#FBEAE8',
+                            200: '#F4CFCB',
+                            500: '#C94A4A',
+                            600: '#B13A3A',
+                            700: '#912C2C',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FCEEA1', dark: '#B5881D' },
-                        calm: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 600: '#16a34a' }
+                        gold: { DEFAULT: '#C8961E', light: '#E9C358', bright: '#F6DF93', dark: '#A37714' },
+                        calm: { 50: '#F0F7F2', 100: '#DCEEE2', 200: '#B8DEC6', 600: '#1B4D30' }
                     }
                 }
             }
@@ -52,203 +53,352 @@
           integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0"
           crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
-        @media (max-width: 1440px) { html { font-size: 15px; } }
-        @media (max-width: 1280px) { html { font-size: 14px; } }
-        @media (max-width: 1024px) { html { font-size: 13px; } }
-        @media (max-width: 768px) { html { font-size: 16px; } }
-
-        html, body { overflow-x: hidden; max-width: 100%; }
-        body { font-family: 'Inter', sans-serif; background-color: #0F8A3A; min-height: 100dvh; }
-        h1, h2, h3, .font-heading { font-family: 'Nunito', sans-serif; }
-
-        .bg-admin {
-            background: var(--school-header-background);
-            background-attachment: fixed;
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+            font-size: 16px;
+        }
+        body.admin-otp-page {
+            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+            background-color: var(--ss-forest-deep, #123621);
+            min-height: 100dvh;
+            isolation: isolate;
+        }
+        h1, h2, .font-heading {
+            font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+            font-variation-settings: "SOFT" 50;
         }
 
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image:
-                linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
-            mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
-            position: absolute; inset: 0; z-index: 0;
+        /* Illustrated campus backdrop unified with Login & Registration */
+        .otp-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: #1B3B28;
+        }
+        .otp-scene-art {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 26%;
+        }
+        .otp-scene::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 12%, rgba(233, 195, 88, 0.10) 0%, transparent 56%),
+                linear-gradient(180deg, rgba(10, 34, 20, 0.18) 0%, rgba(10, 34, 20, 0.46) 100%);
         }
 
         .admin-card {
-            background: rgba(255, 255, 255, 0.10) !important;
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            background: #0E4728;
+            border: 1px solid rgba(217, 228, 200, 0.72);
+            border-radius: var(--ss-radius-lg, 22px);
             box-shadow:
-                0 32px 64px -16px rgba(0, 0, 0, 0.45),
-                0 0 0 1px rgba(255, 255, 255, 0.10) inset,
-                0 1px 0 rgba(255, 255, 255, 0.25) inset !important;
+                var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56)),
+                inset 0 1px 0 rgba(255, 254, 252, 0.16);
+        }
+
+        .otp-crest {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 14px rgba(6, 26, 15, 0.42));
+        }
+
+        .otp-badge {
+            background: #072B17;
+            border: 1px solid rgba(217, 228, 200, 0.26);
+            color: #E7F2EB;
         }
 
         .otp-input {
-            width: 50px;
+            width: 52px;
             height: 60px;
             text-align: center;
+            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
             font-size: 24px;
             font-weight: 700;
-            background: rgba(255, 255, 255, 0.11);
-            border: 1.5px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff;
-            border-radius: 12px;
-            transition: all 0.25s ease;
+            font-variant-numeric: tabular-nums;
+            background: #08341C;
+            border: 1.5px solid rgba(217, 228, 200, 0.48);
+            color: #FFFEFC;
+            border-radius: var(--ss-radius-sm, 10px);
+            box-shadow: inset 0 2px 4px rgba(5, 24, 13, 0.28);
+            transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
         }
-        
-        /* Mobile responsive adjustments */
+
         @media (max-width: 640px) {
-            .otp-input { width: 42px; height: 50px; font-size: 20px; }
+            .otp-input { width: 44px; height: 52px; font-size: 20px; }
         }
         @media (max-width: 400px) {
-            .otp-input { width: 38px; height: 46px; font-size: 18px; border-radius: 10px; }
+            .otp-input { width: 39px; height: 48px; font-size: 18px; }
         }
 
         .otp-input:focus {
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 0 3px rgba(242, 195, 0, 0.25);
-            border-color: #F2C300;
+            background: #072F19;
+            border-color: #E9C358;
+            box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.34);
             outline: none;
         }
 
-        .glow-blob {
-            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12; z-index: 0;
-            animation: pulseGlow 8s ease infinite alternate;
+        .otp-trust-box {
+            background: #072B17;
+            border: 1px solid rgba(217, 228, 200, 0.22);
+            border-radius: var(--ss-radius-sm, 10px);
         }
-        @keyframes pulseGlow {
-            0% { opacity: 0.08; transform: scale(1); }
-            100% { opacity: 0.18; transform: scale(1.1); }
+
+        .otp-cta {
+            background: #E9C358;
+            border: 1px solid #F2D479;
+            color: #10331E;
+            border-radius: var(--ss-radius-sm, 10px);
+            box-shadow: 0 2px 6px rgba(6, 26, 15, 0.28), inset 0 1px 0 rgba(255, 250, 230, 0.55);
+            transition: background-color 160ms ease, border-color 160ms ease;
         }
+        .otp-cta:hover:not(:disabled) {
+            background: #F2D06B;
+            border-color: #F7DE91;
+        }
+        .otp-cta:active:not(:disabled) {
+            background: #DFB544;
+        }
+
+        .otp-flash {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            border-radius: var(--ss-radius-sm, 10px);
+            background: #072B17;
+            text-align: left;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+        .otp-flash--success {
+            border: 1px solid rgba(125, 212, 163, 0.48);
+            border-left: 4px solid #52C58A;
+            color: #E9FBF0;
+        }
+        .otp-flash--error {
+            border: 1px solid rgba(242, 168, 158, 0.55);
+            border-left: 4px solid #E57373;
+            color: #FFF1EE;
+        }
+
+        .otp-resend-btn {
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: var(--ss-radius-sm, 10px);
+            background: #072B17;
+            border: 1px solid rgba(233, 195, 88, 0.42);
+            color: #F6DF93;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+        }
+        .otp-resend-btn:hover {
+            background: rgba(233, 195, 88, 0.14);
+            border-color: #E9C358;
+            color: #FFF4C7;
+        }
+
+        .otp-back-link {
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: var(--ss-radius-sm, 10px);
+            color: #D2E4D9;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+        .otp-back-link:hover {
+            background: rgba(255, 254, 252, 0.07);
+            color: #FFFEFC;
+        }
+
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(24px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            50% { transform: translateX(5px); }
-            75% { transform: translateX(-5px); }
+            25% { transform: translateX(-4px); }
+            50% { transform: translateX(4px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        @media (max-width: 799px) {
+            body.admin-otp-page {
+                padding-top: clamp(92px, 26vw, 132px);
+                align-items: flex-start;
+            }
+            .otp-scene-art { object-position: top center; }
+            .admin-card { border-radius: var(--ss-radius-md, 16px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after { animation: none !important; transition: none !important; }
         }
     </style>
-<?= view('partials/ui_polish') ?>
+    <?= view('partials/ui_polish') ?>
 </head>
-<body class="bg-admin min-h-screen min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 relative">
+<body class="admin-otp-page min-h-screen min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 relative">
 
-<div class="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="glow-blob bg-gold w-[500px] h-[500px] top-[-20%] right-[-10%]"></div>
-    <div class="glow-blob bg-white w-[300px] h-[300px] bottom-[-10%] left-[10%]" style="animation-delay: 3s;"></div>
+<div class="otp-scene" aria-hidden="true">
+    <?php
+        $campusMain = is_file(FCPATH . 'images/login-campus-quiet.webp') ? filemtime(FCPATH . 'images/login-campus-quiet.webp') : 1;
+        $campusSmall = is_file(FCPATH . 'images/login-campus-quiet-small.webp') ? filemtime(FCPATH . 'images/login-campus-quiet-small.webp') : 1;
+    ?>
+    <img class="otp-scene-art"
+         src="<?= base_url('images/login-campus-quiet.webp?v=' . $campusMain) ?>"
+         srcset="<?= base_url('images/login-campus-quiet-small.webp?v=' . $campusSmall) ?> 800w, <?= base_url('images/login-campus-quiet.webp?v=' . $campusMain) ?> 1600w"
+         sizes="100vw" width="1600" height="900" alt="" decoding="async" fetchpriority="high">
 </div>
 
-<div class="w-full max-w-lg z-10 animate-[fadeInUp_0.7s_ease-out]">
-    <div class="admin-card rounded-3xl p-8 sm:p-10 text-center">
+<div class="w-full max-w-[490px] z-10 animate-[fadeInUp_0.35s_ease-out] my-auto">
+    <div class="admin-card p-6 sm:p-9 text-center">
 
         <!-- Header -->
-        <div class="mb-6">
-            <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM Logo" class="w-40 h-40 object-contain mx-auto mb-5"
-                 onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'40\' fill=\'none\' stroke=\'%23F2C300\' stroke-width=\'6\'/></svg>';">
-            <h1 class="text-3xl font-heading font-bold tracking-tight text-white mb-2">Security <span class="text-gold">Verification</span></h1>
-            <p class="text-white/70 text-sm font-medium">To protect student data, we've sent a 6-digit verification code to <span class="text-gold font-semibold"><?= esc(session()->get('otp_masked_email') ?? 'your registered counselor email') ?></span>.</p>
+        <div class="mb-6 pb-5 border-b border-[#D9E4C8]/25">
+            <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM Logo" class="otp-crest mx-auto mb-3"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'40\' fill=\'none\' stroke=\'%23E9C358\' stroke-width=\'6\'/></svg>';">
+            <p class="text-[12.5px] font-semibold text-[#D6E6DC] tracking-wide mb-1">St. Vincent Blessed School of Manila, Inc.</p>
+            <h1 class="text-[1.75rem] sm:text-[2rem] font-heading font-bold tracking-tight text-white mb-2 leading-tight">Security <span class="text-gold-light">Verification</span></h1>
+            <p class="text-[#CBE0D3] text-[14px] leading-relaxed font-medium">To protect student data, we've sent a 6-digit verification code to <span class="text-[#F6DF93] font-semibold"><?= esc(session()->get('otp_masked_email') ?? 'your registered counselor email') ?></span>.</p>
+            <div class="otp-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full mt-3.5">
+                <svg class="w-3.5 h-3.5 text-[#E9C358] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span class="text-[11px] font-bold uppercase tracking-[0.11em]">Two-Factor Verification</span>
+            </div>
         </div>
 
         <!-- Flash Alerts -->
         <?php if (session()->getFlashdata('message') || session()->getFlashdata('success')): ?>
-            <div class="bg-emerald-500/10 border border-emerald-500/30 p-4 mb-6 rounded-xl">
-                <div class="flex flex-col sm:flex-row items-center gap-2 justify-center">
-                    <i class="fas fa-check-circle text-emerald-400"></i>
-                    <p class="text-sm font-medium text-emerald-200 text-center"><?= esc(session()->getFlashdata('message') ?? session()->getFlashdata('success')) ?></p>
-                </div>
+            <div role="status" class="otp-flash otp-flash--success">
+                <svg class="w-4 h-4 text-[#8BE3B5] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <p class="font-semibold m-0"><?= esc(session()->getFlashdata('message') ?? session()->getFlashdata('success')) ?></p>
             </div>
         <?php endif; ?>
         <?php if (session()->getFlashdata('error')): ?>
-            <div class="bg-red-500/10 border border-red-500/30 p-4 mb-6 rounded-xl animate-[shake_0.5s_ease-in-out]">
-                <div class="flex flex-col sm:flex-row items-center gap-2 justify-center">
-                    <i class="fas fa-exclamation-circle text-red-400"></i>
-                    <p class="text-sm font-medium text-red-200 text-center"><?= esc(session()->getFlashdata('error')) ?></p>
-                </div>
+            <div role="alert" class="otp-flash otp-flash--error animate-[shake_0.45s_ease-in-out]">
+                <svg class="w-4 h-4 text-[#F7B5AE] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p class="font-semibold m-0"><?= esc(session()->getFlashdata('error')) ?></p>
             </div>
         <?php endif; ?>
 
         <!-- OTP Form -->
-        <form action="<?= base_url('admin/verify-otp') ?>" method="POST" id="otpForm" class="space-y-6">
+        <form action="<?= base_url('admin/verify-otp') ?>" method="POST" id="otpForm" class="space-y-5">
             <div class="hidden"><?= csrf_field() ?></div>
             <input type="hidden" name="otp" id="fullOtpInput">
-            
-            <div class="flex justify-center gap-2 sm:gap-3">
-                <input type="text" class="otp-input" maxlength="1" pattern="\d*" autocomplete="off" required>
-                <input type="text" class="otp-input" maxlength="1" pattern="\d*" autocomplete="off" required>
-                <input type="text" class="otp-input" maxlength="1" pattern="\d*" autocomplete="off" required>
-                <input type="text" class="otp-input" maxlength="1" pattern="\d*" autocomplete="off" required>
-                <input type="text" class="otp-input" maxlength="1" pattern="\d*" autocomplete="off" required>
-                <input type="text" class="otp-input" maxlength="1" pattern="\d*" autocomplete="off" required>
-            </div>
 
-            <div class="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+            <fieldset class="border-0 p-0 m-0">
+                <legend class="sr-only">Enter 6-digit verification code</legend>
+                <div class="flex justify-center gap-2 sm:gap-2.5">
+                    <input type="text" class="otp-input" inputmode="numeric" maxlength="1" pattern="\d*" autocomplete="one-time-code" aria-label="Verification code digit 1 of 6" required>
+                    <input type="text" class="otp-input" inputmode="numeric" maxlength="1" pattern="\d*" autocomplete="off" aria-label="Verification code digit 2 of 6" required>
+                    <input type="text" class="otp-input" inputmode="numeric" maxlength="1" pattern="\d*" autocomplete="off" aria-label="Verification code digit 3 of 6" required>
+                    <input type="text" class="otp-input" inputmode="numeric" maxlength="1" pattern="\d*" autocomplete="off" aria-label="Verification code digit 4 of 6" required>
+                    <input type="text" class="otp-input" inputmode="numeric" maxlength="1" pattern="\d*" autocomplete="off" aria-label="Verification code digit 5 of 6" required>
+                    <input type="text" class="otp-input" inputmode="numeric" maxlength="1" pattern="\d*" autocomplete="off" aria-label="Verification code digit 6 of 6" required>
+                </div>
+            </fieldset>
+
+            <div class="otp-trust-box p-3 text-left">
                 <label for="trust_device" class="flex items-start gap-2.5 cursor-pointer select-none">
                     <input type="checkbox" id="trust_device" name="trust_device" value="1"
-                           class="mt-0.5 w-4 h-4 text-gold bg-white/10 border-white/20 rounded focus:ring-gold/50 focus:ring-2 cursor-pointer appearance-none checked:bg-gold checked:border-gold relative before:content-['✓'] before:absolute before:text-black before:text-xs before:font-bold before:opacity-0 checked:before:opacity-100 before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-opacity shrink-0">
-                    <div class="text-xs">
-                        <span class="font-semibold text-white/90">Trust this device for 30 days</span>
-                        <span class="block text-white/60 text-[11px] mt-0.5 font-normal leading-relaxed">⚠️ For personal computers only. Never check this on shared school lab or library computers.</span>
+                           class="mt-0.5 w-5 h-5 bg-[#08341C] border-2 border-[#D9E4C8]/65 rounded-[6px] focus:ring-gold-light/50 focus:ring-2 cursor-pointer appearance-none checked:bg-[#E9C358] checked:border-[#E9C358] relative before:content-['✓'] before:absolute before:text-[#10331E] before:text-xs before:font-extrabold before:opacity-0 checked:before:opacity-100 before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-opacity shrink-0">
+                    <div class="text-[13px] leading-snug">
+                        <span class="font-semibold text-white block">Trust this device for 30 days</span>
+                        <span class="flex items-start gap-1.5 text-[#C4DDD0] text-[12px] mt-1 font-normal leading-relaxed">
+                            <svg class="w-3.5 h-3.5 text-[#E9C358] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <span>For personal computers only. Never check this on shared school lab or library computers.</span>
+                        </span>
                     </div>
                 </label>
             </div>
 
             <button type="submit" id="submitBtn"
-                class="w-full bg-gold hover:bg-gold-light text-primary font-bold py-4 px-4 rounded-xl shadow-lg shadow-gold/20 transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-gold/30 flex items-center justify-center gap-2 group mt-2">
-                <i class="fas fa-shield-alt text-primary group-hover:scale-110 transition-transform" id="btnIcon"></i>
-                <span id="btnText" class="font-heading text-lg tracking-wide">Verify & Secure Login</span>
-                <svg id="btnSpinner" class="animate-spin h-5 w-5 text-primary hidden ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                class="otp-cta w-full font-extrabold py-3.5 px-5 min-h-[52px] focus:outline-none focus:ring-4 focus:ring-gold-light/35 flex items-center justify-center gap-2.5 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" id="btnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <span id="btnText" class="text-[16px] tracking-[0.01em]">Verify &amp; Secure Login</span>
+                <svg id="btnSpinner" class="animate-spin h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
             </button>
         </form>
-        
+
         <!-- Footer -->
-        <div class="mt-8 pt-5 border-t border-white/10 text-center space-y-3">
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <form action="<?= base_url('admin/resend-otp') ?>" method="POST" id="resendForm" class="inline">
+        <div class="mt-6 pt-5 border-t border-[#D9E4C8]/22 text-center space-y-3">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <form action="<?= base_url('admin/resend-otp') ?>" method="POST" id="resendForm" class="inline-flex">
                     <?= csrf_field() ?>
-                    <button type="submit" id="resendBtn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:text-gold-light transition-colors px-3 py-1.5 rounded-lg bg-gold/10 hover:bg-gold/20 border border-gold/30 cursor-pointer">
-                        <i class="fas fa-redo-alt text-xs"></i>
+                    <button type="submit" id="resendBtn" class="otp-resend-btn inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
                         <span>Resend Verification Code</span>
                     </button>
                 </form>
-                <span class="text-white/30 hidden sm:inline">•</span>
-                <a href="<?= base_url('admin/login') ?>" class="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white transition-colors">
-                    <i class="fas fa-arrow-left text-xs"></i>
+                <a href="<?= base_url('admin/login') ?>" class="otp-back-link inline-flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
                     <span>Back to Login</span>
                 </a>
             </div>
-            <p class="text-[11px] text-white/50">Resends are limited and codes expire in 5 minutes for security.</p>
+            <p class="text-[12px] text-[#B8D4C5]">Resends are limited and codes expire in 5 minutes for security.</p>
         </div>
     </div>
 </div>
 
 <script>
-    // Auto-focus logic for the 6 boxes
     const inputs = document.querySelectorAll('.otp-input');
     const fullOtpInput = document.getElementById('fullOtpInput');
 
     inputs.forEach((input, index) => {
-        // Move to next box on input
         input.addEventListener('input', (e) => {
-            if (e.target.value.length === 1 && index < inputs.length - 1) {
-                inputs[index + 1].focus();
+            const digits = e.target.value.replace(/\D/g, '');
+            if (digits.length > 1) {
+                const sliced = digits.slice(0, 6);
+                for (let i = 0; i < sliced.length && (index + i) < inputs.length; i++) {
+                    inputs[index + i].value = sliced[i];
+                }
+                const nextFocus = Math.min(index + sliced.length, inputs.length - 1);
+                inputs[nextFocus].focus();
+            } else {
+                e.target.value = digits;
+                if (digits.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
             }
             updateHiddenInput();
         });
 
-        // Handle backspace to move back
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Backspace' && !e.target.value && index > 0) {
                 inputs[index - 1].focus();
             }
         });
-        
-        // Handle pasting a full 6-digit code
+
         input.addEventListener('paste', (e) => {
             e.preventDefault();
             const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);

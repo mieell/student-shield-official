@@ -1,230 +1,674 @@
-/* Shared presentation for the student Vent and Incident Report forms. */
+/* Shared presentation for StudentShield student workspace pages ("Botanical Sanctuary"). */
 .student-form-page {
-    --form-background: #F6F9F6;
-    --form-surface: #FFFFFF;
-    --form-primary: var(--school-green, #0A5729);
-    --form-primary-hover: var(--school-green-hover, #053418);
-    --form-text: #24352B;
-    --form-muted: #526259;
-    --form-border: #80988B;
-    --form-divider: #D5E1D9;
-    --form-mint: #EDF6F0;
-    --form-report: #B3261E;
+    --form-background: var(--ss-canvas, #F6F5F0);
+    --form-surface: var(--ss-surface, #FFFEFC);
+    --form-surface-soft: var(--ss-surface-soft, #F1F4EF);
+    --form-surface-warm: var(--ss-surface-warm, #FCF9F0);
+    --form-primary: var(--ss-forest, #1B4D30);
+    --form-primary-hover: var(--ss-forest-deep, #123621);
+    --form-mint: var(--ss-forest-soft, #E9F2EC);
+    --form-gold: var(--ss-gold, #C8961E);
+    --form-gold-soft: var(--ss-gold-soft, #FDF6E2);
+    --form-text: var(--ss-ink, #17231C);
+    --form-text-secondary: var(--ss-ink-secondary, #43544A);
+    --form-muted: var(--ss-ink-muted, #5A6D62);
+    --form-border: var(--ss-border-strong, #C2D0C6);
+    --form-divider: var(--ss-border, #DCE4DE);
+    --form-report: #A83A28;
+    --form-report-soft: #FDF3EF;
+    --form-report-border: #E8C7BC;
+    --form-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+    --form-shadow-raised: 0 4px 10px -2px rgba(18, 54, 33, .07), 0 20px 38px -14px rgba(18, 54, 33, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
+    --form-focus-ring: 0 0 0 3px rgba(200, 150, 30, 0.35);
+    --form-radius-control: 10px;
+    --form-radius-card: 16px;
+    --form-radius-shell: 22px;
+    --form-font-display: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    --form-font-sans: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    --form-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
     margin: 0;
-    background: var(--form-background);
+    background-color: var(--form-background);
+    background-image:
+        radial-gradient(ellipse 65% 40% at 12% 0%, rgba(27, 77, 48, 0.045) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 88% 4%, rgba(200, 150, 30, 0.05) 0%, transparent 55%);
     color: var(--form-text);
-    font: 400 16px/1.6 'Nunito', sans-serif;
+    font: 400 16px/1.6 var(--form-font-sans);
+    -webkit-font-smoothing: antialiased;
 }
+
 .student-form-page h1,
 .student-form-page h2,
 .student-form-page h3,
-.student-form-page .font-heading { font-family: 'Nunito', sans-serif; }
+.student-form-page .font-heading {
+    font-family: var(--form-font-display);
+}
 
-.student-form-page .student-form-content { width: 100%; max-width: 840px; padding: 32px 40px; }
+.student-form-page button,
+.student-form-page input,
+.student-form-page select,
+.student-form-page textarea {
+    font-family: var(--form-font-sans);
+}
+
+.student-form-page .student-form-content {
+    width: 100%;
+    max-width: 840px;
+    padding: 32px 40px;
+}
+
 @media (min-width: 1024px) {
     .student-form-page--vent .student-form-content {
-        max-width: 1160px;
+        max-width: 1180px;
         padding-inline: 28px;
     }
 }
-.student-form-page .student-form-body { display: block; }
-.student-form-page .student-form-nav { margin-bottom: 28px; gap: 12px; }
+
+.student-form-page .student-form-body {
+    display: block;
+}
+
+.student-form-page .student-form-nav {
+    margin-bottom: 28px;
+    gap: 12px;
+}
+
 .student-form-page .student-form-nav .nav-control {
     min-height: 44px;
     border-color: var(--form-divider);
     background: var(--form-surface);
     color: var(--form-muted);
     font-size: 14px;
+    border-radius: var(--form-radius-control);
 }
-.student-form-page .student-form-nav .report-link { color: var(--form-report); border-color: #E4C8C6; background: #FFF8F7; }
-.student-form-page .student-form-nav .vent-link { color: var(--form-primary); background: var(--form-mint); }
-.student-form-page .student-form-nav .nav-control:hover { border-color: var(--form-border); background: var(--form-mint); }
-.student-page-header { margin-bottom: 24px; }
+
+.student-form-page .student-form-nav .report-link {
+    color: var(--form-report);
+    border-color: var(--form-report-border);
+    background: var(--form-report-soft);
+}
+
+.student-form-page .student-form-nav .vent-link {
+    color: var(--form-primary);
+    background: var(--form-mint);
+}
+
+.student-form-page .student-form-nav .nav-control:hover {
+    border-color: var(--form-border);
+    background: var(--form-mint);
+}
+
+/* Page header: sanctuary display typography for both h1 (My vents) and h2 (Safe Space / Report) */
+.student-page-header {
+    margin-bottom: 24px;
+}
+
 .student-section-label {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 10px;
     color: var(--form-primary);
-    font-size: 14px;
-    font-weight: 600;
+    font-family: var(--form-font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
-.student-section-label svg { width: 20px; height: 20px; flex-shrink: 0; }
-.student-form-page--report .student-section-label { color: var(--form-report); }
-.student-page-header h2 { margin: 0; color: var(--form-text); font-size: clamp(28px, 2.6vw, 38px); line-height: 1.2; font-weight: 700; letter-spacing: -.025em; }
-.student-page-header p { margin: 10px 0 0; max-width: 58ch; color: var(--form-muted); font-size: 15px; line-height: 1.6; }
+
+.student-section-label svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.student-form-page--report .student-section-label {
+    color: var(--form-report);
+}
+
+.student-page-header h1,
+.student-page-header h2 {
+    margin: 0;
+    color: var(--form-text);
+    font-family: var(--form-font-display);
+    font-size: clamp(28px, 2.8vw, 40px);
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variation-settings: "SOFT" 50, "opsz" 36;
+}
+
+.student-page-header p {
+    margin: 10px 0 0;
+    max-width: 60ch;
+    color: var(--form-text-secondary);
+    font-size: 15.5px;
+    line-height: 1.65;
+}
+
+/* Workspace card shell */
 .student-form-page .student-entry-form {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding: 24px;
+    padding: 28px;
     border: 1px solid var(--form-divider);
-    border-radius: 20px;
+    border-radius: var(--form-radius-shell);
     background: var(--form-surface);
+    box-shadow: var(--form-shadow);
 }
-.student-form-page .student-entry-form > * { margin-top: 0; margin-bottom: 0; }
-.student-form-page .vent-writing-field { padding-bottom: 0; }
-.student-form-page .field-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.student-form-page .field-heading label { font-size: 16px; font-weight: 600; color: var(--form-text); }
-.student-form-page .char-count { flex-shrink: 0; padding: 4px 8px; border: 0; border-radius: 6px; box-shadow: none; background: var(--form-background); color: var(--form-muted); font: 500 12px/1.5 'Nunito', sans-serif; }
 
-.student-form-page #breathDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(160deg, #16A34A 0%, #0F8A3A 55%, #0A7530 100%); box-shadow: none; }
-.student-form-page #breathText { font-weight: 400; letter-spacing: 0; }
+.student-form-page .student-entry-form > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.student-form-page .vent-writing-field {
+    padding-bottom: 0;
+}
+
+.student-form-page .field-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.student-form-page .field-heading label {
+    font-family: var(--form-font-sans);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--form-text);
+}
+
+.student-form-page .char-count {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--form-divider);
+    border-radius: 9999px;
+    box-shadow: none;
+    background: var(--form-surface-soft);
+    color: var(--form-muted);
+    font: 600 12px/1.4 var(--form-font-sans);
+    font-variant-numeric: tabular-nums;
+}
+
+.student-form-page #breathDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--form-primary);
+    box-shadow: none;
+}
+
+.student-form-page #breathText {
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* Form controls (tier-1 radius: 10px) */
 .student-form-page .textarea-field,
 .student-form-page .student-entry-form input[type="text"],
+.student-form-page .student-entry-form input[type="search"],
+.student-form-page .student-entry-form select,
 .student-form-page .student-entry-form input[type="file"] {
     width: 100%;
     min-width: 0;
     border: 1px solid var(--form-border);
-    border-radius: 12px;
+    border-radius: var(--form-radius-control);
     background: var(--form-surface);
     color: var(--form-text);
-    font: 400 16px/1.7 'Nunito', sans-serif;
-    box-shadow: none;
-    transition: border-color .15s, box-shadow .15s;
+    font: 400 16px/1.65 var(--form-font-sans);
+    box-shadow: inset 0 1px 2px rgba(18, 54, 33, 0.03);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
-.student-form-page .textarea-field { min-height: 220px; padding: 16px; resize: vertical; }
-.student-form-page .student-entry-form input[type="text"] { min-height: 48px; padding: 10px 14px; }
+
+.student-form-page .textarea-field {
+    min-height: 220px;
+    padding: 16px 18px;
+    resize: vertical;
+    background: #FCFDFB;
+}
+
+.student-form-page .student-entry-form input[type="text"],
+.student-form-page .student-entry-form input[type="search"],
+.student-form-page .student-entry-form select {
+    min-height: 46px;
+    padding: 10px 14px;
+}
+
 .student-form-page .textarea-field::placeholder,
-.student-form-page .student-entry-form input::placeholder { color: var(--form-muted); opacity: 1; }
+.student-form-page .student-entry-form input::placeholder {
+    color: var(--form-muted);
+    opacity: 0.85;
+}
+
+.student-form-page .textarea-field:hover,
+.student-form-page .student-entry-form input[type="text"]:hover,
+.student-form-page .student-entry-form input[type="search"]:hover,
+.student-form-page .student-entry-form select:hover:not(:disabled) {
+    border-color: #93AE9C;
+}
+
 .student-form-page .textarea-field:focus,
-.student-form-page .student-entry-form input:focus-visible { border-color: var(--form-primary); outline: 2px solid var(--form-primary); outline-offset: 2px; box-shadow: none; }
+.student-form-page .student-entry-form input:focus-visible,
+.student-form-page .student-entry-form select:focus-visible {
+    border-color: var(--form-primary);
+    background: var(--form-surface);
+    outline: none;
+    box-shadow: var(--form-focus-ring);
+}
+
 .student-form-page .student-entry-form label.block,
 .student-form-page .mood-prompt,
-.student-form-page .role-prompt { color: var(--form-text); font-size: 14px; font-weight: 600; line-height: 1.6; }
-.student-form-page .field-help { color: var(--form-muted); font-size: 13px; line-height: 1.6; }
-.student-form-page .field-help svg { color: var(--form-muted); width: 16px; height: 16px; }
-.student-form-page .mood-prompt { margin: 0; }
-.student-form-page .mood-help { margin: 4px 0 12px; color: var(--form-muted); font-size: 14px; }
-.student-form-page #moodSelect { display: flex; flex-wrap: wrap; gap: 10px; }
+.student-form-page .role-prompt {
+    color: var(--form-text);
+    font-family: var(--form-font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.student-form-page .field-help {
+    color: var(--form-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.student-form-page .field-help svg {
+    color: var(--form-muted);
+    width: 16px;
+    height: 16px;
+}
+
+.student-form-page .mood-prompt {
+    margin: 0;
+}
+
+.student-form-page .mood-help {
+    margin: 4px 0 12px;
+    color: var(--form-muted);
+    font-size: 13.5px;
+}
+
+.student-form-page #moodSelect {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .student-form-page .mood-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    border-radius: 9999px;
-    min-height: 40px;
-    padding: 8px 16px;
+    gap: 8px;
+    border-radius: var(--form-radius-control);
+    min-height: 44px;
+    padding: 8px 14px;
     border: 1px solid var(--form-divider);
     background: var(--form-surface);
     color: var(--form-text);
-    font: 500 13.5px/1.4 'Nunito', sans-serif;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-    transition: all .18s cubic-bezier(0.16, 1, 0.3, 1);
+    font: 600 13.5px/1.35 var(--form-font-sans);
+    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.03);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms var(--form-ease);
     cursor: pointer;
     user-select: none;
 }
+
 .student-form-page .mood-emoji {
     font-size: 16px;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform .18s ease;
+    transition: transform 160ms ease;
 }
+
 .student-form-page .mood-btn:hover {
     background: var(--form-mint);
     border-color: var(--form-primary);
     color: var(--form-primary);
     transform: translateY(-1px);
-    box-shadow: 0 2px 5px rgba(1, 127, 54, 0.08);
+    box-shadow: 0 3px 8px -2px rgba(27, 77, 48, 0.12);
 }
-.student-form-page .mood-btn:hover .mood-emoji {
-    transform: scale(1.15);
-}
+
 .student-form-page .mood-btn.active {
     background: var(--form-mint);
     border-color: var(--form-primary);
-    color: var(--form-primary);
-    font-weight: 600;
-    box-shadow: 0 0 0 1.5px var(--form-primary) inset;
+    color: var(--form-primary-hover);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--form-primary);
     transform: translateY(0);
 }
-.student-form-page .mood-btn.active .mood-emoji {
-    transform: scale(1.15);
-}
+
 .student-form-page .role-btn {
-    min-height: 44px;
-    padding: 10px 14px;
+    min-height: 48px;
+    padding: 12px 16px;
     border: 1px solid var(--form-border);
+    border-radius: var(--form-radius-control);
     background: var(--form-surface);
-    color: var(--form-muted);
-    font: 500 14px/1.5 'Nunito', sans-serif;
-    box-shadow: none;
-    transition: background-color .15s, border-color .15s;
+    color: var(--form-text-secondary);
+    font: 600 14px/1.45 var(--form-font-sans);
+    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.03);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
-.student-form-page .role-btn:hover { background: var(--form-mint); border-color: var(--form-primary); }
-.student-form-page .role-btn.active { background: var(--form-mint); border-color: var(--form-primary); color: var(--form-primary); font-weight: 600; }
-.student-form-page .role-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.student-form-page .role-btn { justify-content: center; text-align: left; }
-.student-form-page .role-btn svg { flex-shrink: 0; }
-.student-form-page .confidentiality-option { display: block; padding: 16px; border: 1px solid var(--form-divider); border-radius: 12px; background: var(--form-mint); }
-.student-form-page .confidentiality-copy { display: block; min-width: 0; }
-.student-form-page .confidentiality-title { display: block; color: var(--form-primary); font-size: 16px; font-weight: 600; line-height: 1.5; }
-.student-form-page .confidentiality-help { display: block; margin-top: 4px; color: var(--form-muted); font-size: 14px; line-height: 1.65; }
-.student-form-page .submit-btn { position: relative; min-height: 52px; height: auto; padding: 14px 20px; border-radius: 12px; background: linear-gradient(160deg, #16A34A 0%, #0F8A3A 55%, #0A7530 100%); color: #FFFFFF; box-shadow: none; transition: background-color .15s; }
-.student-form-page .submit-btn:hover { background: var(--form-primary-hover); transform: none; box-shadow: none; }
-.student-form-page .submit-btn:disabled { opacity: .65; cursor: wait; }
-.student-form-page #btnText { font: 600 16px/1.5 'Nunito', sans-serif; letter-spacing: 0; }
-.student-form-page #btnIcon { color: #FFFFFF; transform: none; }
-.student-form-page #saveDraftBtn { min-height: 44px; margin-top: -12px; color: var(--form-primary); font-size: 14px; border-radius: 8px; }
-.student-form-page #saveDraftBtn:hover { background: var(--form-mint); }
-.student-form-page #evidence_file { padding: 10px; font-size: 14px; }
-.student-form-page #evidence_file::file-selector-button { min-height: 44px; margin-right: 12px; padding: 8px 12px; border: 0; border-radius: 8px; background: var(--form-mint); color: var(--form-primary); font: 600 13px/1.5 'Nunito', sans-serif; cursor: pointer; }
 
-/* student-meet-card styles managed in partial */
+.student-form-page .role-btn:hover {
+    background: var(--form-surface-soft);
+    border-color: var(--form-primary);
+    color: var(--form-primary);
+}
 
+.student-form-page .role-btn.active {
+    background: var(--form-mint);
+    border-color: var(--form-primary);
+    color: var(--form-primary-hover);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--form-primary);
+}
+
+.student-form-page .role-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.student-form-page .role-btn {
+    justify-content: center;
+    text-align: left;
+}
+
+.student-form-page .role-btn svg {
+    flex-shrink: 0;
+}
+
+/* Confidentiality callout */
+.student-form-page .confidentiality-option {
+    display: block;
+    padding: 16px 20px;
+    border: 1px solid var(--form-divider);
+    border-radius: var(--form-radius-card);
+    background: var(--form-surface-soft);
+}
+
+.student-form-page .confidentiality-copy {
+    display: block;
+    min-width: 0;
+}
+
+.student-form-page .confidentiality-title {
+    display: block;
+    color: var(--form-primary);
+    font-family: var(--form-font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.student-form-page .confidentiality-help {
+    display: block;
+    margin-top: 5px;
+    color: var(--form-text-secondary);
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+/* Primary sanctuary submit button */
+.student-form-page .submit-btn {
+    position: relative;
+    min-height: 52px;
+    height: auto;
+    padding: 13px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--form-radius-control);
+    background: var(--form-primary);
+    color: #FFFEFC;
+    box-shadow: 0 2px 6px -1px rgba(18, 54, 33, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: background-color 160ms ease, box-shadow 180ms ease, transform 160ms var(--form-ease);
+}
+
+.student-form-page .submit-btn:hover:not(:disabled) {
+    background: var(--form-primary-hover);
+    box-shadow: 0 6px 16px -4px rgba(18, 54, 33, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transform: translateY(-1px);
+}
+
+.student-form-page .submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.student-form-page .submit-btn:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.student-form-page #btnText {
+    font: 700 15px/1.4 var(--form-font-sans);
+    letter-spacing: 0.005em;
+}
+
+.student-form-page #btnIcon {
+    color: var(--form-gold-soft);
+    transform: none;
+}
+
+.student-form-page #saveDraftBtn {
+    min-height: 46px;
+    margin-top: 0;
+    color: var(--form-primary);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--form-radius-control);
+}
+
+.student-form-page #saveDraftBtn:hover {
+    background: var(--form-mint);
+}
+
+.student-form-page #evidence_file {
+    padding: 10px;
+    font-size: 14px;
+}
+
+.student-form-page #evidence_file::file-selector-button {
+    min-height: 44px;
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--form-radius-control);
+    background: var(--form-mint);
+    color: var(--form-primary);
+    font: 600 13px/1.4 var(--form-font-sans);
+    cursor: pointer;
+}
+
+/* Warm antique-gold keyboard focus ring */
 .student-form-page a:focus-visible,
 .student-form-page button:focus-visible,
-.student-form-page input[type="checkbox"]:focus-visible { outline: 2px solid var(--form-primary); outline-offset: 3px; }
+.student-form-page summary:focus-visible,
+.student-form-page input[type="checkbox"]:focus-visible,
+.student-form-page input[type="radio"]:focus-visible {
+    outline: 2px solid var(--form-gold);
+    outline-offset: 2px;
+    box-shadow: var(--form-focus-ring);
+}
 
-.student-form-page > .fixed.bottom-6 { width: max-content; max-width: calc(100% - 32px); overflow-wrap: anywhere; }
-.student-form-page > .fixed.bottom-6 svg { flex-shrink: 0; }
+.student-form-page > .fixed.bottom-6 {
+    width: max-content;
+    max-width: calc(100% - 32px);
+    overflow-wrap: anywhere;
+}
+
+.student-form-page > .fixed.bottom-6 svg {
+    flex-shrink: 0;
+}
+
 @media (max-width: 1023px) {
-
-    .student-form-page .student-form-content { max-width: 760px; padding: 24px; }
-    .student-form-page .student-form-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .student-form-page .student-form-nav .back-link { grid-column: auto; justify-self: stretch; margin-right: 0; }
-    .student-form-page .student-form-nav .student-desktop-signout { display: none; }
+    .student-form-page .student-form-content {
+        max-width: 780px;
+        padding: 24px;
+    }
+    .student-form-page .student-form-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .student-form-page .student-form-nav .back-link {
+        grid-column: auto;
+        justify-self: stretch;
+        margin-right: 0;
+    }
+    .student-form-page .student-form-nav .student-desktop-signout {
+        display: none;
+    }
 }
-.mood-toggle, .mood-done { display: none; }
-.mood-panel[hidden] { display: none; }
+
+.mood-toggle, .mood-done {
+    display: none;
+}
+
+.mood-panel[hidden] {
+    display: none;
+}
+
 @media (max-width: 599px) {
-
-    .mood-toggle svg { flex-shrink: 0; transition: transform 160ms ease-in-out; }
-    .mood-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-
-    .student-form-page .mood-picker .mood-btn { min-height: 44px; padding-inline: 8px; }
-
-    .mood-toggle:focus-visible, .mood-done:focus-visible { outline: 2px solid var(--form-primary); outline-offset: 3px; }
+    .mood-toggle svg {
+        flex-shrink: 0;
+        transition: transform 200ms var(--form-ease);
+    }
+    .mood-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+    .student-form-page .mood-picker .mood-btn {
+        min-height: 44px;
+        padding-inline: 10px;
+    }
+    .mood-toggle:focus-visible,
+    .mood-done:focus-visible {
+        outline: 2px solid var(--form-gold);
+        outline-offset: 2px;
+        box-shadow: var(--form-focus-ring);
+    }
 }
-@media (prefers-reduced-motion: reduce) {
-    .mood-toggle svg { transition: none; }
-}
+
 @media (max-width: 599px) {
-    .student-form-page .student-form-content { padding: 16px 16px calc(28px + env(safe-area-inset-bottom)); }
-    .student-form-page .student-entry-form { padding: 0; border: 0; border-radius: 0; background: transparent; gap: 24px; }
-    .student-form-page .student-form-nav { margin-bottom: 20px; }
-    .student-section-label { display: none; }
-    .student-page-header { margin-bottom: 20px; }
-    .student-page-header h2 { font-size: 28px; }
-    .student-form-page .textarea-field { min-height: 180px; }
-    .student-form-page #moodSelect { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .student-form-page .role-btn svg { display: none; }
-    .student-form-page .confidentiality-option { padding: 14px 12px; }
-
-    .student-form-page .student-meet-card { max-width: none; }
+    .student-form-page .student-form-content {
+        padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .student-form-page .student-entry-form {
+        padding: 18px;
+        border: 1px solid var(--form-divider);
+        border-radius: var(--form-radius-card);
+        background: var(--form-surface);
+        gap: 20px;
+    }
+    .student-form-page .student-form-nav {
+        margin-bottom: 20px;
+    }
+    .student-section-label {
+        display: none;
+    }
+    .student-page-header {
+        margin-bottom: 20px;
+    }
+    .student-page-header h1,
+    .student-page-header h2 {
+        font-size: 28px;
+    }
+    .student-form-page .textarea-field {
+        min-height: 180px;
+    }
+    .student-form-page #moodSelect {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .student-form-page .role-btn svg {
+        display: none;
+    }
+    .student-form-page .confidentiality-option {
+        padding: 14px 16px;
+    }
+    .student-form-page .student-meet-card {
+        max-width: none;
+    }
 }
+
 @media (max-width: 359px) {
-    .student-form-page .role-options { grid-template-columns: minmax(0, 1fr); }
+    .student-form-page .role-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    .student-form-page #breathDot { transform: none !important; }
+    .mood-toggle svg {
+        transition: none;
+    }
+    .student-form-page #breathDot {
+        transform: none !important;
+    }
     .student-form-page *,
     .student-form-page *::before,
-    .student-form-page *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .student-form-page *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
-.student-nav-count { border-radius: 999px; padding: 0.15rem 0.5rem; background: #fff1bb; color: #584109; font-weight: 700; font-size: 0.75rem; }
-.student-report-tracker .student-vent-update { white-space: pre-wrap; overflow-wrap: anywhere; }
-.student-mark-read { min-height: 44px; border: 0; background: transparent; color: #235d3a; font: inherit; text-decoration: underline; cursor: pointer; }
+/* Unread notification pill & counselor update typography */
+.student-nav-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 9999px;
+    padding: 0.2rem 0.6rem;
+    background: var(--form-gold-soft);
+    border: 1px solid #E8D093;
+    color: #705008;
+    font-family: var(--form-font-sans);
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.student-report-tracker .student-vent-update {
+    margin: 12px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--form-divider);
+    border-left: 3px solid var(--form-primary);
+    border-radius: var(--form-radius-control);
+    background: var(--form-surface-soft);
+    color: var(--form-text);
+    font-size: 14.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.student-mark-read {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--form-primary);
+    border-radius: 9999px;
+    background: var(--form-mint);
+    color: var(--form-primary);
+    font: 700 13.5px/1.3 var(--form-font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.student-mark-read:hover {
+    background: var(--form-primary);
+    color: #FFFEFC;
+    box-shadow: 0 3px 10px -3px rgba(18, 54, 33, 0.28);
+}

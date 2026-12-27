@@ -1,15 +1,31 @@
-/* Shared sizing follows the available viewport without shrinking readable text. */
+/* Shared Botanical Sanctuary layout, typography, and portal brand foundation. */
 @media (min-width: 769px) { html { scrollbar-gutter: stable; } }
-body:is(.staff-layout, .school-auth-page, .school-student-page, .student-login, .student-registration) { min-height: 100svh; min-height: 100dvh; }
-body:is(.staff-layout, .school-auth-page, .school-student-page, .student-login, .student-registration) :is(input, select, textarea) { min-width: 0; max-width: 100%; box-sizing: border-box; }
-body:is(.staff-layout, .school-auth-page, .school-student-page, .student-login, .student-registration) :is(main, form, fieldset) { min-width: 0; }
-body:is(.staff-layout, .school-auth-page, .school-student-page, .student-login, .student-registration) :is(.overflow-y-auto, .overflow-auto) { min-height: 0; overscroll-behavior: contain; }
+
+body:is(.staff-layout, .school-student-page, .student-login, .student-registration, .admin-otp-page) {
+    min-height: 100svh;
+    min-height: 100dvh;
+}
+body:is(.staff-layout, .school-student-page, .student-login, .student-registration, .admin-otp-page) :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+body:is(.staff-layout, .school-student-page, .student-login, .student-registration, .admin-otp-page) :is(main, form, fieldset) {
+    min-width: 0;
+}
+body:is(.staff-layout, .school-student-page, .student-login, .student-registration, .admin-otp-page) :is(.overflow-y-auto, .overflow-auto) {
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
 body.staff-layout #staffMain > * { min-width: 0; }
 body.staff-layout :is(.staff-page-heading, .staff-page-intro) { flex-wrap: wrap; }
+
 @media (min-width: 769px) {
     body.staff-layout { --staff-sidebar-width: clamp(210px, 16vw, 240px); }
     body.staff-layout #staffMain { padding: clamp(16px, 2vw, 28px); }
 }
+
 @media (min-width: 769px) and (max-height: 800px) {
     body.staff-layout .staff-topbar-inner { min-height: 56px; padding-block: 8px; }
     body.staff-layout .staff-page-intro { gap: 14px; margin-bottom: 16px; }
@@ -17,26 +33,30 @@ body.staff-layout :is(.staff-page-heading, .staff-page-intro) { flex-wrap: wrap;
     body.staff-layout #staffMain.principal-workspace .metric { min-height: 88px; padding-block: 12px; }
     body.staff-layout #staffMain.principal-workspace .analytics-charts > .role-panel { padding: 16px; }
 }
+
+/* Student home responsive spacing */
 body.student-home .student-home-content { margin-top: 0; padding: 88px clamp(16px, 3vw, 32px) 24px; }
 body.student-home .student-home-meeting { margin-bottom: clamp(16px, 3vh, 28px); }
 body.student-home .student-home-intro { margin-bottom: clamp(20px, 4vh, 40px); }
 body.student-home .student-home-intro h1 { font-size: clamp(28px, 3.5vw, 48px); margin-bottom: 12px; }
 body.student-home .student-home-intro > span { margin-bottom: 12px; }
 body.student-home .student-home-actions { gap: clamp(12px, 2vw, 28px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-body.student-home .student-home-actions > .glass-card { padding: clamp(18px, 2.5vw, 32px); min-width: 0; border-radius: 24px; }
+body.student-home .student-home-actions > .glass-card { padding: clamp(18px, 2.5vw, 32px); min-width: 0; border-radius: var(--ss-radius-lg, 22px); }
 body.student-home .student-home-actions > .glass-card > div:first-child:not(.absolute) { width: 48px; height: 48px; margin-bottom: 16px; }
 body.student-home .student-home-actions > .glass-card > p { margin-bottom: 20px; }
 body.student-home .student-home-actions h2 { font-size: clamp(20px, 2vw, 24px); }
 body.student-home .student-home-footer { margin-top: clamp(16px, 3vh, 32px); }
+
 @media (max-width: 600px) {
     body.student-home > nav { padding: 12px 16px; gap: 8px; }
     body.student-home .student-home-actions { grid-template-columns: minmax(0, 1fr); }
-    body.student-home .student-home-actions > .glass-card { padding: 18px; border-radius: 18px; }
+    body.student-home .student-home-actions > .glass-card { padding: 18px; border-radius: var(--ss-radius-md, 16px); }
     body.student-home .student-home-actions > .glass-card > div:first-child:not(.absolute) { width: 40px; height: 40px; margin-bottom: 10px; }
     body.student-home .student-home-actions > .glass-card > p { margin-bottom: 12px; }
     body.student-home .student-home-actions > .glass-card > div:last-child { padding-top: 12px; }
-    body:is(.school-auth-page, .school-student-page, .student-login, .student-registration) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
+    body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
 }
+
 @media (max-height: 800px) {
     body.student-home .student-home-content { padding-top: 80px; padding-bottom: 8px; }
     body.student-home .student-home-meeting, body.student-home .student-home-intro { margin-bottom: 12px; }
@@ -44,84 +64,30 @@ body.student-home .student-home-footer { margin-top: clamp(16px, 3vh, 32px); }
     body.student-home .student-home-actions > .glass-card { padding-block: 20px; }
 }
 
-/* Brighter school branding. Risk and report status colors keep their meaning. */
-.school-auth-page .student-card,
-.school-auth-page .admin-card {
-    background: var(--school-green-hover);
-    border-color: rgba(255, 255, 255, .3);
-    box-shadow: 0 18px 44px -20px rgba(0, 51, 22, .4);
-}
-.school-auth-page .input-dark,
-.school-auth-page .input-admin,
-.school-auth-page .otp-input {
-    background: var(--school-green-input);
-    border-color: rgba(255, 255, 255, .65);
-    color: #FFFFFF;
-}
-.school-auth-page .input-dark:focus,
-.school-auth-page .input-admin:focus,
-.school-auth-page .otp-input:focus {
-    background: var(--school-green-input);
-    border-color: var(--school-cream);
-    box-shadow: 0 0 0 3px rgba(255, 244, 199, .25);
-}
-.school-auth-page input::placeholder { color: #EDF7F0; opacity: 1; }
-.school-auth-page [class~="bg-gold"],
-.school-auth-page [class~="bg-gold"] .text-primary { color: #173E25; }
-.school-auth-page [class~="text-white/30"],
-.school-auth-page [class~="text-white/40"],
-.school-auth-page [class~="text-white/50"],
-.school-auth-page [class~="text-white/60"],
-.school-auth-page [class~="text-white/70"],
-.school-auth-page [class~="text-white/80"],
-.school-auth-page [class~="text-white/90"],
-.school-student-page [class~="text-white/60"],
-.school-student-page [class~="text-white/70"],
-.school-student-page [class~="text-white/80"] { color: #FFFFFF; }
-.school-auth-page [class~="text-gold"],
-.school-auth-page [class~="text-gold-light"],
-.school-auth-page [class~="text-gold/70"],
-.school-auth-page [class~="text-gold/80"],
-.school-auth-page [class~="text-gold/90"],
-.school-student-page [class~="text-gold/90"] { color: var(--school-cream); }
-.school-auth-page [class~="hover:text-gold"]:hover,
-.school-auth-page .group:hover [class~="group-hover:text-gold"] { color: var(--school-cream); }
-.school-auth-page .glow-blob { display: none; }
-.school-auth-page .spotlight { background: none; }
+/* Unified Botanical Sanctuary surface accents (tonal hierarchy preserved across white/* classes) */
 .school-student-page.bg-theme-glow {
-    background-color: var(--school-green);
+    background-color: var(--ss-forest, #1B4D30);
     background-image: none;
 }
 .school-student-page > .pointer-events-none { display: none; }
-.school-staff-page .glass-header { background: var(--school-header-background, var(--school-green)); border-color: #D9AA2E; }
-.school-staff-page .thead-green { background: var(--school-green); }
-.school-staff-page .section-header { color: var(--school-green); border-left-color: var(--school-green); }
-.school-staff-page .stat-card.green-accent { border-left-color: var(--school-green); }
-.school-staff-page .footer-bar { background: var(--school-green); color: #FFFFFF; }
-.school-staff-page .thead-green th { color: #FFFFFF; }
-.school-staff-page .glass-header [class~="text-white/70"],
-.school-staff-page .glass-header [class~="text-white/80"],
-.school-staff-page .glass-header [class~="text-white/90"] { color: #FFFFFF; }
-.school-staff-page .glass-header [class~="text-[#EAB308]"],
-.school-staff-page .glass-header [class~="text-[#F2C300]"],
-.school-staff-page .glass-header [class~="text-[#FACC15]"],
-.school-staff-page .glass-header [class~="text-gold"],
-.school-staff-page .glass-header [class~="text-gold-light"] { color: var(--school-cream); }
+
+.school-staff-page .glass-header {
+    background: var(--school-header-background, var(--ss-forest, #1B4D30));
+    border-color: var(--ss-gold, #C8961E);
+}
+.school-staff-page .thead-green { background: var(--ss-forest, #1B4D30); }
+.school-staff-page .thead-green th { color: #FFFEFC; }
+.school-staff-page .section-header { color: var(--ss-forest, #1B4D30); border-left-color: var(--ss-forest, #1B4D30); }
+.school-staff-page .stat-card.green-accent { border-left-color: var(--ss-forest, #1B4D30); }
+.school-staff-page .footer-bar { background: var(--ss-forest, #1B4D30); color: #FFFEFC; }
 .school-staff-page .glass-header [class~="bg-white/10"],
 .school-staff-page .glass-header a:hover,
-.school-staff-page .glass-header button:hover { background-color: var(--school-green-hover); }
-.school-staff-page #navMenuDropdown { background-color: var(--school-green-hover); }
-.school-staff-page .glass-header [class~="text-white/30"],
-.school-staff-page .glass-header [class~="text-white/40"],
-.school-staff-page .glass-header [class~="text-white/50"] { color: #FFFFFF; }
+.school-staff-page .glass-header button:hover { background-color: var(--ss-forest-deep, #123621); }
+.school-staff-page #navMenuDropdown { background-color: var(--ss-forest-deep, #123621); }
 .school-case-banner,
-.school-profile-banner { background: var(--school-green); }
-.school-case-banner [class~="text-white/70"],
-.school-case-banner [class~="text-white/80"],
-.school-profile-banner [class~="text-white/70"],
-.school-profile-banner [class~="text-white/80"] { color: #FFFFFF; }
+.school-profile-banner { background: var(--ss-forest, #1B4D30); }
 
-/* ── Mobile Typography & Readability Scaling (Student & Staff) ── */
+/* Mobile typography & touch readability floor */
 @media (max-width: 768px) {
     html {
         font-size: 16px !important;
@@ -129,32 +95,45 @@ body.student-home .student-home-footer { margin-top: clamp(16px, 3vh, 32px); }
         text-size-adjust: 100%;
     }
 
-    /* Elevate mobile stat & directory cards readability */
-    .school-staff-page .stat-card span.uppercase {
-        font-size: 0.75rem !important; /* 12px instead of 10px */
-    }
+    .school-staff-page .stat-card span.uppercase,
     .school-staff-page .user-card span.uppercase {
-        font-size: 0.75rem !important; /* 12px instead of 10px */
+        font-size: 0.75rem !important;
     }
     .school-staff-page .user-card span.truncate {
-        font-size: 0.9375rem !important; /* 15px instead of 12px */
+        font-size: 0.9375rem !important;
     }
 
-    /* Form inputs & touch target readability floor */
-    .school-auth-page input,
-    .school-auth-page select,
     .school-staff-page input,
     .school-staff-page select,
     .student-form-page input,
     .student-form-page select,
-    .student-form-page textarea {
-        font-size: 1rem !important; /* 16px prevents iOS Safari zoom & ensures crisp readability */
+    .student-form-page textarea,
+    .student-login input,
+    .student-registration input,
+    .student-registration select,
+    .admin-otp-page input {
+        font-size: 1rem !important;
     }
 }
 
-/* Rounded student typography; staff data stays in the established reading face. */
-body.school-student-page { font-family: 'Nunito', sans-serif; }
-body.school-student-page :is(button, input, select, textarea, .font-sans, .font-heading),
-body.student-registration :is(button, input, select, textarea, .font-sans, .font-heading) { font-family: 'Nunito', sans-serif; }
-body.school-staff-page :is(h1, h2, h3, h4, .font-heading) { font-family: 'Nunito', sans-serif; }
-body.school-staff-page :is(table, input, select, textarea) { font-family: 'Inter', sans-serif; }
+/* Editorial Clinical Craft typography: Fraunces display headings + Plus Jakarta Sans UI/body */
+body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) {
+    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+    font-variant-numeric: tabular-nums;
+}
+
+body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) :is(h1, h2, .font-display) {
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-variation-settings: "SOFT" 50;
+}
+
+body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) :is(button, input, select, textarea, table, .font-sans) {
+    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+}
+
+/* Unified antique-gold focus ring */
+body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ss-gold-bright, #E9C358);
+    outline-offset: 2px;
+    box-shadow: var(--ss-focus-ring, 0 0 0 3px rgba(200, 150, 30, 0.35));
+}

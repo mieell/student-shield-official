@@ -1,92 +1,591 @@
-/* Accounts uses the original school palette and shared navigation. */
-.staff-layout #staffMain.accounts-workspace { --directory-accent:#0f8a3a; }
-.staff-layout #staffMain.accounts-workspace .accounts-master-detail { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start; }
-.staff-layout #staffMain.accounts-workspace.has-account-selection .accounts-master-detail { grid-template-columns:minmax(0,1fr) 330px; }
-.staff-layout #staffMain.accounts-workspace .directory-panel { border-radius:14px; overflow:hidden; box-shadow:0 6px 22px -16px #173e2540; }
-.staff-layout #staffMain.accounts-workspace .accounts-directory-heading { padding:20px 22px 0; margin-bottom:12px; }
-.staff-layout #staffMain.accounts-workspace .account-role-tabs { display:flex; overflow-x:auto; gap:4px; padding:0 18px; border-bottom:1px solid #dce7df; }
-.staff-layout #staffMain.accounts-workspace .account-role-tabs button { flex-shrink:0; position:relative; background:transparent; border:0; border-radius:0; color:#526259; min-height:48px; padding:10px 12px; font-size:13px; gap:7px; }
-.staff-layout #staffMain.accounts-workspace .account-role-tabs button span { background:#eef3ef; padding:1px 6px; border-radius:5px; font-size:11px; font-variant-numeric:tabular-nums; }
-.staff-layout #staffMain.accounts-workspace .account-role-tabs button[aria-pressed="true"] { color:#075c28; }
-.staff-layout #staffMain.accounts-workspace .account-role-tabs button[aria-pressed="true"]::after { content:''; position:absolute; bottom:0; left:12px; right:12px; height:3px; background:#d9aa2e; border-radius:3px 3px 0 0; }
-.staff-layout #staffMain.accounts-workspace .accounts-search-line { display:flex; align-items:end; padding:16px 22px; gap:12px; background:#fbfdfb; }
-.staff-layout #staffMain.accounts-workspace .accounts-search-line > label { flex:1; max-width:480px; min-width:0; }
-.staff-layout #staffMain.accounts-workspace .accounts-search-line input { min-height:42px; font-size:13px; background:white; }
-.staff-layout #staffMain.accounts-workspace .account-filter-panel { flex-shrink:0; background:white; margin-left:auto; }
-.staff-layout #staffMain.accounts-workspace .account-filter-panel > summary { min-height:42px; gap:10px; }
-.staff-layout #staffMain.accounts-workspace .account-filter-panel:not([open]) > :not(summary) { display:none; }
-.staff-layout #staffMain.accounts-workspace .account-filter-panel > .account-toolbar { width:260px; max-width:calc(100vw - 48px); }
-.staff-layout #staffMain.accounts-workspace .account-list { margin:0; }
-.staff-layout #staffMain.accounts-workspace :is(.account-column-headings,.account-row) { display:grid; grid-template-columns:minmax(150px,1.7fr) minmax(90px,1fr) minmax(105px,1fr) 140px; align-items:center; column-gap:14px; }
-.staff-layout #staffMain.accounts-workspace .directory-actions { overflow-wrap:normal; }
-.staff-layout #staffMain.accounts-workspace .directory-actions summary { white-space:nowrap; }
-.staff-layout #staffMain.accounts-workspace:not(.directory-enhanced) .directory-actions:has(details[open]) { grid-column:1 / -1; grid-row:auto; width:100%; }
-.staff-layout #staffMain.accounts-workspace .account-column-headings { padding:12px 22px; font-size:12px; font-weight:600; background:#edf5ef; color:#365940; border-bottom:1px solid #dce7df; }
-.staff-layout #staffMain.accounts-workspace .account-row { padding:14px 22px; margin:0; min-height:76px; border-bottom:1px solid #e5ece7; transition:background .15s; }
-.staff-layout #staffMain.accounts-workspace .account-row:hover { background:#f6faf7; }
-.staff-layout #staffMain.accounts-workspace .account-row.is-selected { background:#eaf4ed; box-shadow:inset 0 1px #c9dfcf,inset 0 -1px #c9dfcf; }
-.staff-layout #staffMain.accounts-workspace .directory-identity { min-width:0; gap:10px; }
-.staff-layout #staffMain.accounts-workspace .directory-identity > div { min-width:0; }
-.staff-layout #staffMain.accounts-workspace .directory-identity strong { font-size:14px; margin:0 0 3px; line-height:1.4; overflow-wrap:anywhere; }
-.staff-layout #staffMain.accounts-workspace .directory-identity p { margin:0; font-size:12px; color:#61756b; }
-.staff-layout #staffMain.accounts-workspace .directory-avatar { width:36px; height:36px; border-radius:50%; font-size:14px; background:#deeee3; color:#0b7533; }
-.staff-layout #staffMain.accounts-workspace .account-row[data-role="2"] .directory-avatar { background:#fff1ca; color:#78590f; }
-.staff-layout #staffMain.accounts-workspace .account-row[data-role="1"] .directory-avatar { background:#e4edf8; color:#244b77; }
-.staff-layout #staffMain.accounts-workspace .directory-status { display:flex; flex-direction:column; align-items:start; gap:4px; }
-.staff-layout #staffMain.accounts-workspace .directory-status small { color:#61756b; font-size:10px; }
-.staff-layout #staffMain.accounts-workspace .directory-status .status-badge { background:transparent; border:0; padding:0; color:#176535; font-size:12px; }
-.staff-layout #staffMain.accounts-workspace .directory-status .status-badge::before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:currentColor; margin-right:6px; }
-.staff-layout #staffMain.accounts-workspace .directory-status .badge-disabled { color:#6b7280; }
-.staff-layout #staffMain.accounts-workspace .account-inspect-button { min-height:36px; padding:6px 9px; font-size:12px; gap:5px; }
-.staff-layout #staffMain.accounts-workspace.directory-enhanced .directory-actions > details { display:none; }
-.staff-layout #staffMain.accounts-workspace .directory-pagination { padding:16px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; font-size:12px; color:#526259; background:#fbfdfb; }
-.staff-layout #staffMain.accounts-workspace .directory-pagination > div { display:flex; gap:8px; }
-.staff-layout #staffMain.accounts-workspace .directory-pagination button { min-height:36px; padding:6px 10px; font-size:12px; }
-.staff-layout #staffMain.accounts-workspace button:disabled { opacity:.45; cursor:default; }
-.staff-layout #staffMain.accounts-workspace .account-inspector { margin:0; padding:22px; position:sticky; top:90px; border-radius:14px; box-shadow:0 6px 22px -16px #173e2540; }
-.staff-layout #staffMain.accounts-workspace .inspector-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:22px; }
-.staff-layout #staffMain.accounts-workspace .inspector-heading h2 { margin:0; font-size:19px; }
-.staff-layout #staffMain.accounts-workspace .inspector-heading button { min-width:36px; min-height:36px; padding:0; font-size:22px; border:0; background:#f0f5f1; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity { display:flex; flex-wrap:wrap; gap:10px; padding-bottom:18px; border-bottom:1px solid #e0e9e3; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-identity { width:100%; margin-bottom:6px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-avatar { width:48px; height:48px; font-size:20px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-identity strong { font-size:18px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-status small { display:none; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent details { border:0; padding:0; background:transparent; margin:20px 0 0; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent summary { cursor:pointer; list-style:none; min-height:36px; padding:0; margin:0 0 14px; font-size:14px; font-weight:700; color:#173e25; background:transparent; border:0; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent summary::after { display:none; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent .basic-profile-fields { grid-template-columns:1fr; gap:10px; }
-.staff-layout #staffMain.accounts-workspace .basic-profile-fields > div { display:flex; justify-content:space-between; gap:16px; }
-.staff-layout #staffMain.accounts-workspace .basic-profile-fields dd { text-align:right; font-size:12px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent p { font-size:11px; line-height:1.6; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-fields { grid-template-columns:1fr; gap:12px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent label { font-size:12px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent :is(input,select) { min-height:40px; padding:8px 10px; font-size:13px; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-access { padding-top:16px; border-top:1px solid #e0e9e3; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent button:not(.password-visibility) { width:100%; }
-.staff-layout #staffMain.accounts-workspace #accountInspectorContent .password-control .password-visibility { width:auto; min-height:32px; padding:4px 9px; }
-.staff-layout #staffMain.accounts-workspace .account-fields .contact-remove { width:auto; align-self:flex-start; min-height:32px; padding:5px 10px; margin-top:2px; font-size:12px; }
-.staff-layout #staffMain.accounts-workspace [data-account-contact] { display:flex; flex-direction:column; gap:6px; min-width:0; }
-.staff-layout #staffMain.accounts-workspace [data-contact-status] { display:inline-block; margin-left:4px; padding:2px 6px; border-radius:4px; color:#76560b; background:#fff4c7; font-size:11px; font-weight:600; }
-@media(max-width:1250px) {
- .staff-layout #staffMain.accounts-workspace.has-account-selection .accounts-master-detail { grid-template-columns:minmax(0,1fr); }
- .staff-layout #staffMain.accounts-workspace .account-inspector { position:static; grid-row:1; }
- .staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+/* Manage Accounts: unclipped filter popover, aligned search controls, widened 370px sticky inspector. */
+body.staff-layout #staffMain.accounts-workspace {
+    --directory-accent: var(--ss-forest, #1B4D30);
+    --directory-surface: var(--ss-surface, #FFFEFC);
+    --directory-soft: var(--ss-surface-soft, #F1F4EF);
+    --directory-border: var(--ss-border, #DCE4DE);
+    --directory-border-strong: var(--ss-border-strong, #C2D0C6);
+    --directory-ink: var(--ss-ink, #17231C);
+    --directory-ink-secondary: var(--ss-ink-secondary, #43544A);
+    --directory-ink-muted: var(--ss-ink-muted, #5A6D62);
 }
-@media(max-width:650px) {
- .staff-layout #staffMain.accounts-workspace .accounts-search-line { padding:14px; gap:10px; flex-wrap:wrap; }
- .staff-layout #staffMain.accounts-workspace .accounts-search-line > label { flex:1 1 100%; min-width:0; }
- .staff-layout #staffMain.accounts-workspace .account-column-headings { display:none; }
- .staff-layout #staffMain.accounts-workspace .account-row { grid-template-columns:minmax(0,1fr) auto; padding:16px 14px; gap:10px; }
- .staff-layout #staffMain.accounts-workspace .directory-identity { grid-column:1; }
- .staff-layout #staffMain.accounts-workspace .directory-actions { grid-column:2; grid-row:1 / 3; }
- .staff-layout #staffMain.accounts-workspace .directory-role { grid-column:1; padding-left:46px; }
- .staff-layout #staffMain.accounts-workspace .directory-status { grid-column:1; padding-left:46px; flex-direction:row; align-items:center; flex-wrap:wrap; }
- .staff-layout #staffMain.accounts-workspace .account-inspector { padding:18px; }
- .staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-fields { grid-template-columns:1fr; }
- .staff-layout #staffMain.accounts-workspace .account-role-tabs { padding:6px 10px; flex-wrap:wrap; overflow-x:visible; gap:4px; }
- .staff-layout #staffMain.accounts-workspace .account-role-tabs button { min-height:40px; padding:8px 10px; font-size:12.5px; }
- .staff-layout #staffMain.accounts-workspace .directory-pagination { padding:14px; }
- .staff-layout #staffMain.accounts-workspace .account-filter-panel > .account-toolbar { position:absolute; }
+
+body.staff-layout #staffMain.accounts-workspace > header {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--directory-border);
 }
-@media(pointer:coarse) { .staff-layout #staffMain.accounts-workspace :is(.account-inspect-button,.directory-pagination button) { min-height:44px; } }
+
+body.staff-layout #staffMain.accounts-workspace .workspace-symbol {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--ss-forest-soft, #E9F2EC);
+    border: 1px solid #C8DDD0;
+    color: var(--directory-accent);
+}
+
+body.staff-layout #staffMain.accounts-workspace .accounts-master-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+body.staff-layout #staffMain.accounts-workspace.has-account-selection .accounts-master-detail {
+    grid-template-columns: minmax(0, 1fr) 370px;
+}
+
+/* Keep overflow: visible so the floating Filters popover is NEVER clipped; put scroll on .account-list. */
+body.staff-layout #staffMain.accounts-workspace .directory-panel {
+    padding: 0;
+    margin-top: 0;
+    overflow: visible;
+    background: var(--directory-surface);
+    border: 1px solid var(--directory-border);
+    border-radius: var(--ss-radius-md, 16px);
+    box-shadow: var(--ss-shadow-md, 0 2px 4px -2px rgba(23, 35, 28, 0.05), 0 12px 28px -16px rgba(23, 35, 28, 0.1));
+}
+
+body.staff-layout #staffMain.accounts-workspace .accounts-directory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 22px 0;
+    margin-bottom: 12px;
+}
+body.staff-layout #staffMain.accounts-workspace .accounts-directory-heading h2 {
+    margin: 0;
+    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--directory-ink);
+}
+body.staff-layout #staffMain.accounts-workspace #accountResultCount {
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 4px 10px;
+    background: var(--ss-forest-soft, #E9F2EC);
+    color: var(--directory-accent);
+    border: 1px solid #C8DDD0;
+    border-radius: 999px;
+}
+
+/* Role tabs with antique-gold active underline. */
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs button {
+    flex-shrink: 0;
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--directory-ink-muted);
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    gap: 7px;
+}
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs button:hover {
+    color: var(--directory-ink);
+    background: transparent;
+}
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs button span {
+    background: var(--directory-soft);
+    color: var(--directory-ink-secondary);
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs button[aria-pressed="true"] {
+    color: var(--directory-accent);
+    font-weight: 700;
+}
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs button[aria-pressed="true"] span {
+    background: var(--ss-forest-soft, #E9F2EC);
+    color: var(--directory-accent);
+}
+body.staff-layout #staffMain.accounts-workspace .account-role-tabs button[aria-pressed="true"]::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    right: 10px;
+    height: 3px;
+    background: var(--ss-gold, #C8961E);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Aligned search input & Filters trigger height/baseline. */
+body.staff-layout #staffMain.accounts-workspace .accounts-search-line {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 16px 22px;
+    gap: 12px;
+    background: var(--directory-surface);
+    border-bottom: 1px solid var(--directory-border);
+    position: relative;
+    z-index: 20;
+}
+body.staff-layout #staffMain.accounts-workspace .accounts-search-line > label {
+    flex: 1 1 280px;
+    max-width: 520px;
+    min-width: 0;
+    margin: 0;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--directory-ink-secondary);
+}
+body.staff-layout #staffMain.accounts-workspace .accounts-search-line input {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+    background: var(--directory-surface);
+    border: 1px solid var(--directory-border-strong);
+    border-radius: var(--ss-radius-sm, 10px);
+}
+body.staff-layout #staffMain.accounts-workspace .account-filter-panel {
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible;
+    background: var(--directory-surface);
+    border: 1px solid var(--directory-border-strong);
+    border-radius: var(--ss-radius-sm, 10px);
+    margin: 0 0 0 auto;
+    z-index: 25;
+}
+body.staff-layout #staffMain.accounts-workspace .account-filter-panel > summary {
+    height: 42px;
+    min-height: 42px;
+    padding: 0 14px;
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--directory-ink);
+    gap: 10px;
+    border-radius: calc(var(--ss-radius-sm, 10px) - 1px);
+    background: var(--directory-surface);
+    white-space: nowrap;
+}
+body.staff-layout #staffMain.accounts-workspace .account-filter-panel > summary:hover {
+    background: var(--directory-soft);
+}
+body.staff-layout #staffMain.accounts-workspace .account-filter-panel:not([open]) > :not(summary) { display: none; }
+body.staff-layout #staffMain.accounts-workspace .account-filter-panel > .account-toolbar {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 280px;
+    max-width: calc(100vw - 40px);
+    z-index: 35;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px;
+    background: var(--directory-surface);
+    border: 1px solid var(--directory-border-strong);
+    border-radius: var(--ss-radius-md, 16px);
+    box-shadow: 0 12px 32px -12px rgba(10, 34, 20, 0.2), 0 2px 6px rgba(10, 34, 20, 0.06);
+}
+
+/* Scrollable directory list inside unclipped .directory-panel. */
+body.staff-layout #staffMain.accounts-workspace .account-list {
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+body.staff-layout #staffMain.accounts-workspace :is(.account-column-headings, .account-row) {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.75fr) minmax(95px, 0.95fr) minmax(115px, 1.05fr) 128px;
+    align-items: center;
+    column-gap: 14px;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-actions {
+    overflow-wrap: normal;
+    justify-self: end;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-actions summary { white-space: nowrap; }
+body.staff-layout #staffMain.accounts-workspace:not(.directory-enhanced) .directory-actions:has(details[open]) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+}
+body.staff-layout #staffMain.accounts-workspace .account-column-headings {
+    padding: 11px 22px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--directory-soft);
+    color: var(--directory-ink-secondary);
+    border-bottom: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace .account-column-headings span:last-child {
+    text-align: right;
+}
+body.staff-layout #staffMain.accounts-workspace .account-row {
+    padding: 14px 22px;
+    margin: 0;
+    min-height: 74px;
+    border-bottom: 1px solid var(--directory-border);
+    transition: background-color .15s ease;
+}
+body.staff-layout #staffMain.accounts-workspace .account-row:last-of-type { border-bottom: 0; }
+body.staff-layout #staffMain.accounts-workspace .account-row:hover { background: #F8FAF7; }
+body.staff-layout #staffMain.accounts-workspace .account-row.is-selected {
+    background: var(--ss-forest-soft, #E9F2EC);
+    box-shadow: inset 3px 0 0 var(--directory-accent);
+}
+
+body.staff-layout #staffMain.accounts-workspace .directory-identity {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-identity > div { min-width: 0; }
+body.staff-layout #staffMain.accounts-workspace .directory-identity strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 0 0 2px;
+    line-height: 1.35;
+    color: var(--directory-ink);
+    overflow-wrap: anywhere;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-identity p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--directory-ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: var(--ss-forest-soft, #E9F2EC);
+    color: var(--directory-accent);
+    border: 2px solid var(--directory-surface);
+    box-shadow: 0 1px 4px rgba(23, 35, 28, 0.1);
+}
+body.staff-layout #staffMain.accounts-workspace .account-row[data-role="2"] .directory-avatar {
+    background: var(--ss-gold-tint, #FDF6E2);
+    color: #7A5406;
+}
+body.staff-layout #staffMain.accounts-workspace .account-row[data-role="1"] .directory-avatar {
+    background: #EBF2FC;
+    color: #1E4B85;
+}
+body.staff-layout #staffMain.accounts-workspace .account-row[data-role="3"] .directory-avatar {
+    background: #F6F0FA;
+    color: #5C3A7C;
+}
+
+body.staff-layout #staffMain.accounts-workspace .directory-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-status small {
+    color: var(--directory-ink-muted);
+    font-size: 11.5px;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-status .status-badge {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--directory-accent);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-status .status-badge::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    margin-right: 6px;
+}
+body.staff-layout #staffMain.accounts-workspace .directory-status .badge-disabled {
+    color: #8A403C;
+}
+
+body.staff-layout #staffMain.accounts-workspace .account-inspect-button {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    gap: 6px;
+    border-radius: var(--ss-radius-sm, 10px);
+}
+body.staff-layout #staffMain.accounts-workspace.directory-enhanced .directory-actions > details { display: none; }
+
+body.staff-layout #staffMain.accounts-workspace .directory-pagination {
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--directory-ink-secondary);
+    background: var(--directory-soft);
+    border-top: 1px solid var(--directory-border);
+    border-radius: 0 0 var(--ss-radius-md, 16px) var(--ss-radius-md, 16px);
+}
+body.staff-layout #staffMain.accounts-workspace .directory-pagination > div { display: flex; gap: 8px; }
+body.staff-layout #staffMain.accounts-workspace .directory-pagination button {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+body.staff-layout #staffMain.accounts-workspace button:disabled { opacity: .45; cursor: default; }
+
+/* Widened 370px Sticky Inspector Panel with Crisp Section Dividers. */
+body.staff-layout #staffMain.accounts-workspace .account-inspector {
+    margin: 0;
+    padding: 24px;
+    position: sticky;
+    top: 86px;
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--directory-surface);
+    border: 1px solid var(--directory-border);
+    border-radius: var(--ss-radius-md, 16px);
+    box-shadow: var(--ss-shadow-md, 0 4px 12px -4px rgba(23, 35, 28, 0.08), 0 18px 36px -18px rgba(23, 35, 28, 0.14));
+}
+body.staff-layout #staffMain.accounts-workspace .inspector-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace .inspector-heading h2 {
+    margin: 0;
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--directory-ink);
+}
+body.staff-layout #staffMain.accounts-workspace .inspector-heading button {
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 20px;
+    border: 1px solid var(--directory-border);
+    border-radius: 999px;
+    background: var(--directory-soft);
+    color: var(--directory-ink-secondary);
+}
+body.staff-layout #staffMain.accounts-workspace .inspector-heading button:hover {
+    background: var(--ss-forest-soft, #E9F2EC);
+    color: var(--directory-accent);
+    border-color: var(--directory-border-strong);
+}
+
+body.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-identity { width: 100%; margin-bottom: 4px; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-avatar { width: 48px; height: 48px; font-size: 20px; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-identity strong { font-size: 17px; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorIdentity .directory-status small { display: none; }
+
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent details {
+    border: 0;
+    padding: 18px 0 0;
+    background: transparent;
+    margin: 18px 0 0;
+    border-top: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent details:first-child {
+    margin-top: 16px;
+    padding-top: 0;
+    border-top: 0;
+}
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent summary {
+    cursor: pointer;
+    list-style: none;
+    min-height: 34px;
+    padding: 0;
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--directory-ink);
+    background: transparent;
+    border: 0;
+}
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent summary::after { display: none; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .basic-profile-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 14px;
+    margin: 0 0 10px;
+    background: var(--directory-soft);
+    border: 1px solid var(--directory-border);
+    border-radius: var(--ss-radius-sm, 10px);
+}
+body.staff-layout #staffMain.accounts-workspace .basic-profile-fields > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace .basic-profile-fields > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+body.staff-layout #staffMain.accounts-workspace .basic-profile-fields dt { font-size: 12px; color: var(--directory-ink-muted); }
+body.staff-layout #staffMain.accounts-workspace .basic-profile-fields dd { margin: 0; text-align: right; font-size: 12.5px; font-weight: 600; color: var(--directory-ink); }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent p { font-size: 12px; line-height: 1.55; color: var(--directory-ink-muted); }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-fields { grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent label { font-size: 12.5px; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent :is(input, select) { min-height: 40px; padding: 8px 11px; font-size: 13px; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-unlock,
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-access {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--directory-border);
+}
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent button:not(.password-visibility) { width: 100%; }
+body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .password-control .password-visibility { width: auto; min-height: 32px; padding: 4px 9px; }
+body.staff-layout #staffMain.accounts-workspace .account-fields .contact-remove {
+    width: auto;
+    align-self: flex-start;
+    min-height: 32px;
+    padding: 5px 10px;
+    margin-top: 2px;
+    font-size: 12px;
+}
+body.staff-layout #staffMain.accounts-workspace [data-account-contact] { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+body.staff-layout #staffMain.accounts-workspace [data-contact-status] {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: #7A5406;
+    background: var(--ss-gold-tint, #FDF6E2);
+    border: 1px solid #E8D5A3;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 1280px) {
+    body.staff-layout #staffMain.accounts-workspace.has-account-selection .accounts-master-detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.staff-layout #staffMain.accounts-workspace .account-inspector {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        grid-row: 1;
+    }
+    body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Cleanly unified 700px responsive breakpoint matching staff-refinement & role-workspaces. */
+@media (max-width: 700px) {
+    body.staff-layout #staffMain.accounts-workspace .accounts-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+    body.staff-layout #staffMain.accounts-workspace .accounts-heading button { width: 100%; }
+    body.staff-layout #staffMain.accounts-workspace .accounts-directory-heading { padding: 18px 16px 0; }
+    body.staff-layout #staffMain.accounts-workspace .accounts-search-line {
+        padding: 14px 16px;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+    body.staff-layout #staffMain.accounts-workspace .accounts-search-line > label {
+        flex: 1 1 100%;
+        max-width: none;
+        min-width: 0;
+    }
+    body.staff-layout #staffMain.accounts-workspace .account-filter-panel {
+        width: 100%;
+        margin-left: 0;
+    }
+    body.staff-layout #staffMain.accounts-workspace .account-filter-panel > .account-toolbar {
+        position: static;
+        width: auto;
+        max-width: none;
+        border: 0;
+        border-top: 1px solid var(--directory-border);
+        border-radius: 0 0 var(--ss-radius-sm, 10px) var(--ss-radius-sm, 10px);
+        box-shadow: none;
+    }
+    body.staff-layout #staffMain.accounts-workspace .account-column-headings { display: none; }
+    body.staff-layout #staffMain.accounts-workspace .account-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 16px;
+        gap: 8px 12px;
+    }
+    body.staff-layout #staffMain.accounts-workspace .directory-identity { grid-column: 1; }
+    body.staff-layout #staffMain.accounts-workspace .directory-identity strong { font-size: 14px; }
+    body.staff-layout #staffMain.accounts-workspace .directory-actions { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    body.staff-layout #staffMain.accounts-workspace .directory-role { grid-column: 1; padding-left: 52px; }
+    body.staff-layout #staffMain.accounts-workspace .directory-status {
+        grid-column: 1;
+        padding-left: 52px;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+    body.staff-layout #staffMain.accounts-workspace .account-inspector { padding: 18px; }
+    body.staff-layout #staffMain.accounts-workspace #accountInspectorContent .account-fields { grid-template-columns: 1fr; }
+    body.staff-layout #staffMain.accounts-workspace .account-role-tabs {
+        padding: 6px 12px;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 4px;
+    }
+    body.staff-layout #staffMain.accounts-workspace .account-role-tabs button {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+    }
+    body.staff-layout #staffMain.accounts-workspace .directory-pagination { padding: 14px 16px; }
+}
+
+@media (pointer: coarse) {
+    body.staff-layout #staffMain.accounts-workspace :is(.account-inspect-button, .directory-pagination button) {
+        min-height: 44px;
+    }
+}

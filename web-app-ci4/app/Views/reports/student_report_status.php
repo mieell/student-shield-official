@@ -13,7 +13,12 @@ $reportStatuses = [
         <p>Your latest 50 submissions. Refresh this page to check for updates.</p>
         <a href="<?= base_url('report/bullying') ?>?view=reports">Refresh report status</a>
         <?php if (!$studentReports): ?>
-            <p>You have not submitted any reports yet.</p>
+            <div class="student-tracker-empty">
+                <div class="student-tracker-empty-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h5"/></svg>
+                </div>
+                <p>You have not submitted any reports yet.</p>
+            </div>
         <?php else: ?>
             <ul>
                 <?php foreach ($studentReports as $report): ?>

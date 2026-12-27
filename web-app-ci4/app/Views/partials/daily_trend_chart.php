@@ -27,9 +27,16 @@ sort($ticks);
             <div class="daily-trend-scale" aria-hidden="true"><span>Events</span><?php for ($i = 4; $i >= 0; $i--): ?><span style="top:<?= (4 - $i) * 25 ?>% "><?= $step * $i ?></span><?php endfor; ?></div>
             <div class="daily-trend-plot">
                 <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <?php for ($i = 0; $i <= 4; $i++): ?><line x1="0" y1="<?= $i * 50 ?>" x2="1000" y2="<?= $i * 50 ?>" stroke="#dce7df" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><?php endfor; ?>
-                    <polygon points="0,200 <?= esc(implode(' ', $points), 'attr') ?> 1000,200" fill="#e6f3e9"/>
-                    <polyline points="<?= esc(implode(' ', $points), 'attr') ?>" fill="none" stroke="#0f8a3a" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                    <defs>
+                        <linearGradient id="ssTrendAreaFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1B4D30" stop-opacity="0.24"/>
+                            <stop offset="65%" stop-color="#1B4D30" stop-opacity="0.07"/>
+                            <stop offset="100%" stop-color="#1B4D30" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <?php for ($i = 0; $i <= 4; $i++): ?><line x1="0" y1="<?= $i * 50 ?>" x2="1000" y2="<?= $i * 50 ?>" stroke="<?= $i === 4 ? '#C7D5CC' : '#E3EAE5' ?>"<?= $i < 4 ? ' stroke-dasharray="3 5"' : '' ?> vector-effect="non-scaling-stroke"/><?php endfor; ?>
+                    <polygon points="0,200 <?= esc(implode(' ', $points), 'attr') ?> 1000,200" fill="url(#ssTrendAreaFill)"/>
+                    <polyline points="<?= esc(implode(' ', $points), 'attr') ?>" fill="none" stroke="#1B4D30" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
                 </svg>
                 <?php $manilaZone = \App\Libraries\ManilaTime::zone(); foreach ($rows as $i => $row): if ($row['total'] > 0 || $i === 0 || $i === count($rows) - 1):
                     $date = (new \DateTimeImmutable($row['label'], $manilaZone))->format('M j, Y');

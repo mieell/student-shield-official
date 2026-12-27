@@ -31,50 +31,62 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
     <title>StudentShield - Safe Space Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <?= view('partials/school_brand') ?>
-        <script>
+    <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { 
-                        sans: ['Nunito', 'sans-serif'],
-                        heading: ['Nunito', 'sans-serif']
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Nunito', 'system-ui', 'sans-serif'],
+                        heading: ['Fraunces', 'Georgia', 'serif'],
+                        display: ['Fraunces', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFFFF', // Anti-glare soft white
-                        black: '#131A15', // Softened black
+                        white: '#FFFEFC',
+                        black: '#17231C',
                         gray: {
-                            50: '#F4F7F5',
-                            100: '#E6EBE8',
-                            200: '#CFD9D4',
-                            300: '#AAB8B1',
-                            400: '#82958B',
-                            500: '#526259',
-                            600: '#4D5D55',
-                            700: '#3D4943',
-                            800: '#2E3833',
-                            900: '#24352B', // Replaces harsh text-gray-900 with deep sage
+                            50: '#F6F5F0',
+                            100: '#F1F4EF',
+                            200: '#DCE4DE',
+                            300: '#C2D0C6',
+                            400: '#8DA094',
+                            500: '#5A6D62',
+                            600: '#43544A',
+                            700: '#314238',
+                            800: '#223128',
+                            900: '#17231C',
                         },
                         red: {
-                            50: '#FDF7F7',
-                            100: '#FAEDED',
-                            200: '#F4D6D6',
-                            400: '#B3261E',
-                            500: '#B3261E', // Muted red for report and error accents
-                            600: '#B3261E',
-                            700: '#A33535',
+                            50: '#FDF3EF',
+                            100: '#FAE6DF',
+                            200: '#EFC9BC',
+                            400: '#A83A28',
+                            500: '#A83A28',
+                            600: '#A83A28',
+                            700: '#8B2D1F',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FCEEA1', dark: '#B5881D' },
-                        calm: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 600: '#16a34a' }
+                        gold: { DEFAULT: '#C8961E', light: '#E5BC54', bright: '#FDF6E2', dark: '#9A7214' },
+                        calm: {
+                            50: '#F2F7F3',
+                            100: '#E2EFE6',
+                            200: '#C5DFCD',
+                            300: '#9BC4A9',
+                            400: '#6BA27F',
+                            500: '#3D7D56',
+                            600: '#27633F',
+                            700: '#1B4D30',
+                            800: '#143B24',
+                            900: '#0E2919',
+                        }
                     }
                 }
             }
         }
     </script>
+    <?= view('partials/ui_polish') ?>
     <link rel="stylesheet" href="<?= base_url('css/student-forms.css?v=' . filemtime(FCPATH . 'css/student-forms.css')) ?>">
     <link rel="stylesheet" href="<?= base_url('css/student-vent.css?v=' . filemtime(FCPATH . 'css/student-vent.css')) ?>">
     <link rel="stylesheet" href="<?= base_url('css/safe-space.css?v=' . filemtime(FCPATH . 'css/safe-space.css')) ?>">
-<?= view('partials/ui_polish') ?>
 </head>
 <body class="student-form-page student-form-page--vent student-workspace-page antialiased min-h-screen">
 
@@ -117,7 +129,8 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
                     <!-- Short heads-up before writing -->
                     <p id="ventCheckinHeadsUp" class="vent-checkin-headsup">
-                        A 16-question check-in is required before you can submit your vent.
+                        <svg class="vent-checkin-headsup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8h.01"/></svg>
+                        <span>A 16-question check-in is required before you can submit your vent.</span>
                     </p>
 
                     <!-- Textarea — grows to fill space -->
@@ -183,6 +196,10 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
                                 </p>
                             </div>
                             <span id="screeningProgress" class="screening-progress" aria-live="polite">0 / 16 answered</span>
+                        </div>
+
+                        <div class="screening-progress-track" aria-hidden="true">
+                            <div id="screeningProgressFill" class="screening-progress-fill"></div>
                         </div>
 
                         <label for="screeningConsent" class="screening-consent-label">
@@ -300,10 +317,10 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
                     <p id="ventStorageNote" class="vent-storage-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Stored securely for counselor review.</p>
                     <!-- Submit -->
                     <button type="submit" id="submitBtn"
-                        class="submit-btn w-full text-white font-bold py-4 px-6 rounded-2xl shadow-[0_8px_20px_-6px_rgba(11,94,46,0.25)] focus:outline-none focus:ring-4 focus:ring-calm-200 flex items-center justify-center gap-3 h-14 lg:h-16 group transition-transform mb-2">
-                        <span id="btnText" class="font-heading text-[18px] lg:text-[20px] tracking-wide">Submit securely</span>
-                        <svg id="btnIcon" class="h-5 w-5 text-gold/80 group-hover:-translate-y-0.5 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
-                        <svg id="btnSpinner" class="animate-spin h-5 w-5 text-white hidden" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        class="submit-btn w-full text-white font-bold py-3.5 px-6 rounded-[10px] flex items-center justify-center gap-3 group transition-all">
+                        <span id="btnText" class="tracking-wide">Submit securely</span>
+                        <svg id="btnIcon" class="h-5 w-5 text-gold-bright group-hover:-translate-y-0.5 transition-transform" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
+                        <svg id="btnSpinner" class="animate-spin h-5 w-5 text-white hidden" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                     </button>
                     </div>
                 </form>
@@ -329,7 +346,6 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
                             </div>
                         </details>
                     </section>
-                    </section>
                 </aside>
                 </div>
                 <?= view('partials/student_form_footer') ?>
@@ -338,24 +354,24 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
     <!-- Optional Follow-up Modal -->
     <div id="ventFollowUpModal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="followUpTitle">
-        <div class="absolute inset-0 bg-black/35 backdrop-blur-sm transition-opacity duration-200" id="followUpBackdrop"></div>
-        <div class="followup-dialog bg-white p-6 sm:p-7 max-w-lg w-full rounded-2xl shadow-2xl relative z-10 border border-[#d8e3db]" id="followUpContent">
+        <div class="absolute inset-0 bg-[#17231C]/45 backdrop-blur-sm transition-opacity duration-200" id="followUpBackdrop"></div>
+        <div class="followup-dialog p-6 sm:p-7 max-w-lg w-full relative z-10" id="followUpContent">
             <div class="flex items-start justify-between gap-3 mb-3">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#8a6500] mb-1">Optional check-in</p>
-                    <h2 id="followUpTitle" class="text-xl sm:text-2xl font-heading font-bold text-[#203d2c] leading-snug">Anything else you'd like to add?</h2>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#9A7214] mb-1">Optional check-in</p>
+                    <h2 id="followUpTitle" class="text-xl sm:text-2xl font-heading font-semibold text-[#17231C] leading-snug">Anything else you'd like to add?</h2>
                 </div>
                 <button type="button" id="followUpCloseBtn" aria-label="Close and continue editing"
-                    class="min-w-[40px] min-h-[40px] rounded-xl text-gray-500 hover:text-gray-800 hover:bg-gray-100 flex items-center justify-center transition-colors shrink-0">
+                    class="min-w-[40px] min-h-[40px] rounded-[10px] text-gray-500 hover:text-gray-900 hover:bg-[#F1F4EF] flex items-center justify-center transition-colors shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            <p class="text-sm text-[#43544A] leading-relaxed mb-4">
                 Optional. Sharing what happened, how long you've felt this way, or whether you'd like a counselor to check in helps your counselor understand your message.
             </p>
 
             <div class="mb-4">
-                <p class="text-xs font-bold text-[#203d2c] mb-2">Quick context (optional)</p>
+                <p class="text-xs font-bold text-[#17231C] mb-2">Quick context (optional)</p>
                 <div class="followup-chips" id="followUpChips" role="group" aria-label="Optional quick context">
                     <button type="button" class="followup-chip" data-followup-chip="Just letting off steam / lighthearted" aria-pressed="false">Just letting off steam / lighthearted</button>
                     <button type="button" class="followup-chip" data-followup-chip="Been feeling this way for days" aria-pressed="false">Been feeling this way for days</button>
@@ -365,28 +381,28 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
             <div class="mb-4">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <label for="followUpText" class="text-xs font-bold text-[#203d2c]">Add a short note (optional)</label>
-                    <span id="followUpCharCount" class="text-xs text-gray-500">0 / 600</span>
+                    <label for="followUpText" class="text-xs font-bold text-[#17231C]">Add a short note (optional)</label>
+                    <span id="followUpCharCount" class="text-xs text-[#5A6D62] tabular-nums">0 / 600</span>
                 </div>
                 <textarea id="followUpText" rows="3" maxlength="600"
                     placeholder="For example: what happened, if it was a joke or exam rant, or how your counselor can support you…"
-                    class="w-full rounded-xl border border-[#a5b7ab] bg-[#f8faf8] px-3.5 py-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-[#235D3A] focus:bg-white focus:ring-2 focus:ring-[#235D3A]/15 resize-none"></textarea>
-                <p id="followUpHint" class="text-xs font-semibold text-[#8a5700] mt-1.5 hidden" role="status">
+                    class="w-full rounded-[10px] border border-[#C2D0C6] bg-[#FCFDFB] px-3.5 py-2.5 text-sm text-[#17231C] leading-relaxed focus:outline-none focus:border-[#1B4D30] focus:bg-[#FFFEFC] focus:ring-2 focus:ring-[#C8961E]/35 resize-none"></textarea>
+                <p id="followUpHint" class="text-xs font-semibold text-[#8A5700] mt-1.5 hidden" role="status">
                     Add a short note or select a quick option above, or choose Submit as is.
                 </p>
             </div>
 
-            <p class="text-xs text-gray-500 mb-5">
+            <p class="text-xs text-[#5A6D62] mb-5">
                 Any note you add is included in your message so it is reviewed together by your counselor.
             </p>
 
             <div class="flex flex-col-reverse sm:flex-row gap-2.5 sm:justify-end">
                 <button type="button" id="followUpAsIsBtn"
-                    class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl border border-[#a5b7ab] bg-white hover:bg-[#f4f7f5] text-[#203d2c] font-bold text-sm transition-colors">
+                    class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-[10px] border border-[#C2D0C6] bg-[#FFFEFC] hover:bg-[#F1F4EF] text-[#17231C] font-bold text-sm transition-colors">
                     Submit as is
                 </button>
                 <button type="button" id="followUpAddBtn"
-                    class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl submit-btn text-white font-bold text-sm shadow-sm">
+                    class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-[10px] submit-btn text-white font-bold text-sm shadow-sm">
                     Add to my message
                 </button>
             </div>
@@ -395,20 +411,20 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
     <!-- Empathy Modal -->
     <div id="empathyModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-black/30 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
-        <div class="bg-white p-8 sm:p-10 max-w-md w-[90%] rounded-2xl text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
-            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-calm-50 to-calm-100 mb-5">
-                <svg class="h-8 w-8 text-calm-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+        <div class="absolute inset-0 bg-[#17231C]/45 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
+        <div class="bg-[#FFFEFC] border border-[#DCE4DE] p-8 sm:p-10 max-w-md w-[90%] rounded-[22px] text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-calm-50 to-calm-100 border border-calm-200 mb-5">
+                <svg class="h-8 w-8 text-calm-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
             </div>
-            <h2 class="text-2xl font-heading font-bold text-gray-900 mb-2">We hear you.</h2>
+            <h2 class="text-2xl font-heading font-semibold text-gray-900 mb-2">We hear you.</h2>
             <p class="text-gray-500 leading-relaxed mb-2 text-sm">
                 You've taken a brave step by sharing what you feel.
             </p>
             <p class="text-gray-600 leading-relaxed mb-6 text-sm">
                 Remember — you don't have to carry this alone.<br>
-                <span class="text-primary font-semibold">Our counseling team has been notified and is ready to support you.</span>
+                <span class="text-calm-700 font-semibold">Our counseling team has been notified and is ready to support you.</span>
             </p>
-            <button id="closeModalBtn" class="w-full submit-btn text-white font-bold py-3.5 px-6 rounded-xl shadow-lg">I understand</button>
+            <button id="closeModalBtn" class="w-full submit-btn text-white font-bold py-3.5 px-6 rounded-[10px] shadow-sm">I understand</button>
         </div>
     </div>
 
@@ -428,6 +444,7 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
         const screeningConsent = document.getElementById('screeningConsent');
         const screeningQuestions = document.getElementById('screeningQuestions');
         const screeningProgress = document.getElementById('screeningProgress');
+        const screeningProgressFill = document.getElementById('screeningProgressFill');
         const screeningError = document.getElementById('screeningError');
         const screeningStep1 = document.getElementById('screeningStep1');
         const screeningStep2 = document.getElementById('screeningStep2');
@@ -483,6 +500,10 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
             const gad7Answered = gad7ItemNames.filter(name => Boolean(form.querySelector(`input[name="${name}"]:checked`))).length;
             const answered = phq9Answered + gad7Answered;
             screeningProgress.textContent = `${answered} / 16 answered`;
+            if (screeningProgressFill) {
+                screeningProgressFill.style.width = `${Math.round((answered / 16) * 100)}%`;
+                screeningProgressFill.classList.toggle('is-complete', answered === 16);
+            }
             if (screeningStep1Count) screeningStep1Count.textContent = `${phq9Answered} / 9`;
             if (screeningStep2Count) screeningStep2Count.textContent = `${gad7Answered} / 7`;
             if (answered === 16) {

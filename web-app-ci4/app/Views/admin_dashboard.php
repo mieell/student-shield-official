@@ -31,35 +31,36 @@ $pageDescriptions = [
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Nunito', 'sans-serif']
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        display: ['Fraunces', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FBFDFB', // Anti-glare soft white
-                        black: '#131A15', // Softened black
+                        white: '#FFFEFC',
+                        black: '#17231C',
                         gray: {
-                            50: '#F4F7F5',
-                            100: '#E6EBE8',
-                            200: '#CFD9D4',
-                            300: '#AAB8B1',
-                            400: '#82958B',
-                            500: '#61756B',
-                            600: '#4D5D55',
-                            700: '#3D4943',
-                            800: '#2E3833',
-                            900: '#212825', // Replaces harsh text-gray-900 with deep sage
+                            50: '#F6F5F0',
+                            100: '#ECEFEA',
+                            200: '#DCE4DE',
+                            300: '#C2D0C6',
+                            400: '#7B8F83',
+                            500: '#5A6D62',
+                            600: '#43544A',
+                            700: '#314238',
+                            800: '#24332A',
+                            900: '#17231C',
                         },
                         red: {
-                            50: '#FDF7F7',
-                            100: '#FAEDED',
-                            200: '#F4D6D6',
-                            500: '#D95A5A', // Less neon, softer warning red
-                            600: '#C24545',
-                            700: '#A33535',
+                            50: '#FDF1F0',
+                            100: '#FCE3E1',
+                            200: '#F1C4C1',
+                            500: '#C4322B',
+                            600: '#B42318',
+                            700: '#9A211B',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FCEEA1', dark: '#B5881D' },
-                        calm: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 600: '#16a34a' }
+                        gold: { DEFAULT: '#C8961E', light: '#E9C358', bright: '#FBF1CF', dark: '#9B7112' },
+                        calm: { 50: '#ECF7F0', 100: '#D6EFE0', 200: '#BFE2CC', 600: '#1B6B3D' }
                     }
                 }
             }
@@ -102,28 +103,26 @@ $pageDescriptions = [
         body {
             /* Keep horizontal clipping from creating a scroll container around the sticky header. */
             overflow-x: clip;
-            background-color: #F4F7F5;
-            background-image: radial-gradient(circle at 25px 25px, rgba(22, 101, 52, 0.02) 2px, transparent 0);
-            background-size: 50px 50px;
+            background-color: var(--ss-canvas, #F6F5F0);
+            background-image: none;
         }
 
         .glass-header {
-            background: linear-gradient(160deg, #2F754A 0%, #235D3A 60%, #19452B 100%);
-            border-bottom: 3px solid #EAB308;
-            box-shadow: 0 4px 20px -2px rgba(7, 88, 38, 0.35);
+            background: linear-gradient(160deg, #164128 0%, #0F2E1C 100%);
+            border-bottom: 3px solid var(--ss-gold, #C8961E);
+            box-shadow: 0 4px 20px -4px rgba(14, 43, 26, 0.35);
         }
 
         .dashboard-card {
-            background: #ffffff;
-            border: 1px solid #e5ebe5;
-            border-radius: 14px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            background: var(--ss-surface, #FFFEFC);
+            border: 1px solid var(--ss-border, #DCE4DE);
+            border-radius: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 1px 3px rgba(18, 54, 33, 0.04), 0 10px 28px -20px rgba(18, 54, 33, 0.16);
         }
 
         .dashboard-card:hover {
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
-            border-color: #cddacd;
+            border-color: var(--ss-border-strong, #C2D0C6);
         }
 
         #reportingRestrictionsButton {
@@ -157,50 +156,30 @@ $pageDescriptions = [
         }
 
         .section-header {
-            background: #ffffff;
-            color: #235D3A;
-            padding: 16px 24px;
-            border-bottom: 1px solid #e5ebe5;
-            border-left: 4px solid #235D3A;
+            background: var(--ss-surface, #FFFEFC);
+            color: var(--ss-ink, #17231C);
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            border-left: 0;
         }
 
         .stat-card {
-            background: #ffffff;
-            border: 1px solid #e5ebe5;
-            border-radius: 12px;
-            padding: 20px 24px;
-            transition: all 0.25s ease;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .stat-card::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #EAB308, transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .stat-card:hover::after {
-            opacity: 1;
+            background: var(--ss-surface, #FFFEFC);
+            border: 1px solid var(--ss-border, #DCE4DE);
+            border-radius: 14px;
+            padding: 18px 20px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            box-shadow: 0 1px 3px rgba(18, 54, 33, 0.04);
         }
 
         .stat-card:hover {
-            border-color: #d4ddd4;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
-            transform: translateY(-2px);
+            border-color: var(--ss-border-strong, #C2D0C6);
+            box-shadow: 0 10px 24px -14px rgba(18, 54, 33, 0.2);
         }
 
-        .stat-card.gold-accent {
-            border-left: 4px solid #EAB308;
-        }
-
+        .stat-card.gold-accent,
         .stat-card.green-accent {
-            border-left: 4px solid #235D3A;
+            border-left-width: 1px;
         }
 
         h1,
@@ -209,7 +188,7 @@ $pageDescriptions = [
         h4,
         h5,
         h6 {
-            font-family: 'Nunito', sans-serif;
+            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
         }
 
         /* Custom Scrollbar */
@@ -286,15 +265,15 @@ $pageDescriptions = [
         }
 
         .thead-green {
-            background: #235D3A;
-            color: white;
+            background: #F1F5F2;
+            color: #2D4A38;
         }
 
         .thead-green th {
-            color: rgba(255, 255, 255, 0.92);
+            color: #2D4A38;
             font-weight: 600;
-            letter-spacing: 0.05em;
-            font-size: 0.7rem;
+            letter-spacing: 0.01em;
+            font-size: 0.75rem;
         }
 
         /* Row highlight animation for new entries */
@@ -611,67 +590,67 @@ $pageDescriptions = [
                 </div>
             </div>
             <?php if (in_array($dashboardPage, ['vents', 'analytics'], true)): ?>
-            <div class="staff-metrics <?= $dashboardPage === 'vents' ? 'staff-metrics-compact' : '' ?> grid grid-cols-2 sm:grid-cols-3 gap-3 w-full md:w-auto">
-                <div class="stat-card green-accent flex items-center gap-3 p-3.5 sm:p-5">
-                    <div class="h-9 w-9 rounded-lg bg-[#235D3A]/10 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24"
+            <div class="staff-metrics <?= $dashboardPage === 'vents' ? 'staff-metrics-compact' : '' ?> grid grid-cols-2 sm:grid-cols-3 gap-3.5 w-full md:w-auto">
+                <div class="stat-card green-accent flex items-center gap-3.5 p-4 sm:p-5">
+                    <div class="h-11 w-11 rounded-xl bg-[#F1F4EF] border border-[#DCE4DE] flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0">
                         <span
-                            class="text-[9px] sm:text-[10px] text-gray-600 font-semibold uppercase tracking-wider truncate">Vent entries</span>
-                        <span class="text-xl sm:text-2xl font-bold text-[#235D3A] leading-tight"
+                            class="text-xs text-[#43544A] font-semibold uppercase tracking-normal truncate">Vent entries</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#17231C] leading-tight tabular-nums"
                             id="stat-total">--</span>
                     </div>
                 </div>
-                <div class="stat-card gold-accent flex items-center gap-3 p-3.5 sm:p-5">
-                    <div class="h-9 w-9 rounded-lg bg-[#F2C300]/15 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#B89100]" fill="none" viewBox="0 0 24 24"
+                <div class="stat-card gold-accent flex items-center gap-3.5 p-4 sm:p-5">
+                    <div class="h-11 w-11 rounded-xl bg-[#FBE6E4] border border-[#F1C4C1] flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-[#C4322B]" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                 d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0">
                         <span
-                            class="text-[9px] sm:text-[10px] text-gray-600 font-semibold uppercase tracking-wider truncate">Critical</span>
-                        <span class="text-xl sm:text-2xl font-bold text-[#E04B3F] leading-tight"
+                            class="text-xs text-[#43544A] font-semibold uppercase tracking-normal truncate">Critical</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#C4322B] leading-tight tabular-nums"
                             id="stat-critical">--</span>
                     </div>
                 </div>
                 <?php if ($dashboardPage === 'vents'): ?>
-                <div class="stat-card green-accent flex items-center gap-3 p-3.5 sm:p-5">
-                    <div class="h-9 w-9 rounded-lg bg-[#235D3A]/10 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24"
+                <div class="stat-card green-accent flex items-center gap-3.5 p-4 sm:p-5">
+                    <div class="h-11 w-11 rounded-xl bg-[#F1F4EF] border border-[#DCE4DE] flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0">
-                        <span class="text-[9px] sm:text-[10px] text-gray-600 font-semibold uppercase tracking-wider truncate">Approved StudentShield Accounts</span>
-                        <span class="text-xl sm:text-2xl font-bold text-[#235D3A] leading-tight"
+                        <span class="text-xs text-[#43544A] font-semibold uppercase tracking-normal truncate">Approved StudentShield Accounts</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#1B4D30] leading-tight tabular-nums"
                             id="stat-enrolled"><?= number_format($total_enrolled ?? 0) ?></span>
                     </div>
                 </div>
                 <?php endif; ?>
                 <?php if ($dashboardPage === 'analytics'): ?>
                 <a href="<?= base_url('admin/sessions') ?>"
-                    class="stat-card flex items-center gap-3 p-3.5 sm:p-5 border-l-4 border-l-emerald-600 hover:border-emerald-700 col-span-2 sm:col-span-1 transition-all">
-                    <div class="h-9 w-9 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" fill="none" viewBox="0 0 24 24"
+                    class="stat-card flex items-center gap-3.5 p-4 sm:p-5 col-span-2 sm:col-span-1 transition-all no-underline">
+                    <div class="h-11 w-11 rounded-xl bg-[#ECF7F0] border border-[#BFE2CC] flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-[#1B6B3D]" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                 d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0">
                         <span
-                            class="text-[9px] sm:text-[10px] text-gray-600 font-semibold uppercase tracking-wider truncate">Session requests</span>
-                        <span class="text-xl sm:text-2xl font-bold text-emerald-700 leading-tight"
+                            class="text-xs text-[#43544A] font-semibold uppercase tracking-normal truncate">Session requests</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#1B6B3D] leading-tight tabular-nums"
                             id="stat-sessions"><?= esc($pending_meetings_count ?? 0) ?></span>
                     </div>
                 </a>
@@ -693,13 +672,13 @@ $pageDescriptions = [
                 <div
                     class="staff-filter-bar px-6 py-2 flex justify-between items-center bg-white border-b border-gray-100 flex-wrap gap-2">
                     <div class="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm relative">
-                        <svg class="w-4 h-4 text-gray-400 absolute left-3" fill="none" viewBox="0 0 24 24"
+                        <svg class="w-4 h-4 text-[#5A6D62] absolute left-3" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                         <input type="text" id="searchVents" aria-label="Search entries, names, or risk levels" placeholder="Search entries, names, or risk levels..."
-                            class="w-full pl-9 pr-4 py-1.5 text-sm border border-gray-200 rounded-lg outline-none focus:border-[#235D3A] focus:ring-1 focus:ring-[#235D3A]/20 transition-all">
+                            class="w-full pl-9 pr-4 py-1.5 text-sm border border-[#C2D0C6] rounded-lg outline-none focus:border-[#1B4D30] focus:ring-2 focus:ring-[#1B4D30]/15 transition-all">
                     </div>
                     <div class="staff-filter-controls flex items-center gap-2 flex-wrap">
                         <select id="sortVents" data-quick-options aria-label="Sort entries"
@@ -818,14 +797,14 @@ $pageDescriptions = [
                 <div
                     class="staff-filter-bar px-6 py-2 flex justify-between items-center bg-white border-b border-gray-100 flex-wrap gap-2">
                     <div class="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm relative">
-                        <svg class="w-4 h-4 text-gray-400 absolute left-3" fill="none" viewBox="0 0 24 24"
+                        <svg class="w-4 h-4 text-[#5A6D62] absolute left-3" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                         <input type="text" id="searchIncidents"
                             placeholder="Search reporters, accused, or descriptions..."
-                            class="w-full pl-9 pr-4 py-1.5 text-sm border border-gray-200 rounded-lg outline-none focus:border-[#E04B3F] focus:ring-1 focus:ring-[#E04B3F]/20 transition-all">
+                            class="w-full pl-9 pr-4 py-1.5 text-sm border border-[#C2D0C6] rounded-lg outline-none focus:border-[#1B4D30] focus:ring-2 focus:ring-[#1B4D30]/15 transition-all">
                     </div>
                     <div class="staff-filter-controls flex items-center gap-2 flex-wrap">
                         <select id="filterStatusIncidents" aria-label="Filter incident status"
@@ -905,8 +884,8 @@ $pageDescriptions = [
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <p class="text-sm font-medium text-gray-600">No pending session requests at this time.</p>
-                    <p class="text-xs text-gray-400 mt-1">When students request a session from their portal, it will
+                    <p class="text-sm font-semibold text-[#17231C]">No pending session requests at this time.</p>
+                    <p class="text-xs text-[#5A6D62] mt-1">When students request a session from their portal, it will
                         appear here in real-time.</p>
                 </div>
                 <div id="dashboardSessionList"
@@ -930,9 +909,9 @@ $pageDescriptions = [
                     </svg>
                     Alert Delivery Monitor
                 </h2>
-                <div class="flex items-center gap-2 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200 shrink-0 whitespace-nowrap">
-                    <span class="w-2 h-2 rounded-full bg-blue-500 live-dot"></span>
-                    <span class="text-[10px] font-bold text-blue-700 uppercase tracking-widest">System Log</span>
+                <div class="flex items-center gap-2 bg-[#EFF5FC] px-3 py-1.5 rounded-full border border-[#C3D7F2] shrink-0 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-[#2558A8] live-dot"></span>
+                    <span class="text-xs font-bold text-[#1F4B91] tracking-wide">System Log</span>
                 </div>
             </div>
 
@@ -1054,70 +1033,71 @@ $pageDescriptions = [
 
     <!-- Universal Detail Modal -->
     <div id="detailModal" class="fixed inset-0 hidden items-center justify-center p-4 sm:p-6" style="z-index: 99999;" role="dialog" aria-modal="true" aria-label="Entry Details">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" id="detailBackdrop"
+        <div class="absolute inset-0 bg-[#0E2418]/45 backdrop-blur-md transition-opacity" id="detailBackdrop"
             onclick="closeDetailModal()"></div>
-        <div
-            class="bg-white max-w-2xl w-[96%] rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] relative z-10 flex flex-col max-h-[90dvh] border border-[#e5ebe5] overflow-hidden">
-            <div class="p-5 sm:p-7 flex flex-col min-h-0 flex-1 overflow-y-auto custom-scrollbar"><div class="flex justify-between items-start gap-3 mb-4 shrink-0">
-                <div>
+        <div id="detailModalCard"
+            class="bg-[#FFFEFC] max-w-2xl w-[96%] rounded-2xl shadow-[0_24px_75px_-16px_rgba(14,43,26,0.38)] relative z-10 flex flex-col max-h-[90dvh] border border-[#DCE4DE] overflow-hidden">
+            <div class="px-5 sm:px-7 py-4 sm:py-5 bg-[#F6F5F0]/85 border-b border-[#DCE4DE] flex justify-between items-start gap-4 shrink-0">
+                <div class="min-w-0">
                     <div id="modalBadge"
-                        class="inline-flex px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest mb-2 border">
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2 border">
                     </div>
-                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-heading font-extrabold text-[#235D3A] tracking-tight">
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-display font-semibold text-[#17231C] tracking-tight" style="font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);">
                         Report Details</h2>
                 </div>
-                <button onclick="closeDetailModal()"
-                    class="text-gray-500 hover:text-red-500 transition-colors p-2 bg-gray-50 hover:bg-red-50 rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button type="button" onclick="closeDetailModal()" aria-label="Close entry details"
+                    class="text-[#43544A] hover:text-[#17231C] transition-colors p-2 bg-[#FFFEFC] hover:bg-[#ECEFEA] border border-[#DCE4DE] rounded-xl min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                         </path>
                     </svg>
                 </button>
             </div>
 
-            <div class="flex flex-wrap items-start gap-x-6 gap-y-3 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-gray-200 shrink-0">
-                <div>
-                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1">Involved Party /
-                        Sender</p>
-                    <p id="modalSender" class="text-sm font-semibold text-gray-800">--</p>
-                </div>
-                <div>
-                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1">Timestamp</p>
-                    <p id="modalTime" class="text-sm font-semibold text-gray-800">--</p>
-                </div>
-            </div>
-
-            <div class="shrink-0 pb-4">
-                <p class="text-[11px] font-bold text-[#235D3A] uppercase tracking-widest mb-2">Full Context Payload</p>
-                <div id="modalContent"
-                    class="text-[15px] sm:text-[16px] leading-[1.75] sm:leading-[1.85] tracking-wide text-gray-800 bg-[#f8faf6] border border-[#e5ebe5] shadow-inner p-4 sm:p-7 rounded-xl sm:rounded-2xl whitespace-pre-wrap font-medium">
-                    --
-                </div>
-                <div id="modalEvidenceContainer" class="mt-4 hidden">
-                    <p class="text-[11px] font-bold text-[#235D3A] uppercase tracking-widest mb-2">Attached Evidence</p>
-
-                    <div id="evidencePreviewArea"
-                        class="mt-2 mb-3 bg-gray-50 rounded-xl overflow-hidden flex justify-center items-center border border-gray-200">
-                        <img id="evidenceImagePreview" src="" alt="Evidence"
-                            class="hidden max-w-full max-h-[250px] object-contain" />
-                        <video id="evidenceVideoPreview" src="" controls
-                            class="hidden max-w-full max-h-[250px]"></video>
+            <div class="p-5 sm:p-7 flex flex-col min-h-0 flex-1 overflow-y-auto custom-scrollbar">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 pb-5 border-b border-[#DCE4DE] shrink-0">
+                    <div class="rounded-xl bg-[#F1F4EF] border border-[#DCE4DE] px-3.5 py-2.5">
+                        <p class="text-xs font-semibold text-[#5A6D62] mb-0.5">Involved Party / Sender</p>
+                        <p id="modalSender" class="text-sm font-semibold text-[#17231C] whitespace-pre-line">--</p>
                     </div>
+                    <div class="rounded-xl bg-[#F1F4EF] border border-[#DCE4DE] px-3.5 py-2.5">
+                        <p class="text-xs font-semibold text-[#5A6D62] mb-0.5">Timestamp</p>
+                        <p id="modalTime" class="text-sm font-semibold text-[#17231C] tabular-nums">--</p>
+                    </div>
+                </div>
 
-                    <a id="modalEvidenceLink" href="#" target="_blank"
-                        class="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border border-blue-200 transition-colors font-semibold text-sm w-full justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                        Open in New Tab
-                    </a>
+                <div class="shrink-0 pb-2">
+                    <p class="text-xs font-bold text-[#1B4D30] uppercase tracking-wider mb-2">Full Context Payload</p>
+                    <div id="modalContent"
+                        class="text-[15px] sm:text-base leading-[1.75] text-[#17231C] bg-[#F6F5F0]/75 border border-[#DCE4DE] p-4 sm:p-6 rounded-xl whitespace-pre-wrap font-normal">
+                        --
+                    </div>
+                    <div id="modalEvidenceContainer" class="mt-4 hidden">
+                        <p class="text-xs font-bold text-[#1B4D30] uppercase tracking-wider mb-2">Attached Evidence</p>
+
+                        <div id="evidencePreviewArea"
+                            class="mt-2 mb-3 bg-[#F1F4EF] rounded-xl overflow-hidden flex justify-center items-center border border-[#DCE4DE]">
+                            <img id="evidenceImagePreview" src="" alt="Evidence"
+                                class="hidden max-w-full max-h-[250px] object-contain" />
+                            <video id="evidenceVideoPreview" src="" controls
+                                class="hidden max-w-full max-h-[250px]"></video>
+                        </div>
+
+                        <a id="modalEvidenceLink" href="#" target="_blank"
+                            class="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] bg-[#EFF5FC] hover:bg-[#DFECFA] text-[#1F4B91] rounded-xl border border-[#C3D7F2] transition-colors font-semibold text-sm w-full justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                            Open in New Tab
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            </div><div class="px-5 sm:px-7 py-4 border-t border-gray-200 flex justify-end shrink-0 bg-white">
-                <button onclick="closeDetailModal()"
-                    class="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-primary hover:bg-primary-darker text-white text-sm font-bold rounded-xl transition-colors shadow-sm">Confirm
+            <div class="px-5 sm:px-7 py-4 bg-[#F6F5F0]/80 border-t border-[#DCE4DE] flex justify-end shrink-0">
+                <button type="button" onclick="closeDetailModal()"
+                    class="w-full sm:w-auto min-h-[42px] px-6 py-2.5 bg-[#1B4D30] hover:bg-[#123621] text-white text-sm font-semibold rounded-xl transition-colors shadow-sm cursor-pointer">Confirm
                     & Close</button>
             </div>
         </div>
@@ -1155,11 +1135,11 @@ $pageDescriptions = [
         $.ajaxSetup({ cache: true });
 
         // Set modern defaults for Chart.js
-        Chart.defaults.font.family = "'Inter', sans-serif";
-        Chart.defaults.color = '#64748b';
-        Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(15, 23, 42, 0.9)';
+        Chart.defaults.font.family = "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif";
+        Chart.defaults.color = '#43544A';
+        Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(18, 54, 33, 0.94)';
         Chart.defaults.plugins.tooltip.padding = 12;
-        Chart.defaults.plugins.tooltip.cornerRadius = 8;
+        Chart.defaults.plugins.tooltip.cornerRadius = 10;
 
         const pieCtx = document.getElementById('riskPieChart')?.getContext('2d');
         const pieConfig = {
@@ -1168,7 +1148,7 @@ $pageDescriptions = [
                 labels: ['Critical', 'High', 'Medium', 'Low'],
                 datasets: [{
                     data: [0, 0, 0, 0],
-                    backgroundColor: ['#E04B3F', '#F59E0B', '#2A5DB0', '#0F8A3A'],
+                    backgroundColor: ['#C4322B', '#D97706', '#2558A8', '#1B6B3D'],
                     borderWidth: 0,
                     hoverOffset: 4
                 }]
@@ -1199,9 +1179,9 @@ $pageDescriptions = [
                     const x = (area.left + area.right) / 2, y = (area.top + area.bottom) / 2, c = chart.ctx;
                     c.save();
                     c.textAlign = 'center'; c.textBaseline = 'middle';
-                    c.fillStyle = '#24352B'; c.font = '800 30px Nunito, Inter, sans-serif';
+                    c.fillStyle = '#17231C'; c.font = '800 30px "Plus Jakarta Sans", Inter, sans-serif';
                     c.fillText(String(total), x, y - 8);
-                    c.fillStyle = '#526259'; c.font = '600 13px Nunito, Inter, sans-serif';
+                    c.fillStyle = '#5A6D62'; c.font = '600 13px "Plus Jakarta Sans", Inter, sans-serif';
                     c.fillText(total === 1 ? 'entry' : 'entries', x, y + 18);
                     c.restore();
                 }
@@ -1220,13 +1200,13 @@ $pageDescriptions = [
                 type: 'area',
                 height: 250,
                 toolbar: { show: false },
-                fontFamily: 'Inter, sans-serif',
-                animations: { enabled: true, easing: 'easeinout', speed: 800 }
+                fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                animations: { enabled: true, easing: 'easeinout', speed: 700 }
             },
-            colors: ['#235D3A'],
+            colors: ['#1B4D30'],
             fill: {
                 type: 'gradient',
-                gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.1, stops: [0, 90, 100] }
+                gradient: { shadeIntensity: 1, gradientToColors: ['#2F855A'], opacityFrom: 0.32, opacityTo: 0.04, stops: [0, 95, 100] }
             },
             dataLabels: { enabled: false },
             stroke: { curve: 'straight', width: 3 },
@@ -1468,22 +1448,22 @@ $pageDescriptions = [
 
         function getVentUrgencyCue(riskLevel, isResolved, trajectory) {
             if (isResolved) {
-                return { label: '✓ Reviewed', cls: 'text-[#235D3A]' };
+                return { label: '✓ Reviewed', cls: 'text-[#1B6B3D] font-medium' };
             }
             const level = (riskLevel || '').toUpperCase();
             if (level === 'CRITICAL') {
-                return { label: 'Immediate review', cls: 'text-[#B3261E] font-semibold' };
+                return { label: 'Immediate review', cls: 'text-[#A62620] font-semibold' };
             }
             if (level === 'HIGH') {
-                return { label: 'Priority check-in', cls: 'text-[#B45309] font-semibold' };
+                return { label: 'Priority check-in', cls: 'text-[#9A4D09] font-semibold' };
             }
             if (level === 'MEDIUM' && (trajectory || '').toUpperCase() === 'ESCALATING') {
-                return { label: 'Escalating · Follow up', cls: 'text-[#B45309] font-semibold' };
+                return { label: 'Escalating · Follow up', cls: 'text-[#9A4D09] font-semibold' };
             }
             if (level === 'MEDIUM') {
-                return { label: 'Standard review', cls: 'text-[#2A5DB0]' };
+                return { label: 'Standard review', cls: 'text-[#1F4B91] font-medium' };
             }
-            return { label: 'Routine', cls: 'text-gray-500' };
+            return { label: 'Routine', cls: 'text-[#5A6D62]' };
         }
 
         function refreshVentElapsedLabels() {
@@ -1562,27 +1542,27 @@ $pageDescriptions = [
                         previewMeta.push('Guardian SMS held');
                     }
 
-                    let bgColor = 'bg-white';
-                    let badgeClass = 'bg-gray-100 text-gray-800';
+                    let bgColor = 'bg-[#FFFEFC]';
+                    let badgeClass = 'staff-risk-pill staff-risk-pill--low';
 
-                    // Threat logic (Color-coded Triage)
+                    // Threat logic (Canonical clinical color-coded triage with crisp 4px left stripe)
                     if (vent.risk_level === 'CRITICAL') {
-                        bgColor = 'bg-white hover:bg-gray-50 border-l-4 border-l-[#E04B3F] relative';
-                        badgeClass = 'bg-[#E04B3F] text-white font-bold border-none';
+                        bgColor = 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#C4322B] relative';
+                        badgeClass = 'staff-risk-pill staff-risk-pill--critical';
                     } else if (vent.risk_level === 'HIGH') {
-                        bgColor = 'bg-white hover:bg-gray-50 border-l-4 border-l-[#F59E0B] relative';
-                        badgeClass = 'bg-[#F59E0B] text-white font-bold border-none';
+                        bgColor = 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#B85D0C] relative';
+                        badgeClass = 'staff-risk-pill staff-risk-pill--high';
                     } else if (vent.risk_level === 'MEDIUM') {
-                        bgColor = 'bg-white hover:bg-gray-50 border-l-4 border-l-[#2A5DB0]';
-                        badgeClass = 'bg-[#2A5DB0]/10 text-[#2A5DB0] border border-[#2A5DB0]/20 font-semibold';
+                        bgColor = 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#2558A8]';
+                        badgeClass = 'staff-risk-pill staff-risk-pill--medium';
                     } else {
-                        bgColor = 'bg-white hover:bg-gray-50 border-l-4 border-l-[#235D3A]';
-                        badgeClass = 'bg-[#235D3A]/10 text-[#235D3A] border border-[#235D3A]/20';
+                        bgColor = 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#1B6B3D]';
+                        badgeClass = 'staff-risk-pill staff-risk-pill--low';
                     }
 
                     // Status formatting
                     const isResolved = isVentResolvedStatus(vent.status);
-                    const statusColor = isResolved ? 'text-[#235D3A] bg-[#235D3A]/10' : 'text-gray-600 bg-gray-50';
+                    const statusColor = isResolved ? 'text-[#165932] bg-[#ECF7F0] border border-[#BFE2CC]' : 'text-[#43544A] bg-[#F1F4EF] border border-[#DCE4DE]';
                     const urgencyCue = getVentUrgencyCue(vent.risk_level, isResolved, vent.trajectory);
 
                     // Formatting dates with day name for Philippine context
@@ -1592,43 +1572,43 @@ $pageDescriptions = [
                     const dateStr = formatPHDate(dateObj, { month: 'short', day: 'numeric' });
                     const elapsedCaption = formatVentElapsedCaption(dateObj, isResolved, nowMs);
                     const elapsedClass = isResolved
-                        ? 'text-gray-500'
+                        ? 'text-[#5A6D62]'
                         : (vent.risk_level === 'CRITICAL'
-                            ? 'text-[#B3261E] font-semibold'
-                            : (vent.risk_level === 'HIGH' ? 'text-[#B45309] font-semibold' : 'text-gray-500'));
+                            ? 'text-[#A62620] font-semibold'
+                            : (vent.risk_level === 'HIGH' ? 'text-[#9A4D09] font-semibold' : 'text-[#5A6D62]'));
 
                     // Animation delay for new loads
                     const animDelay = isFirstLoadVents ? `style="animation-delay: ${index * 0.05}s"` : '';
                     const animClass = isFirstLoadVents ? 'animate-slide-up opacity-0' : '';
 
-                    const contactDetails = `                                        ${vent.adviser_name ? `<span class="text-[11px] text-gray-600 font-bold block mb-1">Adviser: <span class="font-normal text-gray-600">${escapeHtml(vent.adviser_name)}</span></span>` : ''}
-                                        ${vent.parent_phone ? `<span class="text-[10px] text-gray-500 block pt-0.5 border-t border-gray-200 mt-1">📞 ${escapeHtml(vent.parent_phone)}</span>` : ''}
-                                        ${vent.parent_email ? `<span class="text-[10px] text-gray-500 block">✉️ ${escapeHtml(vent.parent_email)}</span>` : ''}`;
+                    const contactDetails = `                                        ${vent.adviser_name ? `<span class="text-xs text-[#43544A] font-semibold block mb-1">Adviser: <span class="font-normal text-[#43544A]">${escapeHtml(vent.adviser_name)}</span></span>` : ''}
+                                        ${vent.parent_phone ? `<span class="text-xs text-[#5A6D62] block pt-1 border-t border-[#DCE4DE] mt-1">📞 ${escapeHtml(vent.parent_phone)}</span>` : ''}
+                                        ${vent.parent_email ? `<span class="text-xs text-[#5A6D62] block">✉️ ${escapeHtml(vent.parent_email)}</span>` : ''}`;
 
                     const rawDate = formatPHIsoDate(dateObj);
                     const ventStatus = isResolved ? "resolved" : "unresolved";
                     const studentName = String(vent.name || 'Unknown');
                     const studentInitial = studentName.charAt(0).toUpperCase() || '?';
-                    html += `<tr data-entry-id="${vent.id}" data-status="${ventStatus}" data-date="${rawDate}" data-risk="${escapeHtml(vent.risk_level)}" data-submitted-ms="${dateObj.getTime()}" class="transition-all duration-300 transform hover:-translate-y-[1px] ${bgColor} ${animClass}" ${animDelay}>
+                    html += `<tr data-entry-id="${vent.id}" data-status="${ventStatus}" data-date="${rawDate}" data-risk="${escapeHtml(vent.risk_level)}" data-submitted-ms="${dateObj.getTime()}" class="transition-colors duration-150 ${bgColor} ${animClass}" ${animDelay}>
                             <td data-label="Select" class="px-4 py-4 whitespace-nowrap text-center relative z-10">
                                 <label class="staff-entry-select"><input type="checkbox" name="vent_ids[]" value="${vent.id}" aria-label="Select entry by ${escapeHtml(studentName)}" class="vent-checkbox rounded border-gray-300 text-primary h-4 w-4"></label>
                             </td>
                             <td data-label="Student" class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center cursor-pointer group" onclick="event.stopPropagation(); openStudentProfile(${vent.user_id})">
-                                    <div class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs mr-3 group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <div class="h-8 w-8 rounded-full bg-[#ECF7F0] border border-[#C2D0C6] flex items-center justify-center text-[#1B4D30] font-bold text-xs mr-3 group-hover:bg-[#1B4D30] group-hover:text-white group-hover:border-[#1B4D30] transition-colors">
                                         ${escapeHtml(studentInitial)}
                                     </div>
                                     <div>
-                                        <span class="staff-student-name text-sm font-medium text-gray-900 block group-hover:text-primary transition-colors hover:underline">${escapeHtml(studentName)}</span>
-                                        ${vent.section ? `<span class="text-[11px] text-gray-600 font-bold block mt-0.5">Section: <span class="font-normal text-gray-600">${escapeHtml(vent.section)}</span></span>` : ''}
+                                        <span class="staff-student-name text-sm font-semibold text-[#17231C] block group-hover:text-[#1B4D30] transition-colors hover:underline">${escapeHtml(studentName)}</span>
+                                        ${vent.section ? `<span class="text-xs text-[#43544A] font-medium block mt-0.5">Section: <span class="font-normal text-[#5A6D62]">${escapeHtml(vent.section)}</span></span>` : ''}
                                         ${vent.student_id ? `<span class="staff-student-number">${escapeHtml(vent.student_id)}</span>` : ''}
                                         ${contactDetails.trim() ? `<details class="staff-student-details" onclick="event.stopPropagation()"><summary>Student details</summary><div>${contactDetails}</div></details>` : ''}
                                     </div>
                                 </div>
                             </td>
                             <td data-label="NLP Extract" class="px-6 py-4 cursor-pointer group" onclick="openVentModal(${vent.id})">
-                                <p class="text-sm text-gray-600 italic line-clamp-2">"${escapeHtml(textSnippet)}"</p>
-                                ${previewMeta.length > 0 ? `<p class="text-[11px] text-[#435e51] font-medium mt-1">${escapeHtml(previewMeta.join(' · '))}</p>` : ''}
+                                <p class="text-sm text-[#314238] line-clamp-2">"${escapeHtml(textSnippet)}"</p>
+                                ${previewMeta.length > 0 ? `<p class="text-xs text-[#43544A] font-medium mt-1">${escapeHtml(previewMeta.join(' · '))}</p>` : ''}
                             </td>
                             <td data-label="Risk Indicator" class="px-6 py-4 whitespace-nowrap text-center">
                                 ${(() => {
@@ -1644,24 +1624,24 @@ $pageDescriptions = [
                                         s = Math.round(s_float);
                                     }
 
-                                    // Align score pill styling with clinical risk bands (CRITICAL red, HIGH amber, MEDIUM blue, LOW green)
+                                    // Align score pill styling with canonical clinical risk bands
                                     const level = (vent.risk_level || '').toUpperCase();
-                                    let c = 'text-[#235D3A] bg-[#235D3A]/10';
+                                    let c = 'text-[#165932] bg-[#ECF7F0] border-[#BFE2CC]';
                                     if (level === 'CRITICAL' || (!level && s >= 86)) {
-                                        c = 'text-[#E04B3F] bg-[#E04B3F]/10';
+                                        c = 'text-[#A62620] bg-[#FDF1F0] border-[#F1C4C1]';
                                     } else if (level === 'HIGH' || (!level && s >= 61)) {
-                                        c = 'text-[#D97706] bg-[#F59E0B]/15';
+                                        c = 'text-[#9A4D09] bg-[#FEF5EB] border-[#F2D2AE]';
                                     } else if (level === 'MEDIUM' || (!level && s >= 31)) {
-                                        c = 'text-[#2A5DB0] bg-[#2A5DB0]/10';
+                                        c = 'text-[#1F4B91] bg-[#EFF5FC] border-[#C3D7F2]';
                                     }
-                                    return `<span class="text-sm font-mono font-medium ${c} px-2 py-1 rounded min-w-[3rem] inline-block">${s}%</span>`;
+                                    return `<span class="text-xs font-bold tabular-nums border ${c} px-2.5 py-1 rounded-lg min-w-[3.25rem] inline-block">${s}%</span>`;
                                 })()}
                             </td>
                             <td data-label="Threat Level" class="px-6 py-4 whitespace-nowrap text-center">
-                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full ${badgeClass} shadow-sm">
+                                <span class="${badgeClass}">
                                     ${escapeHtml(vent.risk_level)}
                                 </span>
-                                <span class="block text-[11px] mt-1 ${urgencyCue.cls}">${escapeHtml(urgencyCue.label)}</span>
+                                <span class="block text-xs mt-1 ${urgencyCue.cls}">${escapeHtml(urgencyCue.label)}</span>
                             </td>
                             <td data-label="Timestamp" class="px-6 py-4 whitespace-nowrap">
                                 <div class="text-sm font-semibold text-gray-800">${timeStr}</div>
@@ -1896,13 +1876,13 @@ $pageDescriptions = [
                             let reporterStrikes = Number(incident.reporter_strike_count || 0);
 
                             if (isVerified) {
-                                statusBadge = `<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-green-200 block">✓ Verified</span>`;
+                                statusBadge = `<span class="staff-risk-pill staff-risk-pill--low mx-auto">Verified</span>`;
                             } else if (isRejected) {
-                                statusBadge = `<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-red-200 block">${rejectionLabel}</span>`;
+                                statusBadge = `<span class="staff-risk-pill staff-risk-pill--critical mx-auto">${rejectionLabel}</span>`;
                             } else if (isResolved) {
-                                statusBadge = `<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-green-200 block">Resolved</span>`;
+                                statusBadge = `<span class="staff-risk-pill staff-risk-pill--low mx-auto">Resolved</span>`;
                             } else {
-                                statusBadge = `<span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold w-max mx-auto border border-yellow-200 animate-pulse block">⏳ Pending Review</span>`;
+                                statusBadge = `<span class="staff-risk-pill staff-risk-pill--high mx-auto">Pending Review</span>`;
                             }
 
                             let reporterName = incident.name ? incident.name : 'Anonymous';
@@ -1915,16 +1895,16 @@ $pageDescriptions = [
                                 lockBadges += `<button type="button" aria-controls="reportingRestrictions" data-restriction-shortcut="${Number(incident.reporter_id)}" class="mt-1 inline-flex items-center px-2 py-1 rounded text-[11px] font-semibold bg-red-50 text-red-800 border border-red-200 hover:bg-red-100">Reporting restricted</button>`;
                             }
                             if (!reporterLocked && reporterStrikes > 0) {
-                                lockBadges += `<span class="mt-1 ml-1 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">${reporterStrikes}/3 strikes</span>`;
+                                lockBadges += `<span class="mt-1 ml-1 inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#FEF5EB] text-[#9A4D09] border border-[#F2D2AE]">${reporterStrikes}/3 strikes</span>`;
                             }
 
                             const dateObj = parsePHDate(incident.created_at);
                             const dayName = formatPHDate(dateObj, { weekday: 'short' });
                             const dateStr = dayName + ', ' + formatPHDate(dateObj, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-                            let bgColor = isPending ? 'bg-white hover:bg-gray-50 border-l-4 border-l-amber-400' : (isRejected ? 'bg-white hover:bg-gray-50 border-l-4 border-l-red-500' : 'bg-white hover:bg-gray-50 border-l-4 border-l-transparent');
+                            let bgColor = isPending ? 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#B85D0C]' : (isRejected ? 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#C4322B]' : 'bg-[#FFFEFC] hover:bg-[#F7FAF8] border-l-4 border-l-[#1B6B3D]');
 
-                            let evidenceBadge = incident.evidence_file ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">📎 Evidence Attached</span>` : '';
+                            let evidenceBadge = incident.evidence_file ? `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold bg-[#EFF5FC] text-[#1F4B91] border border-[#C3D7F2]">📎 Evidence Attached</span>` : '';
 
                             const rawDate = formatPHIsoDate(dateObj);
                             const incidentStatus = isResolved ? "resolved" : (isRejected ? "rejected" : "unresolved");
@@ -1951,7 +1931,7 @@ $pageDescriptions = [
                             </td>
                             <td data-label="Description" class="px-3 py-3.5 xl:px-4 min-w-[160px] max-w-[240px] cursor-pointer group" onclick="openIncidentModal(${incident.id})">
                                 <p class="text-sm text-gray-600 italic line-clamp-2">"${escapeHtml(textSnippet)}"</p>
-                                <span class="text-[10px] text-[#2A5DB0] font-bold mt-1 inline-block opacity-0 group-hover:opacity-100 transition-opacity">READ FULL ↗</span>
+                                <span class="text-xs text-[#2558A8] font-semibold mt-1 inline-block opacity-0 group-hover:opacity-100 transition-opacity">Read full ↗</span>
                             </td>
                             <td data-label="Status" class="px-3 py-3.5 xl:px-4 whitespace-nowrap text-center">${statusBadge}</td>
                             <td data-label="Action" class="px-3 py-3.5 xl:px-4 text-center">
@@ -1986,18 +1966,18 @@ $pageDescriptions = [
                                     </span>
                                     <form action="<?= base_url('admin/incident/undo/') ?>${incident.id}" method="POST">
                                         <?= csrf_field() ?>
-                                        <button type="submit" onclick="return confirm('Undo verification and reset to Pending Review? (Note: alerts already sent cannot be unsent)');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
+                                        <button type="submit" onclick="return confirm('Undo verification and reset to Pending Review? (Note: alerts already sent cannot be unsent)');" class="w-full text-xs font-semibold text-[#43544A] hover:text-[#9A4D09] bg-[#F1F4EF] hover:bg-[#FEF5EB] px-2.5 py-1.5 rounded-lg transition-colors border border-[#C2D0C6] hover:border-[#F2D2AE]">
                                             ↩ Undo decision
                                         </button>
                                     </form>
                                 ` : ''}
                                 ${isRejected && !showArchivedIncidents ? `
-                                    <span class="text-xs font-semibold px-3 py-2 rounded-lg text-red-500 bg-red-50 border border-red-200 flex items-center justify-center gap-1 w-full">
+                                    <span class="text-xs font-semibold px-3 py-2 rounded-lg text-[#A62620] bg-[#FDF1F0] border border-[#F1C4C1] flex items-center justify-center gap-1 w-full">
                                         ${isConfirmedFalse ? 'Strike recorded' : (isUnverified ? 'No strike or alert' : 'Earlier review outcome')}
                                     </span>
                                     <form action="<?= base_url('admin/incident/undo/') ?>${incident.id}" method="POST">
                                         <?= csrf_field() ?>
-                                        <button type="submit" onclick="return confirm('Reset this report to Pending Review? Undoing a confirmed false report removes its strike and may lift an automatic reporting restriction.');" class="w-full text-[10px] font-semibold text-gray-600 hover:text-orange-600 bg-gray-50 hover:bg-orange-50 px-2 py-1.5 rounded-lg transition-colors border border-gray-300 hover:border-orange-200">
+                                        <button type="submit" onclick="return confirm('Reset this report to Pending Review? Undoing a confirmed false report removes its strike and may lift an automatic reporting restriction.');" class="w-full text-xs font-semibold text-[#43544A] hover:text-[#9A4D09] bg-[#F1F4EF] hover:bg-[#FEF5EB] px-2.5 py-1.5 rounded-lg transition-colors border border-[#C2D0C6] hover:border-[#F2D2AE]">
                                             ↩ Undo decision
                                         </button>
                                     </form>
@@ -2144,7 +2124,7 @@ $pageDescriptions = [
                                 <td data-label="Recipient" class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-800">${escapeHtml(alert.recipient)}</td>
                                 <td data-label="Payload / Message" class="px-6 py-4 cursor-pointer group" onclick="openAlertModal(${index})">
                                     <p class="text-sm text-gray-600 line-clamp-2 italic">"${escapeHtml(alert.message)}"</p>
-                                    <span class="text-[10px] text-[#2A5DB0] font-bold mt-1 inline-block opacity-0 group-hover:opacity-100 transition-opacity">VIEW PAYLOAD ↗</span>
+                                    <span class="text-xs text-[#2558A8] font-semibold mt-1 inline-block opacity-0 group-hover:opacity-100 transition-opacity">View payload ↗</span>
                                 </td>
                             </tr>`;
                         });
@@ -2187,15 +2167,15 @@ $pageDescriptions = [
 
             const badge = document.getElementById('modalBadge');
             badge.innerText = badgeText;
-            badge.className = `inline-flex px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest mb-2 border ${badgeClass}`;
+            badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2 border ${badgeClass}`;
 
             const modal = document.getElementById('detailModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
 
             // Subtle pop animation
-            const modalBox = modal.querySelector('div.bg-white');
-            modalBox.animate([{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 200, fill: 'forwards', easing: 'ease-out' });
+            const modalBox = document.getElementById('detailModalCard');
+            modalBox?.animate([{ opacity: 0, transform: 'scale(0.97)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 180, fill: 'forwards', easing: 'ease-out' });
         }
 
         function closeDetailModal() {
@@ -2221,12 +2201,12 @@ $pageDescriptions = [
             if (vent.adviser_name) senderInfo += `\nAdviser: ${vent.adviser_name}`;
 
             const badgeClass = vent.risk_level === 'CRITICAL'
-                ? 'bg-[#E04B3F] text-white border-transparent'
+                ? 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]'
                 : (vent.risk_level === 'HIGH'
-                    ? 'bg-[#F59E0B] text-white border-transparent'
+                    ? 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]'
                     : (vent.risk_level === 'MEDIUM'
-                        ? 'bg-[#2A5DB0]/10 text-[#2A5DB0] border-[#2A5DB0]/20'
-                        : 'bg-[#235D3A]/10 text-[#235D3A] border-[#235D3A]/20'));
+                        ? 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]'
+                        : 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]'));
             openDetailModal('Safe Space Vent Entry', senderInfo, `${dateStr} ${timeStr} · ${elapsedNote}`, vent.raw_text, `Threat Level: ${vent.risk_level}`, badgeClass);
             showScreeningExplanation(vent);
         }
@@ -2638,7 +2618,7 @@ $pageDescriptions = [
                             <p class="text-sm font-semibold text-gray-900 truncate group-hover:text-primary transition-colors">${escapeHtml(name)}${escapeHtml(sid)}</p>
                             <p class="text-[11px] text-gray-600">${escapeHtml(section.replace(' · ', ''))}${section ? '' : '&nbsp;'} <span class="ml-1 text-gray-500">${escapeHtml(ago)}</span></p>
                         </div>
-                        <span class="text-[10px] text-primary font-semibold self-center transition-opacity flex-shrink-0">View →</span>
+                        <span class="text-xs text-[#1B4D30] font-semibold self-center transition-opacity flex-shrink-0">View →</span>
                     </a>`;
                 }).join('');
             }
@@ -2670,29 +2650,29 @@ $pageDescriptions = [
                     const ago = timeAgo(r.requested_at);
                     const link = '<?= base_url('admin/case-summary/') ?>' + r.student_id;
 
-                    return `<div class="bg-white rounded-xl border border-emerald-200/90 p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    return `<div class="bg-[#FFFEFC] rounded-xl border border-[#DCE4DE] p-4 sm:p-5 shadow-[0_1px_3px_rgba(18,54,33,0.05)] hover:border-[#C2D0C6] hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center flex-shrink-0 text-emerald-800 font-bold text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-[#ECF7F0] border border-[#BFE2CC] flex items-center justify-center flex-shrink-0 text-[#1B4D30] font-bold text-sm">
                                     ${escapeHtml(name.charAt(0))}
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-sm font-bold text-gray-900 truncate">${escapeHtml(name)}</h4>
-                                    <p class="text-xs text-gray-500 truncate mt-0.5">${escapeHtml(section)}${escapeHtml(sid)}</p>
-                                    <div class="mt-2 flex items-center gap-1.5 flex-wrap">
-                                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                                    <h4 class="text-sm font-bold text-[#17231C] truncate">${escapeHtml(name)}</h4>
+                                    <p class="text-xs text-[#5A6D62] truncate mt-0.5 tabular-nums">${escapeHtml(section)}${escapeHtml(sid)}</p>
+                                    <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#165932] bg-[#ECF7F0] px-2.5 py-0.5 rounded-full border border-[#BFE2CC]">
                                             ⏱ Requested ${escapeHtml(ago)}
                                         </span>
-                                        <span class="inline-flex items-center text-[11px] font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+                                        <span class="inline-flex items-center text-xs font-semibold text-[#1F4B91] bg-[#EFF5FC] px-2.5 py-0.5 rounded-full border border-[#C3D7F2]">
                                             Virtual 1-on-1
                                         </span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs text-gray-400">Counseling Request</span>
-                            <a href="${link}" class="inline-flex items-center justify-center gap-1 w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-lg bg-[#235D3A] hover:bg-[#19452B] text-white text-xs font-semibold shadow-sm transition-colors">
+                        <div class="mt-4 pt-3 border-t border-[#DCE4DE] flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-medium text-[#5A6D62]">Counseling Request</span>
+                            <a href="${link}" class="inline-flex items-center justify-center gap-1 w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#1B4D30] hover:bg-[#123621] text-white text-xs font-semibold shadow-sm transition-colors">
                                 View Case & Connect →
                             </a>
                         </div>
@@ -2771,59 +2751,25 @@ $pageDescriptions = [
     <?= view('partials/session_idle_modal') ?>
 
     <!-- ── Floating Scroll-to-Top Button ── -->
-    <button id="scrollTopBtn" title="Back to top" aria-label="Scroll back to top" style="
-            position: fixed;
-            bottom: 28px;
-            right: 24px;
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            background: linear-gradient(135deg, #D9AA2E 0%, #B5881D 100%);
-            color: #083318;
-            box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35), 0 0 0 3px rgba(217,170,46,0.20);
-            opacity: 0;
-            transform: translateY(16px) scale(0.85);
-            pointer-events: none;
-            transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
-        ">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <button id="scrollTopBtn" type="button" class="staff-scroll-top" title="Back to top" aria-label="Scroll back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15" />
         </svg>
     </button>
     <script>
         (function () {
             var btn = document.getElementById('scrollTopBtn');
+            if (!btn) return;
             var SHOW_AT = 400;
             function update() {
                 var scrolled = window.scrollY || document.documentElement.scrollTop;
-                if (scrolled > SHOW_AT) {
-                    btn.style.opacity = '1';
-                    btn.style.transform = 'translateY(0) scale(1)';
-                    btn.style.pointerEvents = 'auto';
-                } else {
-                    btn.style.opacity = '0';
-                    btn.style.transform = 'translateY(16px) scale(0.85)';
-                    btn.style.pointerEvents = 'none';
-                }
+                btn.classList.toggle('is-visible', scrolled > SHOW_AT);
             }
             window.addEventListener('scroll', update, { passive: true });
+            update();
             btn.addEventListener('click', function () {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-            btn.addEventListener('mouseenter', function () {
-                this.style.boxShadow = '0 10px 28px -4px rgba(0,0,0,0.45), 0 0 0 4px rgba(217,170,46,0.30)';
-                this.style.transform = 'translateY(-2px) scale(1.07)';
-            });
-            btn.addEventListener('mouseleave', function () {
-                this.style.boxShadow = '0 6px 20px -4px rgba(0,0,0,0.35), 0 0 0 3px rgba(217,170,46,0.20)';
-                this.style.transform = 'translateY(0) scale(1)';
             });
         })();
 
@@ -2838,27 +2784,37 @@ $pageDescriptions = [
 
     <?php if ($dashboardPage === 'vents'): ?>
     <dialog id="ventResolutionDialog" aria-labelledby="ventResolutionTitle"
-        class="w-[calc(100%-2rem)] max-w-lg rounded-2xl p-0 text-gray-800 shadow-xl backdrop:bg-black/40">
-        <form method="post" class="space-y-4 p-6">
+        class="w-[calc(100%-2rem)] max-w-lg rounded-2xl p-0 bg-[#FFFEFC] text-[#17231C] border border-[#DCE4DE] shadow-[0_24px_75px_-16px_rgba(14,43,26,0.38)] backdrop:bg-[#0E2418]/45 backdrop:backdrop-blur-sm overflow-hidden">
+        <form method="post" class="flex flex-col">
             <?= csrf_field() ?>
-            <h2 id="ventResolutionTitle" class="text-xl font-bold text-[#235D3A]">Close vent</h2>
-            <div>
-                <label for="ventResolution" class="mb-1 block text-sm font-semibold">Resolution (required)</label>
-                <select id="ventResolution" name="resolution_status" required autofocus class="w-full rounded-lg border border-gray-300 p-2.5">
-                    <option value="">Choose a resolution</option>
-                    <option value="Solved">Solved</option>
-                    <option value="Unsolved">Unsolved</option>
-                </select>
+            <div class="flex items-center justify-between gap-3 px-6 py-4 bg-[#F6F5F0]/85 border-b border-[#DCE4DE]">
+                <h2 id="ventResolutionTitle" class="text-xl font-semibold text-[#17231C]" style="font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);">Close vent</h2>
+                <button type="button" onclick="this.closest('dialog').close()" aria-label="Close dialog"
+                    class="min-w-[38px] min-h-[38px] rounded-xl bg-[#FFFEFC] hover:bg-[#ECEFEA] border border-[#DCE4DE] text-[#43544A] hover:text-[#17231C] flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
-            <div>
-                <label for="ventStudentUpdate" class="mb-1 block text-sm font-semibold">Update for the student (required)</label>
-                <p id="ventUpdateHint" class="mb-2 text-sm text-gray-600">Describe the outcome in plain language. The student can read this in My vents. Keep private case notes in the student's case record.</p>
-                <textarea id="ventStudentUpdate" name="student_update" rows="4" maxlength="1000" required aria-describedby="ventUpdateHint"
-                    class="w-full rounded-lg border border-gray-300 p-2.5"></textarea>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label for="ventResolution" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#43544A]">Resolution (required)</label>
+                    <select id="ventResolution" name="resolution_status" required autofocus class="w-full rounded-xl border border-[#C2D0C6] bg-[#FFFEFC] px-3.5 py-2.5 text-sm text-[#17231C] focus:border-[#1B4D30] focus:ring-2 focus:ring-[#1B4D30]/15 outline-none">
+                        <option value="">Choose a resolution</option>
+                        <option value="Solved">Solved</option>
+                        <option value="Unsolved">Unsolved</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ventStudentUpdate" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#43544A]">Update for the student (required)</label>
+                    <p id="ventUpdateHint" class="mb-2 text-xs text-[#5A6D62] leading-relaxed">Describe the outcome in plain language. The student can read this in My vents. Keep private case notes in the student's case record.</p>
+                    <textarea id="ventStudentUpdate" name="student_update" rows="4" maxlength="1000" required aria-describedby="ventUpdateHint"
+                        class="w-full rounded-xl border border-[#C2D0C6] bg-[#FFFEFC] px-3.5 py-2.5 text-sm text-[#17231C] focus:border-[#1B4D30] focus:ring-2 focus:ring-[#1B4D30]/15 outline-none"></textarea>
+                </div>
             </div>
-            <div class="flex flex-wrap justify-end gap-3">
-                <button type="button" onclick="this.closest('dialog').close()" class="rounded-lg border border-gray-300 px-4 py-2">Cancel</button>
-                <button type="submit" class="rounded-lg bg-[#235D3A] px-4 py-2 font-semibold text-white">Save resolution</button>
+            <div class="flex flex-wrap justify-end gap-2.5 px-6 py-4 bg-[#F6F5F0]/80 border-t border-[#DCE4DE]">
+                <button type="button" onclick="this.closest('dialog').close()" class="min-h-[40px] rounded-xl border border-[#C2D0C6] bg-[#FFFEFC] hover:bg-[#ECEFEA] px-4 py-2 text-sm font-semibold text-[#43544A] transition-colors cursor-pointer">Cancel</button>
+                <button type="submit" class="min-h-[40px] rounded-xl bg-[#1B4D30] hover:bg-[#123621] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors cursor-pointer">Save resolution</button>
             </div>
         </form>
     </dialog>

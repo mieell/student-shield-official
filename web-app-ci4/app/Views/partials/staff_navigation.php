@@ -36,7 +36,10 @@ if ((int) session()->get('role') === 1) {
 <aside id="staffSidebar" class="staff-sidebar" aria-label="Staff navigation" tabindex="-1">
     <div class="staff-brand">
         <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM logo" width="44" height="44">
-        <div class="staff-brand-copy"><strong>StudentShield</strong></div>
+        <div class="staff-brand-copy">
+            <strong>StudentShield</strong>
+            <span class="staff-brand-tagline">SVBSM Guidance</span>
+        </div>
         <button type="button" id="staffSidebarClose" class="staff-sidebar-close" aria-label="Close navigation">×</button>
     </div>
     <div class="staff-sidebar-scroll">
@@ -79,7 +82,11 @@ if ((int) session()->get('role') === 1) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="staff-mobile-brand"><img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM logo" width="28" height="28"><strong>StudentShield</strong></div>
-        <div class="staff-school-name">St. Vincent Blessed School of Manila</div>
+        <div class="staff-topbar-context">
+            <div class="staff-school-name">St. Vincent Blessed School of Manila</div>
+            <span class="staff-context-sep" aria-hidden="true">/</span>
+            <span class="staff-page-pill"><?= esc($staffPageLabel) ?></span>
+        </div>
         <div class="staff-topbar-tools">
             <?php if ((int) session()->get('role') === 1): ?>
             <a id="registrationNotification" class="staff-registration-notice" hidden href="<?= base_url('admin/pending-registrations') ?>" data-count-url="<?= base_url('admin/api/pending-registrations') ?>" aria-label="Review student registrations">
@@ -89,7 +96,7 @@ if ((int) session()->get('role') === 1) {
             </a>
             <span id="registrationNotificationStatus" class="sr-only" role="status" aria-live="polite"></span>
             <?php endif; ?>
-            <div class="staff-clock"><span id="liveDayDate"><?= esc(\App\Libraries\ManilaTime::now('D, M j, Y')) ?></span><span id="liveTime"><?= esc(\App\Libraries\ManilaTime::now('g:i:s A')) ?></span></div>
+            <div class="staff-clock" aria-label="Current Manila time"><span id="liveDayDate"><?= esc(\App\Libraries\ManilaTime::now('D, M j, Y')) ?></span><span class="staff-clock-sep" aria-hidden="true">·</span><span id="liveTime"><?= esc(\App\Libraries\ManilaTime::now('g:i:s A')) ?></span></div>
         </div>
     </div>
 </header>

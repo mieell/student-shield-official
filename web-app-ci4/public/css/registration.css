@@ -1,22 +1,23 @@
-/* Structured spacing, alignment, and illustrated campus theme matching Login (login-illustrated.css). */
+/* Botanical Sanctuary student registration styling matching Login (login-illustrated.css). Loads after ui-polish.css. */
 html:has(body.student-registration) {
-    background-color: #0f8a3a;
+    background-color: var(--ss-forest-deep, #123621);
 }
 
 body.student-registration {
     padding: 28px 16px;
-    background: #0f8a3a;
+    background-color: var(--ss-forest-deep, #123621);
+    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
     isolation: isolate;
 }
 
-/* Illustrated SVBSM campus backdrop matching Login */
+/* Illustrated SVBSM campus backdrop */
 body.student-registration.registration-illustrated .login-scene {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: #4b6948;
+    background: #1B3B28;
 }
 
 body.student-registration.registration-illustrated .login-scene-art {
@@ -30,15 +31,17 @@ body.student-registration.registration-illustrated .login-scene::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(16, 48, 29, 0.16) 0%, rgba(16, 48, 29, 0.34) 100%);
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(233, 195, 88, 0.10) 0%, transparent 56%),
+        linear-gradient(180deg, rgba(10, 34, 20, 0.18) 0%, rgba(10, 34, 20, 0.44) 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
     body.student-registration.registration-illustrated .login-scene-art {
-        animation: school-scene-arrive 800ms ease-out;
+        animation: school-scene-arrive 600ms ease-out;
     }
     @keyframes school-scene-arrive {
-        from { opacity: 0.8; }
+        from { opacity: 0.85; }
         to { opacity: 1; }
     }
 }
@@ -47,36 +50,35 @@ body.student-registration .registration-shell {
     max-width: 920px;
 }
 
-/* Match Login card surface, cream-gold border, and deep elevation */
+/* Botanical illustrated card */
 body.student-registration .student-card {
-    background: #0b5f30;
+    background: #0E4728;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border: 1px solid #e1e8ca;
-    border-radius: 24px;
+    border: 1px solid rgba(217, 228, 200, 0.72);
+    border-radius: var(--ss-radius-lg, 22px);
     box-shadow:
-        0 5px 12px -5px #0534184d,
-        0 26px 60px -24px #053418a6,
-        inset 0 1px #ffffff26;
-    padding: 32px 38px;
+        var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56)),
+        inset 0 1px 0 rgba(255, 254, 252, 0.16);
+    padding: 34px 40px;
 }
 
 body.student-registration .registration-heading {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 20px;
     text-align: left;
     padding-bottom: 22px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid #dce8bc55;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(217, 228, 200, 0.26);
 }
 
 body.student-registration .registration-heading .registration-logo {
-    width: 72px;
-    height: 72px;
+    width: 70px;
+    height: 70px;
     flex-shrink: 0;
-    filter: drop-shadow(0 4px 8px #05341840);
+    filter: drop-shadow(0 6px 14px rgba(6, 26, 15, 0.42));
 }
 
 body.student-registration .registration-heading-copy {
@@ -85,38 +87,102 @@ body.student-registration .registration-heading-copy {
 
 body.student-registration .registration-school {
     font-size: 13px;
-    line-height: 1.3;
+    font-weight: 600;
+    line-height: 1.35;
     margin: 0;
-    color: rgba(255, 255, 255, 0.92);
+    color: #DCEAE2;
 }
 
 body.student-registration .registration-heading h1 {
-    font-size: clamp(26px, 2.4vw, 31px);
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-variation-settings: "SOFT" 50;
+    font-size: clamp(27px, 2.5vw, 33px);
+    font-weight: 700;
     line-height: 1.15;
-    margin: 2px 0 4px;
+    letter-spacing: -0.02em;
+    margin: 3px 0 6px;
+    color: #FFFEFC;
 }
 
 body.student-registration .registration-subtitle {
     font-size: 13.5px;
-    line-height: 1.5;
-    max-width: 52ch;
+    line-height: 1.55;
+    max-width: 54ch;
     margin: 0;
-    color: rgba(237, 247, 240, 0.86);
+    color: #CBE0D3;
 }
 
 body.student-registration .registration-security {
-    background: #06401e;
-    border: 1px solid #c7dba033;
+    background: #072B17;
+    border: 1px solid rgba(217, 228, 200, 0.26);
+    color: #E7F2EB;
+}
+
+body.student-registration .registration-security .security-icon {
+    color: #E9C358;
 }
 
 body.student-registration .text-gold {
-    color: #eac255;
+    color: #E9C358;
 }
 
+/* Crisp high-contrast solid dark-emerald flash alerts */
+body.student-registration .reg-flash {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: var(--ss-radius-sm, 10px);
+    background: #072B17;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+body.student-registration .reg-flash--error {
+    border: 1px solid rgba(242, 168, 158, 0.55);
+    border-left: 4px solid #E57373;
+    color: #FFF1EE;
+}
+
+body.student-registration .reg-flash--success {
+    border: 1px solid rgba(125, 212, 163, 0.48);
+    border-left: 4px solid #52C58A;
+    color: #E9FBF0;
+}
+
+body.student-registration .reg-flash-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+body.student-registration .reg-flash--error .reg-flash-icon {
+    background: rgba(229, 115, 115, 0.18);
+    color: #F7B5AE;
+}
+
+body.student-registration .reg-flash--success .reg-flash-icon {
+    background: rgba(82, 197, 138, 0.18);
+    color: #8BE3B5;
+}
+
+body.student-registration .reg-flash ul {
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+/* Form layout & editorial section dividers */
 body.student-registration .registration-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 18px;
 }
 
 body.student-registration .registration-section-divider {
@@ -124,7 +190,7 @@ body.student-registration .registration-section-divider {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 4px;
+    margin-top: 6px;
     margin-bottom: -4px;
 }
 
@@ -133,19 +199,31 @@ body.student-registration .registration-section-divider:first-of-type {
 }
 
 body.student-registration .registration-section-divider span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #fff0a8;
+    letter-spacing: 0.11em;
+    color: #F6DF93;
     white-space: nowrap;
+}
+
+body.student-registration .registration-section-divider span::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #E9C358;
+    flex-shrink: 0;
 }
 
 body.student-registration .registration-section-divider::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: #dce8bc33;
+    background: rgba(217, 228, 200, 0.24);
 }
 
 body.student-registration .registration-field {
@@ -157,45 +235,49 @@ body.student-registration .registration-field {
 
 body.student-registration .registration-label {
     display: block;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     line-height: 1.35;
-    color: rgba(255, 255, 255, 0.94);
+    color: #F4F8F5;
     margin-left: 2px;
     text-transform: none;
-    letter-spacing: 0;
+    letter-spacing: 0.005em;
 }
 
 body.student-registration .registration-optional {
     font-weight: 500;
-    color: #d6eadc;
+    color: #B8D4C5;
 }
 
-/* Match Login dark-emerald input controls */
+/* Botanical dark-emerald input controls matching Login */
 body.student-registration .registration-control {
     height: 48px;
     min-height: 48px;
-    background: #064923;
-    border: 1.5px solid #b9d8c1;
-    border-radius: 12px;
-    color: #ffffff;
-    box-shadow: inset 0 2px 3px #05341826;
+    background: #08341C;
+    border: 1.5px solid rgba(217, 228, 200, 0.46);
+    border-radius: var(--ss-radius-sm, 10px);
+    color: #FFFEFC;
+    box-shadow: inset 0 2px 4px rgba(5, 24, 13, 0.28);
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 body.student-registration .registration-control::placeholder {
-    color: rgba(237, 247, 240, 0.72);
+    color: #D8ECE0;
+    opacity: 1;
     font-weight: 500;
 }
 
 body.student-registration .registration-control:focus {
-    background: #064b25;
-    border-color: #fff4c7;
-    box-shadow: 0 0 0 3px #fff4c72e;
+    background: #072F19;
+    border-color: #E9C358;
+    box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.30);
+    outline: none;
 }
 
 body.student-registration .input-dark:focus-visible {
-    outline: 2px solid #fff4c7;
+    outline: 2px solid #E9C358;
     outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.30);
 }
 
 body.student-registration .registration-input-icon {
@@ -209,18 +291,23 @@ body.student-registration .registration-input-icon {
     justify-content: center;
 }
 
-/* Keep the lock above the password visibility wrapper. */
+/* Keep lock icon above the password visibility wrapper */
 body.student-registration .registration-password-fields .registration-input-icon {
     z-index: 1;
 }
 
 body.student-registration .registration-input-icon i {
-    color: rgba(237, 247, 240, 0.82);
+    color: #A8CBB6;
+    transition: color 160ms ease;
+}
+
+body.student-registration .group\/input:focus-within .registration-input-icon i {
+    color: #E9C358;
 }
 
 body.student-registration .registration-lrn-badge {
     position: absolute;
-    right: 10px;
+    right: 9px;
     top: 50%;
     transform: translateY(-50%);
     padding: 3px 8px;
@@ -228,17 +315,17 @@ body.student-registration .registration-lrn-badge {
     font-size: 11px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    background: #0b5f30;
-    border: 1px solid #b9d8c166;
-    color: #edf7f0;
+    background: #0E4728;
+    border: 1px solid rgba(217, 228, 200, 0.38);
+    color: #DFEEE5;
     pointer-events: none;
-    transition: all 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 body.student-registration .registration-lrn-badge.is-complete {
-    background: #eac255;
-    border-color: #f5d875;
-    color: #164c2c;
+    background: #E9C358;
+    border-color: #F2D479;
+    color: #10331E;
 }
 
 body.student-registration .registration-school-fields {
@@ -265,8 +352,8 @@ body.student-registration .registration-select {
 }
 
 body.student-registration select option {
-    background: #064923;
-    color: #ffffff;
+    background: #08341C;
+    color: #FFFEFC;
 }
 
 body.student-registration .registration-select-chevron {
@@ -275,13 +362,13 @@ body.student-registration .registration-select-chevron {
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
-    color: #edf7f0;
+    color: #CBE0D3;
 }
 
 body.student-registration .registration-help {
     font-size: 12px;
-    line-height: 1.45;
-    color: #d6eadc;
+    line-height: 1.5;
+    color: #C4DDD0;
     margin: 0 0 0 2px;
 }
 
@@ -307,66 +394,101 @@ body.student-registration .registration-chip {
     font-size: 12px;
     font-weight: 600;
     line-height: 1.2;
-    background: #06401e;
-    border: 1px solid #c7dba033;
-    color: rgba(255, 255, 255, 0.9);
-    transition: all 160ms ease;
+    background: #072B17;
+    border: 1px solid rgba(217, 228, 200, 0.24);
+    color: #D8EAE0;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 body.student-registration .registration-chip.is-met {
-    background: rgba(52, 211, 153, 0.2);
-    border-color: rgba(110, 231, 183, 0.6);
-    color: #d1fae5;
+    background: rgba(42, 168, 108, 0.22);
+    border-color: rgba(110, 231, 183, 0.58);
+    color: #D4FCE6;
 }
 
+/* Unified inset password visibility pill matching Login */
 body.student-registration .password-control input {
-    padding-right: 76px !important;
+    padding-right: 82px !important;
 }
 
-/* Match Login password visibility button */
 body.student-registration .password-control .password-visibility {
-    right: 6px;
-    min-width: 52px;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 56px;
+    height: 34px;
     min-height: 34px;
-    padding: 4px 10px;
+    padding: 0 11px;
     border-radius: 8px;
-    font-size: 12px;
+    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #fff4c7;
-    background: #064923;
-    border: 1px solid rgba(255, 244, 199, 0.2);
+    letter-spacing: 0.015em;
+    color: #F6DF93;
+    background: rgba(255, 254, 252, 0.08);
+    border: 1px solid rgba(217, 228, 200, 0.30);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 body.student-registration .password-control .password-visibility:hover {
-    background: #0b5f30;
+    background: rgba(233, 195, 88, 0.16);
+    border-color: rgba(233, 195, 88, 0.55);
+    color: #FFF4C7;
 }
 
+body.student-registration .password-control .password-visibility:focus-visible {
+    outline: 2px solid #E9C358;
+    outline-offset: 2px;
+    box-shadow: var(--ss-focus-ring, 0 0 0 3px rgba(200, 150, 30, 0.35));
+}
+
+/* Terms & Privacy custom checkbox container */
 body.student-registration .registration-consent {
     margin-top: 2px;
-    padding: 4px 6px;
-    border-radius: 14px;
-    background: #06401e80;
-    border: 1px solid #c7dba026;
+    padding: 6px 8px;
+    border-radius: var(--ss-radius-sm, 10px);
+    background: #072B17;
+    border: 1px solid rgba(217, 228, 200, 0.24);
+}
+
+body.student-registration .registration-consent .consent-checkbox-box {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid rgba(217, 228, 200, 0.65);
+    border-radius: 6px;
+    background: #08341C;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+body.student-registration #terms:checked + .consent-checkbox-box {
+    background: #E9C358;
+    border-color: #E9C358;
 }
 
 body.student-registration .registration-consent button {
-    color: #fff0a8;
+    color: #F6DF93;
 }
 
-body.student-registration #terms:focus-visible + div {
-    outline: 3px solid #fff4c7;
-    outline-offset: 3px;
+body.student-registration .registration-consent button:hover {
+    color: #FFF4C7;
+}
+
+body.student-registration #terms:focus-visible + .consent-checkbox-box {
+    outline: 2px solid #E9C358;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(233, 195, 88, 0.30);
 }
 
 body.student-registration .registration-form > .registration-feedback {
     grid-column: 1 / -1;
-    border: 1px solid #edb6aa;
-    border-radius: 12px;
-    background: #06401e;
-    color: #fff2ed;
+    border: 1px solid rgba(242, 168, 158, 0.55);
+    border-left: 4px solid #E57373;
+    border-radius: var(--ss-radius-sm, 10px);
+    background: #072B17;
+    color: #FFF1EE;
     padding: 12px 14px;
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
     line-height: 1.5;
 }
 
@@ -378,23 +500,42 @@ body.student-registration .registration-form > div:has([role=alert]) {
     grid-column: 1 / -1;
 }
 
-/* Match Login gold submit button */
+/* Antique gold submit button matching Login (steady, no shimmer, no shadow jumps) */
+body.student-registration .registration-form #submitBtn,
+body.student-registration #confirmSubmitBtn {
+    border-radius: var(--ss-radius-sm, 10px);
+    background: #E9C358;
+    border: 1px solid #F2D479;
+    color: #10331E;
+    box-shadow: 0 2px 6px rgba(6, 26, 15, 0.28), inset 0 1px 0 rgba(255, 250, 230, 0.55);
+    transform: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
 body.student-registration .registration-form #submitBtn {
     height: 52px;
     min-height: 52px;
-    border-radius: 14px;
     margin-top: 4px;
-    background: #eac255;
-    border: 1px solid #f5d875;
-    color: #164c2c;
-    box-shadow: 0 5px 12px -7px #05341880, inset 0 1px #fff4c780;
+}
+
+body.student-registration .submit-btn::after {
+    display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    body.student-registration .registration-form #submitBtn:hover:not(:disabled) {
-        background: #f5d875;
-        box-shadow: 0 7px 16px -7px #05341880, inset 0 1px #fff4c780;
+    body.student-registration .registration-form #submitBtn:hover:not(:disabled),
+    body.student-registration #confirmSubmitBtn:hover:not(:disabled) {
+        background: #F2D06B;
+        border-color: #F7DE91;
+        box-shadow: 0 2px 6px rgba(6, 26, 15, 0.28), inset 0 1px 0 rgba(255, 250, 230, 0.65);
+        transform: none;
     }
+}
+
+body.student-registration .registration-form #submitBtn:active:not(:disabled),
+body.student-registration #confirmSubmitBtn:active:not(:disabled) {
+    background: #DFB544;
+    transform: none;
 }
 
 body.student-registration .registration-form #submitBtn:disabled {
@@ -404,25 +545,68 @@ body.student-registration .registration-form #submitBtn:disabled {
 }
 
 body.student-registration .student-card > .registration-footer {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid #dce8bc2e;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(217, 228, 200, 0.22);
 }
 
 body.student-registration .student-card > .registration-footer a {
-    color: #fff0a8;
+    color: #F6DF93;
+}
+
+body.student-registration .student-card > .registration-footer a:hover {
+    color: #FFF4C7;
 }
 
 body.student-registration ::selection {
-    background: #eac255;
-    color: #164c2c;
+    background: #E9C358;
+    color: #10331E;
+}
+
+/* Harmonized botanical modals (#termsModal & #confirmRegistrationModal) */
+body.student-registration .reg-modal-box {
+    background: #0E4728;
+    border: 1px solid rgba(217, 228, 200, 0.72);
+    border-radius: var(--ss-radius-lg, 22px);
+    box-shadow: var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56));
+}
+
+body.student-registration .reg-modal-header {
+    background: #0A371E;
+    border-bottom: 1px solid rgba(217, 228, 200, 0.22);
+}
+
+body.student-registration .reg-modal-header h2 {
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-variation-settings: "SOFT" 50;
+    color: #FFFEFC;
+}
+
+body.student-registration .reg-modal-header p {
+    color: #CBE0D3;
+}
+
+body.student-registration .reg-modal-footer {
+    background: #0A371E;
+    border-top: 1px solid rgba(217, 228, 200, 0.22);
+}
+
+body.student-registration #termsContentBox h3 {
+    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-variation-settings: "SOFT" 50;
+    color: #F6DF93;
+}
+
+body.student-registration #termsContentBox .custom-scrollbar p,
+body.student-registration #termsContentBox .custom-scrollbar li {
+    color: #E5F0E9;
 }
 
 body.student-registration .confirm-summary-list {
     margin: 0;
-    border-radius: 14px;
-    background: #064923;
-    border: 1px solid #b9d8c155;
+    border-radius: var(--ss-radius-md, 16px);
+    background: #08341C;
+    border: 1px solid rgba(217, 228, 200, 0.32);
     overflow: hidden;
 }
 
@@ -430,11 +614,11 @@ body.student-registration .confirm-summary-row {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 8px 12px;
+    padding: 9px 14px;
 }
 
 body.student-registration .confirm-summary-row + .confirm-summary-row {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(217, 228, 200, 0.14);
 }
 
 body.student-registration .confirm-summary-row dt {
@@ -442,7 +626,7 @@ body.student-registration .confirm-summary-row dt {
     flex-shrink: 0;
     font-size: 12px;
     font-weight: 700;
-    color: #d6eadc;
+    color: #C2DACE;
 }
 
 body.student-registration .confirm-summary-row dd {
@@ -452,7 +636,7 @@ body.student-registration .confirm-summary-row dd {
     font-size: 14px;
     font-weight: 700;
     line-height: 1.35;
-    color: #ffffff;
+    color: #FFFEFC;
 }
 
 @media (min-width: 480px) {
@@ -461,7 +645,7 @@ body.student-registration .confirm-summary-row dd {
         align-items: baseline;
         justify-content: space-between;
         gap: 16px;
-        padding: 11px 14px;
+        padding: 11px 16px;
     }
 
     body.student-registration .confirm-summary-row dd {
@@ -473,35 +657,28 @@ body.student-registration .confirm-summary-row dd {
 body.student-registration .confirm-modal-note {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 9px;
     margin: 0;
-    padding: 8px 11px;
-    border-radius: 12px;
-    background: #06401e;
-    border: 1px solid #eac25555;
-    font-size: 12px;
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.92);
-}
-
-@media (min-width: 640px) {
-    body.student-registration .confirm-modal-note {
-        gap: 9px;
-        padding: 10px 12px;
-        font-size: 12.5px;
-        line-height: 1.45;
-    }
+    padding: 10px 12px;
+    border-radius: var(--ss-radius-sm, 10px);
+    background: #072B17;
+    border: 1px solid rgba(233, 195, 88, 0.38);
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #E2EFE7;
 }
 
 body.student-registration .confirm-btn-secondary {
-    background: #064923;
-    border: 1px solid #b9d8c188;
-    color: #ffffff;
+    background: #08341C;
+    border: 1px solid rgba(217, 228, 200, 0.45);
+    border-radius: var(--ss-radius-sm, 10px);
+    color: #FFFEFC;
+    transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 body.student-registration .confirm-btn-secondary:hover:not(:disabled) {
-    background: #0d6c37;
-    border-color: #e1e8ca;
+    background: #124C2C;
+    border-color: #D9E4C8;
 }
 
 body.student-registration .confirm-btn-secondary:disabled,
@@ -547,7 +724,7 @@ body.student-registration #confirmSubmitBtn:disabled {
     }
 
     body.student-registration.registration-illustrated .login-scene::after {
-        background: #23483214;
+        background: rgba(10, 34, 20, 0.14);
     }
 
     body.student-registration .registration-shell {
@@ -556,7 +733,7 @@ body.student-registration #confirmSubmitBtn:disabled {
     }
 
     body.student-registration .student-card {
-        border-radius: 20px;
+        border-radius: var(--ss-radius-md, 16px);
         padding: 24px 20px;
     }
 
