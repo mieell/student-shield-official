@@ -16,24 +16,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Nunito', 'system-ui', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif'],
-                        display: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Nunito', 'system-ui', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif'],
+                        display: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
-                            100: '#F1F4EF',
-                            200: '#DCE4DE',
-                            300: '#C2D0C6',
+                            50: '#F4F7F5',
+                            100: '#F4F7F5',
+                            200: '#CFD9D4',
+                            300: '#AAB8B1',
                             400: '#8DA094',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314238',
                             800: '#223128',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF3EF',
@@ -44,7 +44,7 @@
                             700: '#8B2D1F',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E5BC54', bright: '#FDF6E2', dark: '#9A7214' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#B5881D' },
                         calm: {
                             50: '#F2F7F3',
                             100: '#E2EFE6',
@@ -53,7 +53,7 @@
                             400: '#6BA27F',
                             500: '#3D7D56',
                             600: '#27633F',
-                            700: '#1B4D30',
+                            700: '#235D3A',
                             800: '#143B24',
                             900: '#0E2919',
                         }
@@ -66,31 +66,31 @@
     <style>
         /* Botanical Sanctuary — Student Dashboard */
         body.student-home.student-sanctuary {
-            --sanctuary-canvas: var(--ss-canvas, #F6F5F0);
-            --sanctuary-surface: var(--ss-surface, #FFFEFC);
-            --sanctuary-soft: var(--ss-surface-soft, #F1F4EF);
-            --sanctuary-warm: var(--ss-surface-warm, #FCF9F0);
-            --sanctuary-forest: var(--ss-forest, #1B4D30);
-            --sanctuary-forest-deep: var(--ss-forest-deep, #123621);
+            --sanctuary-canvas: var(--ss-canvas, #F4F7F5);
+            --sanctuary-surface: var(--ss-surface, #FFFFFF);
+            --sanctuary-soft: var(--ss-surface-soft, #F4F7F5);
+            --sanctuary-warm: var(--ss-surface-warm, #F6FAF7);
+            --sanctuary-forest: var(--ss-forest, #235D3A);
+            --sanctuary-forest-deep: var(--ss-forest-deep, #12331F);
             --sanctuary-forest-soft: var(--ss-forest-soft, #E9F2EC);
-            --sanctuary-gold: var(--ss-gold, #C8961E);
-            --sanctuary-gold-soft: var(--ss-gold-soft, #FDF6E2);
-            --sanctuary-border: var(--ss-border, #DCE4DE);
-            --sanctuary-border-strong: var(--ss-border-strong, #C2D0C6);
-            --sanctuary-ink: var(--ss-ink, #17231C);
-            --sanctuary-ink-secondary: var(--ss-ink-secondary, #43544A);
-            --sanctuary-ink-muted: var(--ss-ink-muted, #5A6D62);
-            --sanctuary-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
-            --sanctuary-display: var(--ss-font-display, 'Fraunces', Georgia, serif);
-            --sanctuary-sans: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+            --sanctuary-gold: var(--ss-gold, #D9AA2E);
+            --sanctuary-gold-soft: var(--ss-gold-soft, #FFF4C7);
+            --sanctuary-border: var(--ss-border, #CFD9D4);
+            --sanctuary-border-strong: var(--ss-border-strong, #AAB8B1);
+            --sanctuary-ink: var(--ss-ink, #212825);
+            --sanctuary-ink-secondary: var(--ss-ink-secondary, #4D5D55);
+            --sanctuary-ink-muted: var(--ss-ink-muted, #61756B);
+            --sanctuary-shadow: 0 2px 4px -1px rgba(18, 51, 31, .05), 0 12px 28px -12px rgba(18, 51, 31, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+            --sanctuary-display: var(--ss-font-display, 'Nunito', sans-serif);
+            --sanctuary-sans: var(--ss-font-sans, 'Inter', sans-serif);
 
             font-family: var(--sanctuary-sans);
             color: var(--sanctuary-ink);
             background-color: var(--sanctuary-canvas);
             background-image:
-                radial-gradient(ellipse 68% 48% at 12% 6%, rgba(27, 77, 48, 0.07) 0%, transparent 62%),
-                radial-gradient(ellipse 54% 44% at 88% 12%, rgba(200, 150, 30, 0.08) 0%, transparent 58%),
-                radial-gradient(ellipse 64% 48% at 50% 100%, rgba(27, 77, 48, 0.05) 0%, transparent 64%);
+                radial-gradient(ellipse 68% 48% at 12% 6%, rgba(35, 93, 58, 0.07) 0%, transparent 62%),
+                radial-gradient(ellipse 54% 44% at 88% 12%, rgba(217, 170, 46, 0.08) 0%, transparent 58%),
+                radial-gradient(ellipse 64% 48% at 50% 100%, rgba(35, 93, 58, 0.05) 0%, transparent 64%);
             background-attachment: fixed;
         }
 
@@ -108,7 +108,7 @@
         body.student-home.student-sanctuary :is(a, button):focus-visible {
             outline: 2px solid var(--sanctuary-gold);
             outline-offset: 2px;
-            box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+            box-shadow: 0 0 0 3px rgba(217, 170, 46, 0.35);
         }
 
         /* Top Navigation Bar */
@@ -122,7 +122,7 @@
             justify-content: space-between;
             gap: 16px;
             padding: 14px max(20px, calc((100% - 1140px) / 2 + 28px));
-            background: rgba(255, 254, 252, 0.86);
+            background: rgba(255, 255, 255, 0.86);
             -webkit-backdrop-filter: blur(12px);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--sanctuary-border);
@@ -229,7 +229,7 @@
             height: 122px;
             object-fit: contain;
             margin: 0 auto 14px;
-            filter: drop-shadow(0 10px 20px rgba(18, 54, 33, 0.09));
+            filter: drop-shadow(0 10px 20px rgba(18, 51, 31, 0.09));
         }
 
         body.student-home.student-sanctuary .student-home-intro h1 {
@@ -240,7 +240,6 @@
             letter-spacing: -0.028em;
             color: var(--sanctuary-ink);
             margin: 0 auto 12px;
-            font-variation-settings: "SOFT" 50, "opsz" 48;
             text-wrap: balance;
         }
 
@@ -380,8 +379,8 @@
             body.student-home.student-sanctuary .student-home-actions > a.sanctuary-card--vent:hover {
                 transform: translateY(-4px);
                 border-color: var(--sanctuary-forest);
-                background: #FFFEFC;
-                box-shadow: 0 8px 20px -8px rgba(27, 77, 48, 0.16), 0 24px 44px -18px rgba(27, 77, 48, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                background: #FFFFFF;
+                box-shadow: 0 8px 20px -8px rgba(35, 93, 58, 0.16), 0 24px 44px -18px rgba(35, 93, 58, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             }
             body.student-home.student-sanctuary .student-home-actions > a.sanctuary-card--vent:hover .student-choice-icon {
                 background: #DCECE1;
@@ -394,7 +393,7 @@
             body.student-home.student-sanctuary .student-home-actions > a.sanctuary-card--report:hover {
                 transform: translateY(-4px);
                 border-color: #B85A32;
-                background: #FFFEFC;
+                background: #FFFFFF;
                 box-shadow: 0 8px 20px -8px rgba(168, 74, 36, 0.15), 0 24px 44px -18px rgba(168, 74, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             }
             body.student-home.student-sanctuary .student-home-actions > a.sanctuary-card--report:hover .student-choice-icon {
@@ -577,11 +576,11 @@
             <?php if (!empty($isLocked)): ?>
             <!-- LOCKED: Student cannot file reports -->
             <div class="glass-card sanctuary-card sanctuary-card--report sanctuary-card--locked opacity-65 cursor-not-allowed select-none">
-                <div class="absolute inset-0 bg-[#17231C]/10 backdrop-blur-[1.5px] rounded-[22px] z-10 flex items-center justify-center p-4">
-                    <div class="bg-[#FFFEFC] rounded-2xl px-6 py-4 shadow-lg text-center border border-[#EBC5C1]">
+                <div class="absolute inset-0 bg-[#212825]/10 backdrop-blur-[1.5px] rounded-[22px] z-10 flex items-center justify-center p-4">
+                    <div class="bg-[#FFFFFF] rounded-2xl px-6 py-4 shadow-lg text-center border border-[#EBC5C1]">
                         <svg class="w-8 h-8 text-[#A83A28] mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                         <p class="text-[#8B2D1F] font-bold text-sm">Reporting Suspended</p>
-                        <p class="text-[#5A6D62] text-xs mt-1">Visit the Guidance Office</p>
+                        <p class="text-[#61756B] text-xs mt-1">Visit the Guidance Office</p>
                     </div>
                 </div>
                 <div class="student-choice-icon">
@@ -636,22 +635,22 @@
     <?php $strikes = $falseReportStrikes ?? 0; ?>
     <?php if ($strikes >= 1 && $strikes < 3 && empty($isLocked)): ?>
     <div id="strikeWarningModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4" style="background: rgba(23, 35, 28, 0.55); backdrop-filter: blur(6px);">
-        <div class="bg-[#FFFEFC] border border-[#DCE4DE] rounded-[22px] shadow-2xl max-w-md w-full p-8 text-center relative animate-[scaleIn_0.3s_ease-out]">
+        <div class="bg-[#FFFFFF] border border-[#CFD9D4] rounded-[22px] shadow-2xl max-w-md w-full p-8 text-center relative animate-[scaleIn_0.3s_ease-out]">
 
             <?php if ($strikes === 1): ?>
             <!-- STRIKE 1: Gentle Warning -->
-            <div class="w-16 h-16 rounded-2xl bg-[#FDF6E2] text-[#9A7214] flex items-center justify-center mx-auto mb-5 border border-[#E8D093]">
+            <div class="w-16 h-16 rounded-2xl bg-[#FFF4C7] text-[#B5881D] flex items-center justify-center mx-auto mb-5 border border-[#E8D093]">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
-            <h3 class="text-2xl font-heading font-semibold text-[#17231C] mb-2">Accountability Notice</h3>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF6E2] text-[#785609] text-xs font-bold mb-4 border border-[#E8D093]">
-                <span class="w-2 h-2 rounded-full bg-[#C8961E]"></span> Strike 1 of 3
+            <h3 class="text-2xl font-heading font-semibold text-[#212825] mb-2">Accountability Notice</h3>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4C7] text-[#785609] text-xs font-bold mb-4 border border-[#E8D093]">
+                <span class="w-2 h-2 rounded-full bg-[#D9AA2E]"></span> Strike 1 of 3
             </div>
-            <p class="text-[#43544A] text-sm leading-relaxed mb-5">
+            <p class="text-[#4D5D55] text-sm leading-relaxed mb-5">
                 One of your recent incident reports was reviewed and <strong class="text-[#A83A28]">flagged as a false report</strong> by the school counselor.
                 StudentShield is a serious safety tool designed to protect students. Please use it responsibly.
             </p>
-            <p class="text-[#5A6D62] text-xs mb-6">Filing false reports wastes school resources and could put innocent people at risk.</p>
+            <p class="text-[#61756B] text-xs mb-6">Filing false reports wastes school resources and could put innocent people at risk.</p>
 
             <?php elseif ($strikes === 2): ?>
             <!-- STRIKE 2: Final Warning — Parent will be notified -->
@@ -662,7 +661,7 @@
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF1F0] text-[#8B2D1F] text-xs font-bold mb-4 border border-[#EBC5C1]">
                 <span class="w-2 h-2 rounded-full bg-[#C24634] animate-pulse"></span> Strike 2 of 3
             </div>
-            <p class="text-[#43544A] text-sm leading-relaxed mb-4">
+            <p class="text-[#4D5D55] text-sm leading-relaxed mb-4">
                 You now have <strong class="text-[#A83A28]">2 reports flagged as false</strong>. Your parent/guardian has been notified of this behavior.
             </p>
             <div class="bg-[#FDF3EF] border border-[#EBC5C1] rounded-2xl p-4 mb-6">
@@ -673,7 +672,7 @@
             <?php endif; ?>
 
             <button onclick="document.getElementById('strikeWarningModal').remove()"
-                    class="w-full min-h-[46px] bg-[#1B4D30] hover:bg-[#123621] text-[#FFFEFC] font-bold py-3 rounded-[10px] text-sm transition-colors shadow-sm cursor-pointer">
+                    class="w-full min-h-[46px] bg-[#235D3A] hover:bg-[#12331F] text-[#FFFFFF] font-bold py-3 rounded-[10px] text-sm transition-colors shadow-sm cursor-pointer">
                 I Understand
             </button>
         </div>
@@ -689,7 +688,7 @@
     <?php if (!empty($isLocked)): ?>
     <!-- STRIKE 3: FULL LOCK OVERLAY -->
     <div class="fixed inset-0 z-[9998] flex items-center justify-center p-4" style="background: rgba(23, 35, 28, 0.72); backdrop-filter: blur(8px);">
-        <div class="bg-[#FFFEFC] border border-[#DCE4DE] rounded-[22px] shadow-2xl max-w-lg w-full p-6 sm:p-10 text-center">
+        <div class="bg-[#FFFFFF] border border-[#CFD9D4] rounded-[22px] shadow-2xl max-w-lg w-full p-6 sm:p-10 text-center">
             <div class="w-18 h-18 rounded-2xl bg-[#FDF1F0] text-[#A83A28] flex items-center justify-center mx-auto mb-5 p-4 border border-[#EBC5C1]">
                 <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
             </div>
@@ -697,21 +696,21 @@
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF1F0] text-[#8B2D1F] text-xs font-bold mb-5 border border-[#EBC5C1]">
                 <span class="w-2 h-2 rounded-full bg-[#C24634]"></span> Bullying reporting restricted
             </div>
-            <p class="text-[#43544A] text-sm leading-relaxed mb-4">
+            <p class="text-[#4D5D55] text-sm leading-relaxed mb-4">
                 Your incident reporting access has been <strong class="text-[#A83A28]">temporarily suspended</strong>.
                 This action was taken to protect other students and maintain the integrity of the reporting system.
             </p>
-            <div class="bg-[#FCF9F0] border border-[#E7D9B4] rounded-2xl p-4 mb-6">
+            <div class="bg-[#F6FAF7] border border-[#E7D9B4] rounded-2xl p-4 mb-6">
                 <p class="text-[#6B4C07] text-xs font-bold leading-relaxed">
                     To restore your reporting privileges, please visit the <strong>Guidance Office</strong> for a disciplinary meeting.
                     You may still access the <strong>Safe Space (Vent)</strong> feature.
                 </p>
             </div>
-            <a href="<?= base_url('student/vent') ?>" class="block w-full min-h-[46px] bg-[#1B4D30] hover:bg-[#123621] text-[#FFFEFC] font-bold py-3.5 rounded-[10px] text-sm transition-colors shadow-sm mb-3 no-underline">
+            <a href="<?= base_url('student/vent') ?>" class="block w-full min-h-[46px] bg-[#235D3A] hover:bg-[#12331F] text-[#FFFFFF] font-bold py-3.5 rounded-[10px] text-sm transition-colors shadow-sm mb-3 no-underline">
                 Go to Safe Space Instead
             </a>
             <form action="<?= base_url('logout') ?>" method="POST" class="inline w-full"><?= csrf_field() ?>
-                <button type="submit" class="w-full min-h-[46px] bg-[#F1F4EF] hover:bg-[#E2EBE4] text-[#43544A] font-bold py-3 rounded-[10px] text-sm transition-colors border border-[#DCE4DE] cursor-pointer">
+                <button type="submit" class="w-full min-h-[46px] bg-[#F4F7F5] hover:bg-[#E2EBE4] text-[#4D5D55] font-bold py-3 rounded-[10px] text-sm transition-colors border border-[#CFD9D4] cursor-pointer">
                     Sign Out
                 </button>
             </form>

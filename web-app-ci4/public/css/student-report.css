@@ -1,8 +1,8 @@
 /* Incident Reporting, Student Directory Picker, My Reports, and My Vents Tracker ("Botanical Sanctuary") */
 .student-form-page--report .student-entry-form input[type="text"],
 .student-form-page--report .report-description .textarea-field {
-    background: var(--ss-surface, #FFFEFC);
-    box-shadow: inset 0 1px 2px rgba(18, 54, 33, 0.03);
+    background: var(--ss-surface, #FFFFFF);
+    box-shadow: inset 0 1px 2px rgba(18, 51, 31, 0.03);
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -34,10 +34,10 @@ body.student-form-page--report .report-urgent-note {
     margin: 0;
     padding: 14px 18px;
     border: 1px solid #E7D29C;
-    border-left: 4px solid var(--ss-gold, #C8961E);
+    border-left: 4px solid var(--ss-gold, #D9AA2E);
     border-radius: 14px;
-    background: var(--ss-surface-warm, #FCF9F0);
-    color: var(--ss-ink, #17231C);
+    background: var(--ss-surface-warm, #F6FAF7);
+    color: var(--ss-ink, #212825);
     font-size: 14.5px;
     line-height: 1.55;
 }
@@ -52,7 +52,7 @@ body.student-form-page--report .report-expectation-note {
     padding: 0 4px;
     border: 0;
     background: transparent;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -81,9 +81,9 @@ body.student-form-page--report .vent-workspace {
 
 body.student-form-page--report .student-entry-form {
     border-radius: 22px;
-    border: 1px solid var(--ss-border, #DCE4DE);
-    background: var(--ss-surface, #FFFEFC);
-    box-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+    border: 1px solid var(--ss-border, #CFD9D4);
+    background: var(--ss-surface, #FFFFFF);
+    box-shadow: 0 2px 4px -1px rgba(18, 51, 31, .05), 0 12px 28px -12px rgba(18, 51, 31, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
 }
 
 .student-form-page--report .report-fields {
@@ -97,8 +97,8 @@ body.student-form-page--report .student-entry-form {
 .student-form-page--report .role-prompt {
     display: block;
     margin-bottom: 8px;
-    color: var(--ss-ink, #17231C);
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    color: var(--ss-ink, #212825);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 15px;
     font-weight: 700;
     line-height: 1.45;
@@ -115,28 +115,28 @@ body.student-form-page--report .student-entry-form {
     min-height: 54px;
     padding: 12px 16px 12px 48px;
     border-radius: 12px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
-    color: var(--ss-ink-secondary, #43544A);
-    background: var(--ss-surface, #FFFEFC);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
+    color: var(--ss-ink-secondary, #4D5D55);
+    background: var(--ss-surface, #FFFFFF);
     font-size: 14.5px;
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.03);
+    box-shadow: 0 1px 2px rgba(18, 51, 31, 0.03);
     cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 .student-form-page--report .role-btn:hover {
-    background: var(--ss-surface-soft, #F1F4EF);
-    border-color: var(--ss-forest, #1B4D30);
-    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface-soft, #F4F7F5);
+    border-color: var(--ss-forest, #235D3A);
+    color: var(--ss-forest, #235D3A);
 }
 
 .student-form-page--report .role-btn.active {
-    color: var(--ss-forest-deep, #123621);
+    color: var(--ss-forest-deep, #12331F);
     background: var(--ss-forest-soft, #E9F2EC);
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px var(--ss-forest, #1B4D30);
+    box-shadow: inset 0 0 0 1px var(--ss-forest, #235D3A);
 }
 
 .student-form-page--report .role-btn svg,
@@ -154,14 +154,14 @@ body.student-form-page--report .student-entry-form {
     height: 20px;
     border: 2px solid #8EA396;
     border-radius: 50%;
-    background: var(--ss-surface, #FFFEFC);
+    background: var(--ss-surface, #FFFFFF);
     transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .student-form-page--report .role-btn.active::before {
-    border-color: var(--ss-forest, #1B4D30);
-    background: var(--ss-forest, #1B4D30);
-    box-shadow: inset 0 0 0 4px var(--ss-surface, #FFFEFC);
+    border-color: var(--ss-forest, #235D3A);
+    background: var(--ss-forest, #235D3A);
+    box-shadow: inset 0 0 0 4px var(--ss-surface, #FFFFFF);
 }
 
 .student-form-page--report .report-people {
@@ -170,7 +170,7 @@ body.student-form-page--report .student-entry-form {
 
 .student-form-page--report .report-description {
     padding-top: 20px;
-    border-top: 1px solid var(--ss-border, #DCE4DE);
+    border-top: 1px solid var(--ss-border, #CFD9D4);
 }
 
 .student-form-page--report .field-heading {
@@ -185,7 +185,7 @@ body.student-form-page--report .student-entry-form {
     margin: 0 0 12px;
     font-size: 13.5px;
     line-height: 1.55;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
 }
 
 .student-form-page--report .report-description .textarea-field {
@@ -203,9 +203,9 @@ body.student-workspace-page .report-upload {
     gap: 16px;
     min-height: 88px;
     padding: 16px 20px;
-    border: 1.5px dashed var(--ss-border-strong, #C2D0C6);
+    border: 1.5px dashed var(--ss-border-strong, #AAB8B1);
     border-radius: 16px;
-    background: var(--ss-surface-soft, #F1F4EF);
+    background: var(--ss-surface-soft, #F4F7F5);
     transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -213,13 +213,13 @@ body.student-workspace-page .report-upload {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: var(--ss-surface, #FFFEFC);
-    border: 1px solid var(--ss-border, #DCE4DE);
+    background: var(--ss-surface, #FFFFFF);
+    border: 1px solid var(--ss-border, #CFD9D4);
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    color: var(--ss-forest, #1B4D30);
-    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.04);
+    color: var(--ss-forest, #235D3A);
+    box-shadow: 0 1px 2px rgba(18, 51, 31, 0.04);
 }
 
 .report-upload-icon svg,
@@ -227,14 +227,14 @@ body.student-workspace-page .report-upload {
     width: 22px;
     height: 22px;
     flex-shrink: 0;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
 }
 
 .report-upload-copy {
     display: block;
     flex: 1;
     min-width: 0;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.45;
@@ -246,7 +246,7 @@ body.student-workspace-page .report-upload {
 }
 
 .report-upload-copy #evidenceHelp {
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
     font-size: 12.5px;
     font-weight: 400;
     margin-top: 2px;
@@ -256,9 +256,9 @@ body.student-workspace-page .report-upload {
     flex-shrink: 0;
     padding: 10px 18px;
     border-radius: 10px;
-    border: 1px solid var(--ss-forest, #1B4D30);
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-forest, #1B4D30);
+    border: 1px solid var(--ss-forest, #235D3A);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-forest, #235D3A);
     font-size: 13.5px;
     font-weight: 700;
     transition: background-color 150ms ease, color 150ms ease;
@@ -278,29 +278,29 @@ body.student-workspace-page .report-upload {
 }
 
 .report-upload:hover {
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
     background: var(--ss-forest-soft, #E9F2EC);
 }
 
 .report-upload:hover .report-upload-button {
-    background: var(--ss-forest, #1B4D30);
-    color: #FFFEFC;
+    background: var(--ss-forest, #235D3A);
+    color: #FFFFFF;
 }
 
 .report-upload:focus-within {
-    outline: 2px solid var(--ss-gold, #C8961E);
+    outline: 2px solid var(--ss-gold, #D9AA2E);
     outline-offset: 2px;
-    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+    box-shadow: 0 0 0 3px rgba(217, 170, 46, 0.35);
 }
 
 .report-upload.report-upload--has-file {
     border-style: solid;
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
     background: var(--ss-forest-soft, #E9F2EC);
 }
 
 .report-upload.report-upload--has-file #evidenceFileName {
-    color: var(--ss-forest-deep, #123621);
+    color: var(--ss-forest-deep, #12331F);
     font-weight: 700;
 }
 
@@ -312,7 +312,7 @@ body.student-workspace-page .report-upload {
     flex-wrap: wrap;
     gap: 12px;
     padding-top: 18px;
-    border-top: 1px solid var(--ss-border, #DCE4DE);
+    border-top: 1px solid var(--ss-border, #CFD9D4);
 }
 
 .student-form-page--report .report-actions #saveDraftBtn {
@@ -322,22 +322,22 @@ body.student-workspace-page .report-upload {
     padding: 10px 20px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--ss-forest, #1B4D30);
-    background: var(--ss-surface, #FFFEFC);
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    color: var(--ss-forest, #235D3A);
+    background: var(--ss-surface, #FFFFFF);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: 10px;
     transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .student-form-page--report .report-actions #saveDraftBtn:hover {
     background: var(--ss-forest-soft, #E9F2EC);
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
 }
 
 .report-actions #saveDraftBtn svg {
     width: 18px;
     height: 18px;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
 }
 
 .student-form-page--report .report-actions #submitBtn {
@@ -353,7 +353,7 @@ body.student-workspace-page .report-upload {
     margin-top: -10px;
     font-size: 12.5px;
     line-height: 1.5;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
 }
 
 /* Guidance Rail Card */
@@ -361,15 +361,15 @@ body.student-form-page--report .report-guidance-card {
     padding: 26px;
     border: 1px solid #E7D9B4;
     border-radius: 22px;
-    background: var(--ss-surface-warm, #FCF9F0);
-    box-shadow: 0 2px 4px -1px rgba(18, 54, 33, .04), 0 10px 24px -12px rgba(18, 54, 33, .08);
+    background: var(--ss-surface-warm, #F6FAF7);
+    box-shadow: 0 2px 4px -1px rgba(18, 51, 31, .04), 0 10px 24px -12px rgba(18, 51, 31, .08);
 }
 
 .report-guidance-card > h2 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 24px;
     font-weight: 600;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     margin: 0 0 8px;
     padding-left: 0;
 }
@@ -389,7 +389,7 @@ body.student-form-page--report .report-guidance-card {
 .report-guidance-list li {
     position: relative;
     padding-left: 52px;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
     font-size: 14px;
     line-height: 1.55;
 }
@@ -404,7 +404,7 @@ body.student-form-page--report .report-guidance-card {
 }
 
 .report-guidance-list strong {
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     font-weight: 700;
     margin-bottom: 3px;
 }
@@ -418,7 +418,7 @@ body.student-form-page--report .report-guidance-card {
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: var(--ss-gold-soft, #FDF6E2);
+    background: var(--ss-gold-soft, #FFF4C7);
     border: 1px solid #E6D094;
     color: #7D5A0A;
 }
@@ -434,7 +434,7 @@ body.student-form-page--report .report-guidance-card {
 }
 
 .report-support .report-guidance-note h2 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 20px;
     font-weight: 600;
     margin: 0 0 6px;
@@ -448,10 +448,10 @@ body.student-form-page--report .report-guidance-card {
 
 .report-urgent h3 {
     margin: 0 0 6px;
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 18.5px;
     font-weight: 600;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
 }
 
 /* =========================================================
@@ -459,15 +459,15 @@ body.student-form-page--report .report-guidance-card {
    ========================================================= */
 .student-picker {
     padding: 16px;
-    border: 1px solid var(--ss-border, #DCE4DE);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: 16px;
-    background: var(--ss-surface-soft, #F1F4EF);
+    background: var(--ss-surface-soft, #F4F7F5);
 }
 
 .student-picker label {
     font-size: 12.5px !important;
     font-weight: 700 !important;
-    color: var(--ss-ink-secondary, #43544A) !important;
+    color: var(--ss-ink-secondary, #4D5D55) !important;
     margin-bottom: 5px !important;
 }
 
@@ -478,10 +478,10 @@ body.student-form-page--report .report-guidance-card {
     width: 100%;
     min-height: 46px;
     padding: 10px 14px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: 10px;
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-ink, #17231C);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-ink, #212825);
     font-size: 14.5px;
     line-height: 1.4;
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
@@ -490,16 +490,16 @@ body.student-form-page--report .report-guidance-card {
 .student-picker select:disabled,
 .student-picker input:disabled {
     background: #E8EEE9;
-    border-color: var(--ss-border, #DCE4DE);
-    color: var(--ss-ink-muted, #5A6D62);
+    border-color: var(--ss-border, #CFD9D4);
+    color: var(--ss-ink-muted, #61756B);
     cursor: not-allowed;
 }
 
 .student-picker select:focus-visible,
 .student-picker input:focus-visible {
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+    box-shadow: 0 0 0 3px rgba(217, 170, 46, 0.35);
 }
 
 .student-picker .directory-unlisted {
@@ -509,10 +509,10 @@ body.student-form-page--report .report-guidance-card {
     min-height: 38px;
     padding: 6px 12px;
     margin-top: 2px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: 9999px;
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-forest, #235D3A);
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
@@ -523,15 +523,15 @@ body.student-form-page--report .report-guidance-card {
 .student-picker .directory-unlisted:hover,
 .student-picker .directory-unlisted[aria-pressed="true"] {
     background: var(--ss-forest-soft, #E9F2EC);
-    border-color: var(--ss-forest, #1B4D30);
-    color: var(--ss-forest-deep, #123621);
+    border-color: var(--ss-forest, #235D3A);
+    color: var(--ss-forest-deep, #12331F);
 }
 
 .student-picker .directory-status {
     margin-top: 8px;
     font-size: 12.5px;
     line-height: 1.5;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
 }
 
 .directory-search-wrap {
@@ -544,17 +544,17 @@ body.student-form-page--report .report-guidance-card {
     inset-inline: 0;
     top: calc(100% - 6px);
     overflow: hidden;
-    border: 1px solid var(--ss-forest, #1B4D30);
+    border: 1px solid var(--ss-forest, #235D3A);
     border-radius: 12px;
-    background: var(--ss-surface, #FFFEFC);
-    box-shadow: 0 8px 24px -6px rgba(18, 54, 33, 0.22);
+    background: var(--ss-surface, #FFFFFF);
+    box-shadow: 0 8px 24px -6px rgba(18, 51, 31, 0.22);
 }
 
 .directory-popup-label {
     padding: 8px 14px;
     background: var(--ss-forest-soft, #E9F2EC);
-    border-bottom: 1px solid var(--ss-border, #DCE4DE);
-    color: var(--ss-forest-deep, #123621);
+    border-bottom: 1px solid var(--ss-border, #CFD9D4);
+    color: var(--ss-forest-deep, #12331F);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -572,8 +572,8 @@ body.student-form-page--report .report-guidance-card {
     padding: 10px 14px;
     border: 0;
     border-radius: 0;
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-ink, #17231C);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-ink, #212825);
     font-size: 14px;
     font-weight: 500;
     text-align: left;
@@ -584,14 +584,14 @@ body.student-form-page--report .report-guidance-card {
 }
 
 .student-picker button.directory-match + button.directory-match {
-    border-top: 1px solid var(--ss-border, #DCE4DE);
+    border-top: 1px solid var(--ss-border, #CFD9D4);
 }
 
 .student-picker button.directory-match:hover,
 .student-picker button.directory-match:focus-visible {
     background: var(--ss-forest-soft, #E9F2EC);
-    color: var(--ss-forest-deep, #123621);
-    outline: 2px solid var(--ss-gold, #C8961E);
+    color: var(--ss-forest-deep, #12331F);
+    outline: 2px solid var(--ss-gold, #D9AA2E);
     outline-offset: -2px;
 }
 
@@ -609,10 +609,10 @@ body.student-workspace-page .student-report-panel {
 
 body.student-workspace-page .student-report-tracker {
     margin-bottom: 0;
-    border: 1px solid var(--ss-border, #DCE4DE);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: 22px;
-    background: var(--ss-surface, #FFFEFC);
-    box-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+    background: var(--ss-surface, #FFFFFF);
+    box-shadow: 0 2px 4px -1px rgba(18, 51, 31, .05), 0 12px 28px -12px rgba(18, 51, 31, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
     overflow: hidden;
 }
 
@@ -623,7 +623,7 @@ body.student-workspace-page .student-report-tracker-body {
     gap: 16px;
     padding: 26px;
     font-size: 14.5px;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
 }
 
 body.student-workspace-page .student-report-tracker-body > p {
@@ -638,10 +638,10 @@ body.student-workspace-page .student-report-tracker-body > a {
     gap: 6px;
     min-height: 44px;
     padding: 8px 18px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: 10px;
-    background: var(--ss-surface-soft, #F1F4EF);
-    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface-soft, #F4F7F5);
+    color: var(--ss-forest, #235D3A);
     font-size: 13.5px;
     font-weight: 700;
     text-decoration: none;
@@ -650,7 +650,7 @@ body.student-workspace-page .student-report-tracker-body > a {
 
 body.student-workspace-page .student-report-tracker-body > a:hover {
     background: var(--ss-forest-soft, #E9F2EC);
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
 }
 
 /* Full-width empty state & pagination across grid columns */
@@ -669,18 +669,18 @@ body.student-workspace-page .student-report-tracker-body > a:hover {
     text-align: center;
     gap: 12px;
     padding: 40px 24px;
-    border: 1px dashed var(--ss-border-strong, #C2D0C6);
+    border: 1px dashed var(--ss-border-strong, #AAB8B1);
     border-radius: 16px;
-    background: var(--ss-surface-soft, #F1F4EF);
+    background: var(--ss-surface-soft, #F4F7F5);
 }
 
 .student-tracker-empty-icon {
     width: 52px;
     height: 52px;
     border-radius: 16px;
-    background: var(--ss-surface, #FFFEFC);
-    border: 1px solid var(--ss-border, #DCE4DE);
-    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface, #FFFFFF);
+    border: 1px solid var(--ss-border, #CFD9D4);
+    color: var(--ss-forest, #235D3A);
     display: grid;
     place-items: center;
 }
@@ -688,7 +688,7 @@ body.student-workspace-page .student-report-tracker-body > a:hover {
 .student-tracker-empty p {
     margin: 0;
     font-size: 15px;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
 }
 
 .student-tracker-empty a {
@@ -698,8 +698,8 @@ body.student-workspace-page .student-report-tracker-body > a:hover {
     min-height: 44px;
     padding: 10px 22px;
     border-radius: 10px;
-    background: var(--ss-forest, #1B4D30);
-    color: #FFFEFC;
+    background: var(--ss-forest, #235D3A);
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -707,7 +707,7 @@ body.student-workspace-page .student-report-tracker-body > a:hover {
 }
 
 .student-tracker-empty a:hover {
-    background: var(--ss-forest-deep, #123621);
+    background: var(--ss-forest-deep, #12331F);
 }
 
 .student-tracker-pagination {
@@ -724,10 +724,10 @@ body.student-workspace-page .student-report-tracker-body > a:hover {
     gap: 8px;
     min-height: 44px;
     padding: 10px 22px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: 9999px;
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-forest, #235D3A);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -736,7 +736,7 @@ body.student-workspace-page .student-report-tracker-body > a:hover {
 
 .student-tracker-pagination a:hover {
     background: var(--ss-forest-soft, #E9F2EC);
-    border-color: var(--ss-forest, #1B4D30);
+    border-color: var(--ss-forest, #235D3A);
 }
 
 /* Tracker Cards List */
@@ -751,19 +751,19 @@ body.student-workspace-page .student-report-tracker-body > ul {
 
 body.student-workspace-page .student-report-tracker-body > ul > li {
     padding: 20px 22px;
-    border: 1px solid var(--ss-border, #DCE4DE);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: 16px;
     background: #FCFDFB;
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 body.student-workspace-page .student-report-tracker-body > ul > li:hover {
-    border-color: var(--ss-border-strong, #C2D0C6);
-    box-shadow: 0 4px 16px -8px rgba(18, 54, 33, 0.1);
+    border-color: var(--ss-border-strong, #AAB8B1);
+    box-shadow: 0 4px 16px -8px rgba(18, 51, 31, 0.1);
 }
 
 body.student-workspace-page .student-report-tracker-body > ul > li.student-vent-entry--unread {
-    border-left: 4px solid var(--ss-gold, #C8961E);
+    border-left: 4px solid var(--ss-gold, #D9AA2E);
     background: #FFFDF8;
 }
 
@@ -778,7 +778,7 @@ body.student-workspace-page .student-report-tracker-body > ul > li > div {
 body.student-workspace-page .student-report-tracker-body > ul > li > div > strong {
     font-size: 16.5px;
     font-weight: 700;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     font-variant-numeric: tabular-nums;
 }
 
@@ -793,14 +793,14 @@ body.student-workspace-page .student-report-tracker-body > ul > li > div > stron
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--ss-gold, #C8961E);
+    background: var(--ss-gold, #D9AA2E);
     flex-shrink: 0;
 }
 
 .student-report-tracker-body > ul > li > p {
     margin: 10px 0 12px;
     line-height: 1.62;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
 }
 
 .student-vent-meta {
@@ -811,7 +811,7 @@ body.student-workspace-page .student-report-tracker-body > ul > li > div > stron
     gap: 12px;
     margin-top: 14px;
     padding-top: 12px;
-    border-top: 1px solid var(--ss-border, #DCE4DE);
+    border-top: 1px solid var(--ss-border, #CFD9D4);
 }
 
 .student-vent-meta .student-report-date {
@@ -831,14 +831,14 @@ body.student-workspace-page .student-report-status {
     border-radius: 9999px;
     border: 1px solid #C2D8C9;
     background: var(--ss-forest-soft, #E9F2EC);
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
     font-size: 12.5px;
     font-weight: 700;
     line-height: 1.3;
 }
 
 body.student-workspace-page .student-report-status.student-report-status--pending_review {
-    background: var(--ss-gold-tint, #FDF6E2);
+    background: var(--ss-gold-tint, #FFF4C7);
     border-color: #E8D093;
     color: #705008;
 }
@@ -852,13 +852,13 @@ body.student-workspace-page .student-report-status.student-report-status--verifi
 body.student-workspace-page .student-report-status.student-report-status--resolved {
     background: var(--ss-forest-soft, #E9F2EC);
     border-color: #BDD8C6;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
 }
 
 body.student-workspace-page .student-report-status.student-report-status--closed_unverified {
     background: #F0F3F1;
     border-color: #CFDAD2;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
 }
 
 body.student-workspace-page .student-report-status.student-report-status--confirmed_false {
@@ -870,16 +870,16 @@ body.student-workspace-page .student-report-status.student-report-status--confir
 body.student-workspace-page .student-report-status.student-report-status--rejected_fake {
     background: #F0F3F1;
     border-color: #CFDAD2;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
 }
 
 body.student-workspace-page .student-report-date {
     display: block;
     padding-top: 12px;
-    border-top: 1px solid var(--ss-border, #DCE4DE);
+    border-top: 1px solid var(--ss-border, #CFD9D4);
     font-size: 12.5px;
     font-weight: 500;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
 }
@@ -910,7 +910,7 @@ body.student-workspace-page .student-vent-meta .student-report-date {
     border: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
     font-size: 12.5px;
     font-weight: 500;
     line-height: 1.35;
@@ -926,14 +926,14 @@ body.student-workspace-page .student-vent-meta .student-report-date {
     position: absolute;
     height: 3px;
     border-radius: 9999px;
-    background: var(--ss-border, #DCE4DE);
+    background: var(--ss-border, #CFD9D4);
     left: -50%;
     right: 50%;
     top: 13.5px;
 }
 
 .student-report-tracker-body .report-progress .report-progress-reached::before {
-    background: var(--ss-forest, #1B4D30);
+    background: var(--ss-forest, #235D3A);
 }
 
 .report-progress-dot {
@@ -943,31 +943,31 @@ body.student-workspace-page .student-vent-meta .student-report-date {
     place-items: center;
     width: 30px;
     height: 30px;
-    border: 2px solid var(--ss-border-strong, #C2D0C6);
+    border: 2px solid var(--ss-border-strong, #AAB8B1);
     border-radius: 50%;
-    color: var(--ss-ink-muted, #5A6D62);
-    background: var(--ss-surface, #FFFEFC);
+    color: var(--ss-ink-muted, #61756B);
+    background: var(--ss-surface, #FFFFFF);
     font-size: 12px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
 .report-progress-reached .report-progress-dot {
-    background: var(--ss-forest, #1B4D30);
-    border-color: var(--ss-forest, #1B4D30);
-    color: #FFFEFC;
+    background: var(--ss-forest, #235D3A);
+    border-color: var(--ss-forest, #235D3A);
+    color: #FFFFFF;
 }
 
 .student-report-tracker-body .report-progress li[aria-current="step"] {
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
     font-weight: 700;
 }
 
 .student-report-tracker-body .report-progress li[aria-current="step"] .report-progress-dot {
-    background: var(--ss-forest, #1B4D30);
-    border-color: var(--ss-forest, #1B4D30);
-    color: #FFFEFC;
-    box-shadow: 0 0 0 4px rgba(27, 77, 48, 0.16), 0 0 0 7px rgba(200, 150, 30, 0.22);
+    background: var(--ss-forest, #235D3A);
+    border-color: var(--ss-forest, #235D3A);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(35, 93, 58, 0.16), 0 0 0 7px rgba(217, 170, 46, 0.22);
 }
 
 @media (min-width: 900px) {
@@ -1009,7 +1009,7 @@ body.student-workspace-page .student-vent-meta .student-report-date {
         height: 16px;
     }
     .student-form-page--report .role-btn.active::before {
-        box-shadow: inset 0 0 0 3px var(--ss-surface, #FFFEFC);
+        box-shadow: inset 0 0 0 3px var(--ss-surface, #FFFFFF);
     }
     .student-form-page--report .report-people {
         grid-template-columns: minmax(0, 1fr);

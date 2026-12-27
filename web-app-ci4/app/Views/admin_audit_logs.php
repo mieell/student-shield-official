@@ -14,14 +14,14 @@
             theme: {
                 extend: {
                     fontFamily: { 
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'], 
-                        heading: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Inter', 'sans-serif'], 
+                        heading: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E3B94C' }
+                        gold: { DEFAULT: '#D9AA2E', light: '#E3B94C' }
                     }
                 }
             }
@@ -29,36 +29,36 @@
     </script>
     <style>
         body {
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
-            background: var(--ss-canvas, #F6F5F0);
-            color: var(--ss-ink, #17231C);
+            font-family: var(--ss-font-sans, 'Inter', sans-serif);
+            background: var(--ss-canvas, #F4F7F5);
+            color: var(--ss-ink, #212825);
         }
-        h1, .font-heading { font-family: var(--ss-font-display, 'Fraunces', Georgia, serif); }
-        h2, h3 { font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif); }
+        h1, .font-heading { font-family: var(--ss-font-display, 'Nunito', sans-serif); }
+        h2, h3 { font-family: var(--ss-font-sans, 'Inter', sans-serif); }
         .glass-header {
-            background: linear-gradient(160deg, var(--ss-forest, #1B4D30) 0%, var(--ss-forest-deep, #123621) 100%);
-            border-bottom: 3px solid var(--ss-gold, #C8961E);
-            box-shadow: 0 4px 20px -2px rgba(18, 54, 33, 0.35);
+            background: linear-gradient(160deg, var(--ss-forest, #235D3A) 0%, var(--ss-forest-deep, #12331F) 100%);
+            border-bottom: 3px solid var(--ss-gold, #D9AA2E);
+            box-shadow: 0 4px 20px -2px rgba(18, 51, 31, 0.35);
         }
         .dashboard-card {
-            background: var(--ss-surface, #FFFEFC);
-            border: 1px solid var(--ss-border, #DCE4DE);
+            background: var(--ss-surface, #FFFFFF);
+            border: 1px solid var(--ss-border, #CFD9D4);
             border-radius: var(--ss-radius-md, 16px);
             box-shadow: var(--ss-shadow-md, 0 2px 4px -2px rgba(23, 35, 28, 0.05), 0 12px 28px -16px rgba(23, 35, 28, 0.1));
         }
         .section-header {
-            background: var(--ss-surface, #FFFEFC);
-            color: var(--ss-ink, #17231C);
+            background: var(--ss-surface, #FFFFFF);
+            color: var(--ss-ink, #212825);
             padding: 16px 22px;
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
             border-left: 0;
             border-radius: var(--ss-radius-md, 16px) var(--ss-radius-md, 16px) 0 0;
         }
-        .thead-green { background: var(--ss-surface-soft, #F1F4EF); color: var(--ss-ink-secondary, #43544A); }
-        .thead-green th { color: var(--ss-ink-secondary, #43544A); font-weight: 700; letter-spacing: 0.02em; font-size: 0.75rem; }
+        .thead-green { background: var(--ss-surface-soft, #F4F7F5); color: var(--ss-ink-secondary, #4D5D55); }
+        .thead-green th { color: var(--ss-ink-secondary, #4D5D55); font-weight: 700; letter-spacing: 0.02em; font-size: 0.75rem; }
         .audit-page-header {
             padding-bottom: 18px;
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
         }
         .audit-page-symbol {
             width: 48px;
@@ -66,28 +66,28 @@
             border-radius: 14px;
             background: var(--ss-forest-soft, #E9F2EC);
             border: 1px solid #C8DDD0;
-            color: var(--ss-forest, #1B4D30);
+            color: var(--ss-forest, #235D3A);
             display: grid;
             place-items: center;
             flex-shrink: 0;
         }
         #auditExportPanel {
-            background: var(--ss-surface-soft, #F1F4EF);
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            background: var(--ss-surface-soft, #F4F7F5);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
         }
         .export-cat-pill {
-            background: var(--ss-surface, #FFFEFC);
-            border-color: var(--ss-border, #DCE4DE);
-            color: var(--ss-ink-secondary, #43544A);
+            background: var(--ss-surface, #FFFFFF);
+            border-color: var(--ss-border, #CFD9D4);
+            color: var(--ss-ink-secondary, #4D5D55);
         }
         .export-cat-pill:hover {
-            border-color: var(--ss-border-strong, #C2D0C6);
-            color: var(--ss-ink, #17231C);
+            border-color: var(--ss-border-strong, #AAB8B1);
+            color: var(--ss-ink, #212825);
         }
         .export-cat-pill:has(:checked) {
             background: var(--ss-forest-soft, #E9F2EC);
             border-color: #B4CEBC;
-            color: var(--ss-forest, #1B4D30);
+            color: var(--ss-forest, #235D3A);
         }
     </style>
     <link rel="stylesheet" href="<?= base_url('css/staff-layout.css?v=' . filemtime(FCPATH . 'css/staff-layout.css')) ?>">
@@ -127,8 +127,8 @@
                     </svg>
                 </span>
                 <div class="min-w-0">
-                    <h1 class="text-[clamp(26px,2.4vw,32px)] font-heading font-bold text-[#17231C] leading-tight tracking-tight"><?= $isCounselorView ? 'Guidance Audit Logs' : 'System Audit Logs' ?></h1>
-                    <p class="text-[#43544A] text-sm mt-1">
+                    <h1 class="text-[clamp(26px,2.4vw,32px)] font-heading font-bold text-[#212825] leading-tight tracking-tight"><?= $isCounselorView ? 'Guidance Audit Logs' : 'System Audit Logs' ?></h1>
+                    <p class="text-[#4D5D55] text-sm mt-1">
                         <?= $isCounselorView
                             ? 'Chronological trail of student case reviews, safety reports, counseling sessions, and registration decisions (Philippine Standard Time, UTC+8).'
                             : 'Account and security activity (Philippine Standard Time, UTC+8). IP addresses reflect the connection observed by the server or a configured trusted proxy.' ?>
@@ -139,12 +139,12 @@
 
         <div class="dashboard-card overflow-hidden">
             <div class="section-header flex justify-between items-center sm:flex-row flex-col gap-3">
-                <h2 class="text-base font-bold text-[#17231C] flex items-center gap-2.5">
-                    <svg class="h-5 w-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <h2 class="text-base font-bold text-[#212825] flex items-center gap-2.5">
+                    <svg class="h-5 w-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span>Action History</span>
-                    <span id="visibleCount" class="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#E9F2EC] text-[#1B4D30] border border-[#C8DDD0]"><?= count($logs) === 1 ? '1 entry' : count($logs) . ' entries' ?></span>
+                    <span id="visibleCount" class="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#E9F2EC] text-[#235D3A] border border-[#C8DDD0]"><?= count($logs) === 1 ? '1 entry' : count($logs) . ' entries' ?></span>
                 </h2>
-                <button type="button" id="toggleExportPanelBtn" aria-expanded="true" aria-controls="auditExportPanel" class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-[10px] border border-[#C2D0C6] bg-[#FFFEFC] text-[#1B4D30] hover:bg-[#E9F2EC] hover:border-[#1B4D30] transition-colors cursor-pointer">
+                <button type="button" id="toggleExportPanelBtn" aria-expanded="true" aria-controls="auditExportPanel" class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] text-[#235D3A] hover:bg-[#E9F2EC] hover:border-[#235D3A] transition-colors cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span>Export tray</span>
                 </button>
@@ -156,11 +156,11 @@
                     <input type="hidden" name="date" id="exportDateHidden" value="">
                     <div class="flex flex-wrap items-center justify-between gap-2.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#43544A]">Export</span>
-                            <span id="exportSelectedCount" class="text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#FFFEFC] text-[#1B4D30] border border-[#DCE4DE]"><?= count($exportCategories) ?> selected</span>
-                            <span class="text-[#C2D0C6]" aria-hidden="true">·</span>
-                            <button type="button" id="exportSelectAll" class="text-xs font-semibold text-[#1B4D30] hover:underline px-1 cursor-pointer bg-transparent border-0">All</button>
-                            <button type="button" id="exportClearAll" class="text-xs font-semibold text-[#5A6D62] hover:text-[#17231C] hover:underline px-1 cursor-pointer bg-transparent border-0">None</button>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#4D5D55]">Export</span>
+                            <span id="exportSelectedCount" class="text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#235D3A] border border-[#CFD9D4]"><?= count($exportCategories) ?> selected</span>
+                            <span class="text-[#AAB8B1]" aria-hidden="true">·</span>
+                            <button type="button" id="exportSelectAll" class="text-xs font-semibold text-[#235D3A] hover:underline px-1 cursor-pointer bg-transparent border-0">All</button>
+                            <button type="button" id="exportClearAll" class="text-xs font-semibold text-[#61756B] hover:text-[#212825] hover:underline px-1 cursor-pointer bg-transparent border-0">None</button>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[240px]" role="group" aria-label="Audit log categories to download">
@@ -169,15 +169,15 @@
                                     'orange' => 'bg-amber-600',
                                     'blue' => 'bg-blue-600',
                                     'purple' => 'bg-purple-600',
-                                    'emerald' => 'bg-[#1B4D30]',
+                                    'emerald' => 'bg-[#235D3A]',
                                     'teal' => 'bg-teal-600',
                                     'indigo' => 'bg-indigo-600',
                                 ];
                             ?>
                             <?php foreach ($exportCategories as $catKey => $catMeta): ?>
-                            <?php $dotClass = $dotMap[$catMeta['badge'] ?? 'emerald'] ?? 'bg-[#1B4D30]'; ?>
+                            <?php $dotClass = $dotMap[$catMeta['badge'] ?? 'emerald'] ?? 'bg-[#235D3A]'; ?>
                             <label class="export-cat-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold cursor-pointer select-none transition-colors">
-                                <input type="checkbox" name="categories[]" value="<?= esc($catKey, 'attr') ?>" checked class="export-category-checkbox h-3.5 w-3.5 rounded border-[#C2D0C6] text-[#1B4D30] accent-[#1B4D30] cursor-pointer">
+                                <input type="checkbox" name="categories[]" value="<?= esc($catKey, 'attr') ?>" checked class="export-category-checkbox h-3.5 w-3.5 rounded border-[#AAB8B1] text-[#235D3A] accent-[#235D3A] cursor-pointer">
                                 <span class="w-1.5 h-1.5 rounded-full <?= $dotClass ?>" aria-hidden="true"></span>
                                 <span><?= esc($catMeta['label']) ?></span>
                             </label>
@@ -185,7 +185,7 @@
                         </div>
 
                         <div class="flex items-center shrink-0">
-                            <button type="submit" id="downloadAuditLogsBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-[10px] bg-[#1B4D30] hover:bg-[#123621] disabled:bg-[#C2D0C6] disabled:cursor-not-allowed text-white text-xs font-bold tracking-wide shadow-2xs transition-colors cursor-pointer">
+                            <button type="submit" id="downloadAuditLogsBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-[10px] bg-[#235D3A] hover:bg-[#12331F] disabled:bg-[#AAB8B1] disabled:cursor-not-allowed text-white text-xs font-bold tracking-wide shadow-2xs transition-colors cursor-pointer">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                                 <span>Download .xlsx</span>
                             </button>
@@ -194,13 +194,13 @@
                     <p id="exportEmptyHint" class="hidden text-xs text-[#825605] font-medium">Select at least one category checkbox above to download audit logs.</p>
                 </form>
             </section>
-            <form method="get" action="<?= esc(base_url('admin/audit-logs'), 'attr') ?>" id="auditFilterForm" class="staff-filter-bar px-5 py-3 flex justify-between items-center bg-[#FFFEFC] border-b border-[#DCE4DE] flex-wrap gap-2.5">
+            <form method="get" action="<?= esc(base_url('admin/audit-logs'), 'attr') ?>" id="auditFilterForm" class="staff-filter-bar px-5 py-3 flex justify-between items-center bg-[#FFFFFF] border-b border-[#CFD9D4] flex-wrap gap-2.5">
                 <div class="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm relative">
-                    <svg class="w-4 h-4 text-[#5A6D62] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                    <input type="text" name="q" id="searchLogs" value="<?= esc($filterSearch, 'attr') ?>" aria-label="Search logs" placeholder="<?= $isCounselorView ? 'Search actor, action, or ID...' : 'Search actor, action, IP, or ID...' ?>" class="w-full min-h-[40px] pl-9 pr-4 py-1.5 text-sm border border-[#C2D0C6] rounded-[10px] bg-[#FFFEFC] text-[#17231C] outline-none focus:border-[#1B4D30] transition-all">
+                    <svg class="w-4 h-4 text-[#61756B] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    <input type="text" name="q" id="searchLogs" value="<?= esc($filterSearch, 'attr') ?>" aria-label="Search logs" placeholder="<?= $isCounselorView ? 'Search actor, action, or ID...' : 'Search actor, action, IP, or ID...' ?>" class="w-full min-h-[40px] pl-9 pr-4 py-1.5 text-sm border border-[#AAB8B1] rounded-[10px] bg-[#FFFFFF] text-[#212825] outline-none focus:border-[#235D3A] transition-all">
                 </div>
                 <div class="staff-filter-controls flex items-center gap-2 flex-wrap">
-                    <select name="category" id="filterCategoryLogs" aria-label="Filter audit category" class="min-h-[40px] text-sm px-3 py-1.5 border border-[#C2D0C6] rounded-[10px] outline-none focus:border-[#1B4D30] bg-[#FFFEFC] text-[#17231C] cursor-pointer transition-all">
+                    <select name="category" id="filterCategoryLogs" aria-label="Filter audit category" class="min-h-[40px] text-sm px-3 py-1.5 border border-[#AAB8B1] rounded-[10px] outline-none focus:border-[#235D3A] bg-[#FFFFFF] text-[#212825] cursor-pointer transition-all">
                         <option value="all" <?= $filterCategory === 'all' ? 'selected' : '' ?>>All Categories</option>
                         <option value="INCIDENT" <?= $filterCategory === 'INCIDENT' ? 'selected' : '' ?>>Incident</option>
                         <option value="VENT" <?= $filterCategory === 'VENT' ? 'selected' : '' ?>>Vent</option>
@@ -212,9 +212,9 @@
                         <option value="SYSTEM" <?= $filterCategory === 'SYSTEM' ? 'selected' : '' ?>>System (Login/Logout)</option>
                         <?php endif; ?>
                     </select>
-                    <input type="date" name="date" id="filterDateLogs" value="<?= esc($filterDate, 'attr') ?>" aria-label="Filter audit date" class="min-h-[40px] text-sm px-3 py-1.5 border border-[#C2D0C6] rounded-[10px] outline-none focus:border-[#1B4D30] text-[#17231C] bg-[#FFFEFC] cursor-pointer transition-all">
-                    <button type="submit" id="applyFiltersLogs" class="text-xs font-bold text-white bg-[#1B4D30] hover:bg-[#123621] px-4 py-2 min-h-[40px] rounded-[10px] transition-colors cursor-pointer">Filter all pages</button>
-                    <a href="<?= esc(base_url('admin/audit-logs'), 'attr') ?>" id="clearFiltersLogs" class="inline-flex items-center justify-center text-xs font-semibold text-[#43544A] hover:text-[#17231C] bg-[#F1F4EF] hover:bg-[#E9F2EC] px-3.5 py-2 min-h-[40px] rounded-[10px] border border-[#DCE4DE] transition-colors cursor-pointer">Clear</a>
+                    <input type="date" name="date" id="filterDateLogs" value="<?= esc($filterDate, 'attr') ?>" aria-label="Filter audit date" class="min-h-[40px] text-sm px-3 py-1.5 border border-[#AAB8B1] rounded-[10px] outline-none focus:border-[#235D3A] text-[#212825] bg-[#FFFFFF] cursor-pointer transition-all">
+                    <button type="submit" id="applyFiltersLogs" class="text-xs font-bold text-white bg-[#235D3A] hover:bg-[#12331F] px-4 py-2 min-h-[40px] rounded-[10px] transition-colors cursor-pointer">Filter all pages</button>
+                    <a href="<?= esc(base_url('admin/audit-logs'), 'attr') ?>" id="clearFiltersLogs" class="inline-flex items-center justify-center text-xs font-semibold text-[#4D5D55] hover:text-[#212825] bg-[#F4F7F5] hover:bg-[#E9F2EC] px-3.5 py-2 min-h-[40px] rounded-[10px] border border-[#CFD9D4] transition-colors cursor-pointer">Clear</a>
                 </div>
             </form>
             
@@ -235,22 +235,22 @@
                         <?php foreach ($logs as $log): ?>
                         <?php $logDt = \App\Libraries\ManilaTime::parse($log['created_at'] ?? ''); ?>
                         <tr class="hover:bg-[#F8FAF7] transition-colors" data-category="<?= esc(strtoupper($log['entity_type']), 'attr') ?>" data-date="<?= esc($logDt ? $logDt->format('Y-m-d') : '', 'attr') ?>">
-                            <td data-label="Time" class="px-6 py-3.5 text-xs text-[#5A6D62] whitespace-nowrap tabular-nums">
+                            <td data-label="Time" class="px-6 py-3.5 text-xs text-[#61756B] whitespace-nowrap tabular-nums">
                                 <time datetime="<?= esc($logDt ? $logDt->format(DateTimeInterface::ATOM) : '', 'attr') ?>" title="<?= esc($logDt ? $logDt->format('Y-m-d H:i:s \P\H\T') : '', 'attr') ?>">
-                                    <span class="font-semibold text-[#17231C]"><?= esc($logDt ? $logDt->format('M d, Y') : '—') ?></span>
+                                    <span class="font-semibold text-[#212825]"><?= esc($logDt ? $logDt->format('M d, Y') : '—') ?></span>
                                     <?php if ($logDt): ?>
-                                    <span class="block text-[11px] text-[#5A6D62]"><?= esc($logDt->format('g:i:s A')) ?> PHT</span>
+                                    <span class="block text-[11px] text-[#61756B]"><?= esc($logDt->format('g:i:s A')) ?> PHT</span>
                                     <?php endif; ?>
                                 </time>
                             </td>
                             <td data-label="Actor" class="px-6 py-3.5">
                                 <div class="flex items-center gap-3">
-                                    <div class="h-8 w-8 rounded-full bg-[#E9F2EC] border border-[#C8DDD0] text-[#1B4D30] flex items-center justify-center font-bold text-xs shrink-0">
+                                    <div class="h-8 w-8 rounded-full bg-[#E9F2EC] border border-[#C8DDD0] text-[#235D3A] flex items-center justify-center font-bold text-xs shrink-0">
                                         <?= strtoupper(substr($log['actor_name'] ?? 'U', 0, 1)) ?>
                                     </div>
                                     <div>
-                                        <p class="font-semibold text-[#17231C] text-sm"><?= esc($log['actor_name'] ?? 'System / Unknown') ?></p>
-                                        <p class="text-xs text-[#5A6D62]">
+                                        <p class="font-semibold text-[#212825] text-sm"><?= esc($log['actor_name'] ?? 'System / Unknown') ?></p>
+                                        <p class="text-xs text-[#61756B]">
                                             <?php 
                                                 if (isset($log['actor_role'])) {
                                                     echo esc(\App\Libraries\RoleAccess::NAMES[(int) $log['actor_role']] ?? 'Unknown');
@@ -267,20 +267,20 @@
                                     $entityId = (int) $log['entity_id'];
                                     $actionStr = ucfirst(strtolower(str_replace('_', ' ', $log['action'])));
                                     $summary = $actionStr . ($entityId ? ' (reference #' . $entityId . ')' : '');
-                                    echo "<p class='text-sm text-[#17231C]'>" . esc($summary) . "</p>";
+                                    echo "<p class='text-sm text-[#212825]'>" . esc($summary) . "</p>";
                                 ?>
                             </td>
                             <td data-label="Category" class="px-6 py-3.5">
                                 <?php 
                                     $entity = strtoupper($log['entity_type']);
-                                    $bgClass = 'bg-[#F1F4EF] text-[#43544A] border-[#DCE4DE]';
+                                    $bgClass = 'bg-[#F4F7F5] text-[#4D5D55] border-[#CFD9D4]';
                                     
                                     if ($entity == 'INCIDENT') {
-                                        $bgClass = 'bg-[#FDF6E2] text-[#825605] border-[#E8D5A3]';
+                                        $bgClass = 'bg-[#FFF4C7] text-[#825605] border-[#E8D5A3]';
                                     } elseif ($entity == 'VENT') {
                                         $bgClass = 'bg-[#EBF2FC] text-[#1E4B85] border-[#C6DBF5]';
                                     } elseif ($entity == 'MEETING') {
-                                        $bgClass = 'bg-[#E9F2EC] text-[#1B4D30] border-[#C2D9CA]';
+                                        $bgClass = 'bg-[#E9F2EC] text-[#235D3A] border-[#C2D9CA]';
                                     } elseif ($entity == 'COUNSELOR_NOTE') {
                                         $bgClass = 'bg-[#E8F6F4] text-[#135D56] border-[#BCE0DC]';
                                     } elseif ($entity == 'STUDENT' || $entity == 'USER') {
@@ -294,13 +294,13 @@
                                 </span>
                             </td>
                             <?php if (!$isCounselorView): ?>
-                            <td data-label="IP address" class="px-6 py-3.5 text-sm text-[#43544A]"><code class="px-2 py-0.5 rounded-md bg-[#F1F4EF] border border-[#DCE4DE] text-xs font-mono text-[#17231C]"><?= esc(($log['ip_address'] ?? '') ?: 'Not recorded') ?></code></td>
+                            <td data-label="IP address" class="px-6 py-3.5 text-sm text-[#4D5D55]"><code class="px-2 py-0.5 rounded-md bg-[#F4F7F5] border border-[#CFD9D4] text-xs font-mono text-[#212825]"><?= esc(($log['ip_address'] ?? '') ?: 'Not recorded') ?></code></td>
                             <?php endif; ?>
                         </tr>
                         <?php endforeach; ?>
-                        <tr id="noLogsFound" style="display:none;"><td colspan="<?= $isCounselorView ? 4 : 5 ?>" class="px-6 py-12 text-center text-[#5A6D62] font-medium">No matching audit logs found.</td></tr>
+                        <tr id="noLogsFound" style="display:none;"><td colspan="<?= $isCounselorView ? 4 : 5 ?>" class="px-6 py-12 text-center text-[#61756B] font-medium">No matching audit logs found.</td></tr>
                         <?php if (empty($logs)): ?>
-                        <tr><td colspan="<?= $isCounselorView ? 4 : 5 ?>" class="px-6 py-12 text-center text-[#5A6D62]">No audit logs found.</td></tr>
+                        <tr><td colspan="<?= $isCounselorView ? 4 : 5 ?>" class="px-6 py-12 text-center text-[#61756B]">No audit logs found.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -316,31 +316,31 @@
                     align-items: center;
                     justify-content: center;
                     padding: 0.45rem 0.85rem;
-                    border: 1px solid var(--ss-border, #DCE4DE);
+                    border: 1px solid var(--ss-border, #CFD9D4);
                     border-radius: var(--ss-radius-sm, 10px);
                     font-size: 0.8125rem;
                     font-weight: 600;
                     font-variant-numeric: tabular-nums;
-                    color: var(--ss-ink-secondary, #43544A);
+                    color: var(--ss-ink-secondary, #4D5D55);
                     text-decoration: none;
-                    background: var(--ss-surface, #FFFEFC);
+                    background: var(--ss-surface, #FFFFFF);
                     transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
                 }
                 .pagination > li.active > a, .pagination > li.active > span {
-                    background-color: var(--ss-forest, #1B4D30);
+                    background-color: var(--ss-forest, #235D3A);
                     color: #fff;
-                    border-color: var(--ss-forest, #1B4D30);
+                    border-color: var(--ss-forest, #235D3A);
                     font-weight: 700;
-                    box-shadow: 0 3px 10px -4px rgba(27, 77, 48, 0.45);
+                    box-shadow: 0 3px 10px -4px rgba(35, 93, 58, 0.45);
                 }
                 .pagination > li:not(.active) > a:hover {
                     background-color: var(--ss-forest-soft, #E9F2EC);
-                    border-color: var(--ss-forest, #1B4D30);
-                    color: var(--ss-forest, #1B4D30);
+                    border-color: var(--ss-forest, #235D3A);
+                    color: var(--ss-forest, #235D3A);
                 }
             </style>
-            <div class="px-6 py-3.5 bg-[#F1F4EF]/80 border-t border-[#DCE4DE] flex items-center justify-between flex-wrap gap-4">
-                <span class="text-xs font-medium text-[#5A6D62] tabular-nums">
+            <div class="px-6 py-3.5 bg-[#F4F7F5]/80 border-t border-[#CFD9D4] flex items-center justify-between flex-wrap gap-4">
+                <span class="text-xs font-medium text-[#61756B] tabular-nums">
                     Showing <?= ($pager->getCurrentPage() - 1) * 50 + 1 ?> to <?= min($pager->getCurrentPage() * 50, $pager->getTotal()) ?> of <?= $pager->getTotal() ?> entries
                 </span>
                 <div class="flex items-center overflow-x-auto max-w-full py-0.5">

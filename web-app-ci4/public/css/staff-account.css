@@ -6,20 +6,20 @@ body.staff-layout #staffMain.account-page .account-page-heading {
     align-items: center;
     margin-bottom: 26px;
     padding-bottom: 18px;
-    border-bottom: 1px solid var(--ss-border, #DCE4DE);
+    border-bottom: 1px solid var(--ss-border, #CFD9D4);
 }
 body.staff-layout #staffMain.account-page .account-page-heading h1 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: clamp(26px, 2.5vw, 32px);
     font-weight: 700;
     letter-spacing: -.025em;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     margin: 0;
 }
 body.staff-layout #staffMain.account-page .account-page-heading p {
     margin: 5px 0 0;
     font-size: 14.5px;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
 }
 body.staff-layout #staffMain.account-page .account-back {
     display: inline-flex;
@@ -27,10 +27,10 @@ body.staff-layout #staffMain.account-page .account-back {
     gap: 6px;
     min-height: 40px;
     padding: 8px 14px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: var(--ss-radius-sm, 10px);
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-forest, #1B4D30);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-forest, #235D3A);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
@@ -39,8 +39,8 @@ body.staff-layout #staffMain.account-page .account-back {
 }
 body.staff-layout #staffMain.account-page .account-back:hover {
     background: var(--ss-forest-soft, #E9F2EC);
-    border-color: var(--ss-forest, #1B4D30);
-    color: var(--ss-forest-deep, #123621);
+    border-color: var(--ss-forest, #235D3A);
+    color: var(--ss-forest-deep, #12331F);
     text-decoration: none;
 }
 
@@ -59,8 +59,8 @@ body.staff-layout #staffMain.account-page .account-page-content {
 
 /* Left botanical identity card. */
 body.staff-layout #staffMain.account-page .account-identity {
-    background: var(--ss-surface-soft, #F1F4EF);
-    border: 1px solid var(--ss-border, #DCE4DE);
+    background: var(--ss-surface-soft, #F4F7F5);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: var(--ss-radius-md, 16px);
     padding: 28px 24px;
     overflow-wrap: anywhere;
@@ -72,19 +72,19 @@ body.staff-layout #staffMain.account-page .account-monogram {
     width: 64px;
     height: 64px;
     border-radius: var(--ss-radius-md, 16px);
-    background: linear-gradient(145deg, var(--ss-forest, #1B4D30) 0%, var(--ss-forest-deep, #123621) 100%);
+    background: linear-gradient(145deg, var(--ss-forest, #235D3A) 0%, var(--ss-forest-deep, #12331F) 100%);
     color: #fff;
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 18px;
-    box-shadow: 0 8px 20px -10px rgba(18, 54, 33, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 20px -10px rgba(18, 51, 31, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 body.staff-layout #staffMain.account-page .account-identity h2 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 22px;
     font-weight: 700;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     margin: 0 0 8px;
     line-height: 1.25;
 }
@@ -96,38 +96,38 @@ body.staff-layout #staffMain.account-page .account-role-label {
     background: var(--ss-forest-soft, #E9F2EC);
     border: 1px solid #C8DDD0;
     font-size: 12px;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
     font-weight: 700;
 }
 body.staff-layout #staffMain.account-page .identity-rule {
     height: 1px;
-    background: var(--ss-border, #DCE4DE);
+    background: var(--ss-border, #CFD9D4);
     margin: 22px 0;
 }
 body.staff-layout #staffMain.account-page .account-identity p {
     font-size: 12.5px;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
     margin: 0 0 4px;
 }
 body.staff-layout #staffMain.account-page .account-identity strong {
     display: block;
     font-size: 15px;
     font-weight: 700;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     margin-bottom: 4px;
 }
 body.staff-layout #staffMain.account-page .account-identity a {
     display: inline-block;
     margin-top: 20px;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
     font-size: 13px;
     font-weight: 600;
 }
 
 /* Elevated content cards. */
 body.staff-layout #staffMain.account-page .account-surface {
-    background: var(--ss-surface, #FFFEFC);
-    border: 1px solid var(--ss-border, #DCE4DE);
+    background: var(--ss-surface, #FFFFFF);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: var(--ss-radius-md, 16px);
     padding: 26px 28px;
     min-width: 0;
@@ -140,13 +140,13 @@ body.staff-layout #staffMain.account-page .account-section-title {
     align-items: center;
     margin-bottom: 20px;
     padding-bottom: 14px;
-    border-bottom: 1px solid var(--ss-border, #DCE4DE);
+    border-bottom: 1px solid var(--ss-border, #CFD9D4);
 }
 body.staff-layout #staffMain.account-page .account-surface h2 {
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 17.5px;
     font-weight: 700;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
 }
 body.staff-layout #staffMain.account-page .account-section-title h2 {
     margin: 0;
@@ -154,9 +154,9 @@ body.staff-layout #staffMain.account-page .account-section-title h2 {
 body.staff-layout #staffMain.account-page .account-section-title > span {
     padding: 3px 10px;
     border-radius: 999px;
-    background: var(--ss-surface-soft, #F1F4EF);
-    border: 1px solid var(--ss-border, #DCE4DE);
-    color: var(--ss-ink-muted, #5A6D62);
+    background: var(--ss-surface-soft, #F4F7F5);
+    border: 1px solid var(--ss-border, #CFD9D4);
+    color: var(--ss-ink-muted, #61756B);
     font-size: 11.5px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -171,33 +171,33 @@ body.staff-layout #staffMain.account-page .profile-edit-form label {
     gap: 6px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
 }
 body.staff-layout #staffMain.account-page .profile-edit-form input {
     min-height: 44px;
     padding: 10px 14px;
-    border: 1px solid var(--ss-border-strong, #C2D0C6);
+    border: 1px solid var(--ss-border-strong, #AAB8B1);
     border-radius: var(--ss-radius-sm, 10px);
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-ink, #17231C);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-ink, #212825);
     font-size: 14px;
 }
 body.staff-layout #staffMain.account-page .profile-edit-form .profile-field-hint {
     font-size: 12.5px;
     line-height: 1.5;
     margin: -10px 0 0;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
 }
 body.staff-layout #staffMain.account-page .profile-edit-form .profile-optional {
     font-weight: 500;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
 }
 
 body.staff-layout #staffMain.account-page .account-detail-list {
     margin: 2px 0 0;
     padding: 6px 16px;
-    background: var(--ss-surface-soft, #F1F4EF);
-    border: 1px solid var(--ss-border, #DCE4DE);
+    background: var(--ss-surface-soft, #F4F7F5);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: var(--ss-radius-sm, 10px);
 }
 body.staff-layout #staffMain.account-page .account-detail-list > div {
@@ -205,11 +205,11 @@ body.staff-layout #staffMain.account-page .account-detail-list > div {
     grid-template-columns: 1fr 1.35fr;
     gap: 16px;
     padding: 12px 0;
-    border-bottom: 1px solid var(--ss-border, #DCE4DE);
+    border-bottom: 1px solid var(--ss-border, #CFD9D4);
 }
 body.staff-layout #staffMain.account-page .account-detail-list > div:last-child { border-bottom: 0; }
 body.staff-layout #staffMain.account-page .account-detail-list dt {
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
     font-size: 13px;
     font-weight: 600;
 }
@@ -217,7 +217,7 @@ body.staff-layout #staffMain.account-page .account-detail-list dd {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
-    color: var(--ss-ink, #17231C);
+    color: var(--ss-ink, #212825);
     overflow-wrap: anywhere;
 }
 
@@ -226,7 +226,7 @@ body.staff-layout #staffMain.account-page .profile-save-actions {
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    border-top: 1px solid var(--ss-border, #DCE4DE);
+    border-top: 1px solid var(--ss-border, #CFD9D4);
     padding-top: 18px;
     margin-top: 2px;
 }
@@ -234,14 +234,14 @@ body.staff-layout #staffMain.account-page .profile-save-actions button[type="sub
     min-height: 44px;
     padding: 10px 22px;
     border-radius: var(--ss-radius-sm, 10px);
-    background: var(--ss-forest, #1B4D30);
-    border-color: var(--ss-forest, #1B4D30);
+    background: var(--ss-forest, #235D3A);
+    border-color: var(--ss-forest, #235D3A);
     font-weight: 700;
-    box-shadow: 0 4px 12px -6px rgba(18, 54, 33, 0.45);
+    box-shadow: 0 4px 12px -6px rgba(18, 51, 31, 0.45);
 }
 body.staff-layout #staffMain.account-page .profile-save-actions button[type="submit"]:hover {
-    background: var(--ss-forest-deep, #123621);
-    border-color: var(--ss-forest-deep, #123621);
+    background: var(--ss-forest-deep, #12331F);
+    border-color: var(--ss-forest-deep, #12331F);
 }
 body.staff-layout #staffMain.account-page .profile-save-actions .secondary {
     min-height: 44px;
@@ -253,17 +253,17 @@ body.staff-layout #staffMain.account-page .account-access-note {
     align-items: flex-start;
     gap: 12px;
     padding: 14px 16px;
-    background: var(--ss-surface-soft, #F1F4EF);
-    border: 1px solid var(--ss-border, #DCE4DE);
+    background: var(--ss-surface-soft, #F4F7F5);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: var(--ss-radius-sm, 10px);
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
     font-size: 13px;
     line-height: 1.65;
 }
 body.staff-layout #staffMain.account-page .account-access-note svg {
     width: 20px;
     height: 20px;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
     flex-shrink: 0;
     margin-top: 2px;
 }

@@ -3,7 +3,7 @@ body.student-login {
     min-height: 100svh;
     min-height: 100dvh;
     padding: 20px 16px;
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
 }
 
 .student-login :is(input, form) {
@@ -26,8 +26,7 @@ html:has(.student-login) {
 }
 
 .student-login .login-heading h1 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    font-variation-settings: "SOFT" 50;
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 36px;
     font-weight: 700;
     letter-spacing: -0.025em;
@@ -77,7 +76,7 @@ html:has(.student-login) {
 }
 
 .student-login .submit-btn #btnText {
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 0.01em;

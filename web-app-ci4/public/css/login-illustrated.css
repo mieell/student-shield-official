@@ -1,6 +1,6 @@
 /* Botanical Sanctuary illustrated campus sign-in theme. Loads after ui-polish.css. */
 body.student-login.login-illustrated {
-    background-color: var(--ss-forest-deep, #123621);
+    background-color: var(--ss-forest-deep, #12331F);
     isolation: isolate;
 }
 
@@ -31,14 +31,14 @@ body.student-login.login-illustrated {
 
 /* Botanical illustrated card */
 body.student-login.login-illustrated .student-card {
-    background: #0E4728;
+    background: #0B5F30;
     border: 1px solid rgba(217, 228, 200, 0.72);
     border-radius: var(--ss-radius-lg, 22px);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow:
         var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56)),
-        inset 0 1px 0 rgba(255, 254, 252, 0.16);
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 body.student-login.login-illustrated .login-heading {
@@ -46,13 +46,12 @@ body.student-login.login-illustrated .login-heading {
 }
 
 body.student-login.login-illustrated .login-heading h1 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    font-variation-settings: "SOFT" 50;
-    color: #FFFEFC;
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
+    color: #FFFFFF;
 }
 
 body.student-login.login-illustrated .login-heading h1 .text-gold {
-    color: #E9C358;
+    color: #EAC255;
 }
 
 body.student-login.login-illustrated .login-identity img {
@@ -70,22 +69,22 @@ body.student-login.login-illustrated .login-heading > p {
 }
 
 body.student-login.login-illustrated .login-security {
-    background: #072B17;
+    background: #06401E;
     border: 1px solid rgba(217, 228, 200, 0.26);
     box-shadow: none;
     color: #E7F2EB;
 }
 
 body.student-login.login-illustrated .login-security .security-icon {
-    color: #E9C358;
+    color: #EAC255;
 }
 
 /* Inputs & icons */
 body.student-login.login-illustrated .input-dark {
-    background: #08341C;
+    background: #064923;
     border: 1.5px solid rgba(217, 228, 200, 0.46);
     border-radius: var(--ss-radius-sm, 10px);
-    color: #FFFEFC;
+    color: #FFFFFF;
     box-shadow: inset 0 2px 4px rgba(5, 24, 13, 0.28);
     transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
@@ -103,16 +102,16 @@ body.student-login.login-illustrated .login-form .field-icon {
 }
 
 body.student-login.login-illustrated .login-form .group\/input:focus-within .field-icon {
-    color: #E9C358;
+    color: #EAC255;
 }
 
 body.student-login.login-illustrated .login-form .relative:has(> .input-dark:is(:autofill, :-webkit-autofill)) .field-icon {
-    color: #10331E;
+    color: #164C2C;
 }
 
 body.student-login.login-illustrated .input-dark:focus {
     background: #072F19;
-    border-color: #E9C358;
+    border-color: #EAC255;
     box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.30);
     outline: none;
 }
@@ -136,10 +135,10 @@ body.student-login.login-illustrated .password-toggle {
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: rgba(255, 254, 252, 0.08);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(217, 228, 200, 0.30);
-    color: #F6DF93;
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    color: #FFF4C7;
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.015em;
@@ -156,9 +155,9 @@ body.student-login.login-illustrated .password-toggle:hover {
 }
 
 body.student-login.login-illustrated .password-toggle:focus-visible {
-    outline: 2px solid #E9C358;
+    outline: 2px solid #EAC255;
     outline-offset: 2px;
-    box-shadow: var(--ss-focus-ring, 0 0 0 3px rgba(200, 150, 30, 0.35));
+    box-shadow: var(--ss-focus-ring, 0 0 0 3px rgba(217, 170, 46, 0.35));
 }
 
 /* Remember me row with editorial tonal contrast */
@@ -169,7 +168,7 @@ body.student-login.login-illustrated .remember-box {
 }
 
 body.student-login.login-illustrated .login-form label[for="remember"] > div > span:first-child {
-    color: #FFFEFC;
+    color: #FFFFFF;
     font-weight: 600;
 }
 
@@ -181,20 +180,20 @@ body.student-login.login-illustrated .login-form label[for="remember"] > div > s
 
 body.student-login.login-illustrated #remember {
     border-color: rgba(217, 228, 200, 0.65);
-    background-color: #08341C;
+    background-color: #064923;
 }
 
 body.student-login.login-illustrated #remember:checked {
-    background-color: #E9C358;
-    border-color: #E9C358;
+    background-color: #EAC255;
+    border-color: #EAC255;
 }
 
 /* Antique gold CTA — steady, no shimmer, no hover shadow jump */
 body.student-login.login-illustrated .login-form .submit-btn {
-    background: #E9C358;
+    background: #EAC255;
     border: 1px solid #F2D479;
     border-radius: var(--ss-radius-sm, 10px);
-    color: #10331E;
+    color: #164C2C;
     box-shadow: 0 2px 6px rgba(6, 26, 15, 0.28), inset 0 1px 0 rgba(255, 250, 230, 0.55);
     transform: none;
     transition: background-color 160ms ease, border-color 160ms ease;
@@ -205,7 +204,7 @@ body.student-login.login-illustrated .login-form .submit-btn::after {
 }
 
 body.student-login.login-illustrated .submit-btn :is(#btnText, #btnIcon, #btnSpinner) {
-    color: #10331E;
+    color: #164C2C;
     mix-blend-mode: normal;
 }
 
@@ -230,7 +229,7 @@ body.student-login.login-illustrated .login-links p {
 
 body.student-login.login-illustrated .login-form a,
 body.student-login.login-illustrated #forgotPasswordBtn {
-    color: #F6DF93;
+    color: #FFF4C7;
 }
 
 body.student-login.login-illustrated .login-form a:hover,
@@ -240,7 +239,7 @@ body.student-login.login-illustrated #forgotPasswordBtn:hover {
 
 /* Clean solid dark-emerald status & error banners */
 body.student-login.login-illustrated .auth-error {
-    background: #072B17;
+    background: #06401E;
     border: 1px solid rgba(242, 168, 158, 0.55);
     border-left: 4px solid #E57373;
     border-radius: var(--ss-radius-sm, 10px);
@@ -257,7 +256,7 @@ body.student-login.login-illustrated .auth-error p {
 }
 
 body.student-login.login-illustrated .auth-success {
-    background: #072B17;
+    background: #06401E;
     border: 1px solid rgba(125, 212, 163, 0.48);
     border-left: 4px solid #52C58A;
     border-radius: var(--ss-radius-sm, 10px);
@@ -274,9 +273,9 @@ body.student-login.login-illustrated .auth-success p {
 }
 
 body.student-login.login-illustrated .registration-handoff {
-    background: #072B17;
+    background: #06401E;
     border: 1px solid rgba(233, 195, 88, 0.48);
-    border-left: 4px solid #E9C358;
+    border-left: 4px solid #EAC255;
     border-radius: var(--ss-radius-sm, 10px);
     padding: 15px 16px;
     margin-bottom: 18px;
@@ -284,11 +283,10 @@ body.student-login.login-illustrated .registration-handoff {
 }
 
 body.student-login.login-illustrated .registration-handoff h2 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    font-variation-settings: "SOFT" 50;
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 17px;
     font-weight: 700;
-    color: #F6DF93;
+    color: #FFF4C7;
 }
 
 body.student-login.login-illustrated .registration-handoff ol {
@@ -301,10 +299,10 @@ body.student-login.login-illustrated .registration-handoff ol {
     max-height: calc(100% - 2rem);
     margin: auto;
     overflow: auto;
-    background: #0E4728;
+    background: #0B5F30;
     border: 1px solid rgba(217, 228, 200, 0.72);
     border-radius: var(--ss-radius-lg, 22px);
-    color: #FFFEFC;
+    color: #FFFFFF;
     box-shadow: var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56));
     padding: 0;
 }
@@ -315,9 +313,8 @@ body.student-login.login-illustrated .registration-handoff ol {
 }
 
 .login-illustrated #forgotPasswordModal h2 {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    font-variation-settings: "SOFT" 50;
-    color: #FFFEFC;
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
+    color: #FFFFFF;
 }
 
 .login-illustrated #forgotPasswordModal p {
@@ -325,7 +322,7 @@ body.student-login.login-illustrated .registration-handoff ol {
 }
 
 .login-illustrated #forgotPasswordModal ul {
-    background: #072B17;
+    background: #06401E;
     border: 1px solid rgba(217, 228, 200, 0.22);
     border-radius: var(--ss-radius-sm, 10px);
     color: #ECF4EF;

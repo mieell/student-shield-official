@@ -101,7 +101,7 @@ function showScreeningExplanation(vent) {
 
     const followUpSection = document.createElement('section');
     followUpSection.id = 'modalFollowUpContext';
-    followUpSection.className = 'mt-4 border border-[#E5D49E] border-l-4 border-l-[#C8961E] rounded-xl p-4 bg-[#FDFBF2]';
+    followUpSection.className = 'mt-4 border border-[#E5D49E] border-l-4 border-l-[#D9AA2E] rounded-xl p-4 bg-[#FDFBF2]';
 
     const followUpHeading = document.createElement('h4');
     followUpHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#7A5908] mb-1.5';
@@ -109,8 +109,8 @@ function showScreeningExplanation(vent) {
 
     const followUpBody = document.createElement('p');
     followUpBody.className = followUpText
-        ? 'text-sm text-[#17231C] leading-relaxed whitespace-pre-wrap'
-        : 'text-xs text-[#5A6D62] italic';
+        ? 'text-sm text-[#212825] leading-relaxed whitespace-pre-wrap'
+        : 'text-xs text-[#61756B] italic';
     followUpBody.textContent = followUpText || 'No additional context described by the student.';
 
     followUpSection.append(followUpHeading, followUpBody);
@@ -119,10 +119,10 @@ function showScreeningExplanation(vent) {
 
     const feelingsSection = document.createElement('section');
     feelingsSection.id = 'modalStudentFeelings';
-    feelingsSection.className = 'mt-4 border border-[#DCE4DE] rounded-xl p-4 bg-[#FFFEFC]';
+    feelingsSection.className = 'mt-4 border border-[#CFD9D4] rounded-xl p-4 bg-[#FFFFFF]';
 
     const feelingsHeading = document.createElement('h4');
-    feelingsHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#1B4D30] mb-2.5';
+    feelingsHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#235D3A] mb-2.5';
     feelingsHeading.textContent = 'Student-selected feelings';
     feelingsSection.append(feelingsHeading);
 
@@ -132,7 +132,7 @@ function showScreeningExplanation(vent) {
         chipList.className = 'flex flex-wrap gap-2';
         parsedFeelings.forEach(({ label, emoji }) => {
             const chip = document.createElement('span');
-            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#17231C] border border-[#E7D49A]';
+            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#212825] border border-[#E7D49A]';
             if (emoji) {
                 const emojiSpan = document.createElement('span');
                 emojiSpan.setAttribute('aria-hidden', 'true');
@@ -147,7 +147,7 @@ function showScreeningExplanation(vent) {
         feelingsSection.append(chipList);
     } else {
         const emptyNote = document.createElement('p');
-        emptyNote.className = 'text-xs text-[#5A6D62]';
+        emptyNote.className = 'text-xs text-[#61756B]';
         emptyNote.textContent = 'None selected by student';
         feelingsSection.append(emptyNote);
     }
@@ -176,10 +176,10 @@ function showScreeningExplanation(vent) {
 
     const qSection = document.createElement('section');
     qSection.id = 'modalQuestionnaires';
-    qSection.className = 'mt-4 border border-[#DCE4DE] rounded-xl p-4 bg-[#FFFEFC]';
+    qSection.className = 'mt-4 border border-[#CFD9D4] rounded-xl p-4 bg-[#FFFFFF]';
 
     const qHeading = document.createElement('h4');
-    qHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#1B4D30] mb-2.5';
+    qHeading.className = 'text-xs font-bold uppercase tracking-wider text-[#235D3A] mb-2.5';
     qHeading.textContent = 'PHQ-9 and GAD-7 check-in scores';
     qSection.append(qHeading);
 
@@ -190,26 +190,26 @@ function showScreeningExplanation(vent) {
     const hasGad7 = screening.completed && Number.isFinite(Number(screening.gad7_score));
 
     const phqCard = document.createElement('div');
-    phqCard.className = 'rounded-xl border border-[#DCE4DE] bg-[#F1F4EF] px-4 py-3';
+    phqCard.className = 'rounded-xl border border-[#CFD9D4] bg-[#F4F7F5] px-4 py-3';
     const phqLabel = document.createElement('p');
-    phqLabel.className = 'text-xs font-semibold text-[#43544A] uppercase tracking-wider';
+    phqLabel.className = 'text-xs font-semibold text-[#4D5D55] uppercase tracking-wider';
     phqLabel.textContent = 'PHQ-9';
     const phqValue = document.createElement('p');
     phqValue.className = hasPhq9
-        ? 'text-base font-bold tabular-nums text-[#17231C] mt-1'
-        : 'text-sm font-semibold text-[#5A6D62] mt-1';
+        ? 'text-base font-bold tabular-nums text-[#212825] mt-1'
+        : 'text-sm font-semibold text-[#61756B] mt-1';
     phqValue.textContent = hasPhq9 ? `${Number(screening.phq9_score)} / 27` : 'Not completed';
     phqCard.append(phqLabel, phqValue);
 
     const gadCard = document.createElement('div');
-    gadCard.className = 'rounded-xl border border-[#DCE4DE] bg-[#F1F4EF] px-4 py-3';
+    gadCard.className = 'rounded-xl border border-[#CFD9D4] bg-[#F4F7F5] px-4 py-3';
     const gadLabel = document.createElement('p');
-    gadLabel.className = 'text-xs font-semibold text-[#43544A] uppercase tracking-wider';
+    gadLabel.className = 'text-xs font-semibold text-[#4D5D55] uppercase tracking-wider';
     gadLabel.textContent = 'GAD-7';
     const gadValue = document.createElement('p');
     gadValue.className = hasGad7
-        ? 'text-base font-bold tabular-nums text-[#17231C] mt-1'
-        : 'text-sm font-semibold text-[#5A6D62] mt-1';
+        ? 'text-base font-bold tabular-nums text-[#212825] mt-1'
+        : 'text-sm font-semibold text-[#61756B] mt-1';
     gadValue.textContent = hasGad7 ? `${Number(screening.gad7_score)} / 21` : 'Not completed';
     gadCard.append(gadLabel, gadValue);
 
@@ -225,7 +225,7 @@ function showScreeningExplanation(vent) {
     }
 
     const qNote = document.createElement('p');
-    qNote.className = 'text-xs text-[#5A6D62] mt-2.5 leading-relaxed';
+    qNote.className = 'text-xs text-[#61756B] mt-2.5 leading-relaxed';
     qNote.textContent = 'Scored separately from the vent review priority and excluded from guardian SMS triggers.';
     qSection.append(qNote);
 
@@ -236,13 +236,13 @@ function showScreeningExplanation(vent) {
     if (!panel) {
         panel = document.createElement('section');
         panel.id = 'screeningExplanation';
-        panel.className = 'mt-4 border border-[#C9D8CE] rounded-xl p-4 sm:p-5 bg-[#F1F4EF]';
+        panel.className = 'mt-4 border border-[#C9D8CE] rounded-xl p-4 sm:p-5 bg-[#F4F7F5]';
     }
     anchor.after(panel);
     panel.replaceChildren();
 
     const title = document.createElement('h4');
-    title.className = 'text-sm font-bold text-[#123621] tracking-tight mb-3.5 pb-2.5 border-b border-[#DCE4DE]';
+    title.className = 'text-sm font-bold text-[#12331F] tracking-tight mb-3.5 pb-2.5 border-b border-[#CFD9D4]';
     title.textContent = 'Screening analysis';
     panel.append(title);
 
@@ -255,12 +255,12 @@ function showScreeningExplanation(vent) {
         MEDIUM: { pill: 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]', dot: 'bg-[#2558A8]' },
         LOW: { pill: 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]', dot: 'bg-[#1B6B3D]' },
     };
-    const riskStyle = badgeStyles[riskLevel] || { pill: 'bg-[#FFFEFC] text-[#43544A] border-[#DCE4DE]', dot: 'bg-[#5A6D62]' };
+    const riskStyle = badgeStyles[riskLevel] || { pill: 'bg-[#FFFFFF] text-[#4D5D55] border-[#CFD9D4]', dot: 'bg-[#61756B]' };
 
     const priorityBlock = document.createElement('div');
     priorityBlock.className = 'mb-4';
     const priorityTerm = document.createElement('p');
-    priorityTerm.className = 'text-xs font-semibold text-[#43544A] mb-1.5';
+    priorityTerm.className = 'text-xs font-semibold text-[#4D5D55] mb-1.5';
     priorityTerm.textContent = 'Review priority';
     const priorityRow = document.createElement('div');
     priorityRow.className = 'flex items-center flex-wrap gap-2.5';
@@ -271,7 +271,7 @@ function showScreeningExplanation(vent) {
     priorityDot.setAttribute('aria-hidden', 'true');
     priorityBadge.append(priorityDot, document.createTextNode(riskLevel));
     const priorityScore = document.createElement('span');
-    priorityScore.className = 'text-sm font-semibold tabular-nums text-[#17231C] bg-[#FFFEFC] border border-[#DCE4DE] rounded-lg px-2.5 py-0.5';
+    priorityScore.className = 'text-sm font-semibold tabular-nums text-[#212825] bg-[#FFFFFF] border border-[#CFD9D4] rounded-lg px-2.5 py-0.5';
     priorityScore.textContent = `Severity score: ${formattedScore}`;
     priorityRow.append(priorityBadge, priorityScore);
     priorityBlock.append(priorityTerm, priorityRow);
@@ -291,10 +291,10 @@ function showScreeningExplanation(vent) {
     const explanationBlock = document.createElement('div');
     explanationBlock.className = 'mb-3.5';
     const explanationTerm = document.createElement('p');
-    explanationTerm.className = 'text-xs font-semibold text-[#43544A] mb-1.5';
+    explanationTerm.className = 'text-xs font-semibold text-[#4D5D55] mb-1.5';
     explanationTerm.textContent = 'Why this priority was suggested';
     const explanationBox = document.createElement('p');
-    explanationBox.className = 'text-sm text-[#17231C] leading-relaxed whitespace-pre-line bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-4 py-3';
+    explanationBox.className = 'text-sm text-[#212825] leading-relaxed whitespace-pre-line bg-[#FFFFFF] border border-[#CFD9D4] rounded-xl px-4 py-3';
     explanationBox.textContent = cleanedReasoning || (riskLevel === 'CRITICAL'
         ? 'Critical priority was recorded. A detailed reason is unavailable for this entry. Review the full message promptly.'
         : 'No detailed explanation was recorded for this entry. Review the student message directly.');
@@ -306,12 +306,12 @@ function showScreeningExplanation(vent) {
     clarBlock.id = 'modalClarifications';
     clarBlock.className = 'mb-3.5';
     const clarTerm = document.createElement('p');
-    clarTerm.className = 'text-xs font-semibold text-[#43544A] mb-1.5';
+    clarTerm.className = 'text-xs font-semibold text-[#4D5D55] mb-1.5';
     clarTerm.textContent = 'What still needs clarification';
     clarBlock.append(clarTerm);
     if (clarifications.length > 0) {
         const clarList = document.createElement('ul');
-        clarList.className = 'list-disc pl-5 space-y-1.5 text-sm text-[#17231C] bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-4 py-3';
+        clarList.className = 'list-disc pl-5 space-y-1.5 text-sm text-[#212825] bg-[#FFFFFF] border border-[#CFD9D4] rounded-xl px-4 py-3';
         clarifications.forEach(item => {
             const li = document.createElement('li');
             li.textContent = item;
@@ -320,7 +320,7 @@ function showScreeningExplanation(vent) {
         clarBlock.append(clarList);
     } else {
         const clarEmpty = document.createElement('p');
-        clarEmpty.className = 'text-xs text-[#5A6D62] bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-4 py-2.5';
+        clarEmpty.className = 'text-xs text-[#61756B] bg-[#FFFFFF] border border-[#CFD9D4] rounded-xl px-4 py-2.5';
         clarEmpty.textContent = 'No automated clarification flags were raised for this entry.';
         clarBlock.append(clarEmpty);
     }
@@ -342,12 +342,12 @@ function showScreeningExplanation(vent) {
     metaGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5';
     metaRows.forEach(([label, value]) => {
         const block = document.createElement('div');
-        block.className = 'bg-[#FFFEFC] border border-[#DCE4DE] rounded-xl px-3.5 py-2.5';
+        block.className = 'bg-[#FFFFFF] border border-[#CFD9D4] rounded-xl px-3.5 py-2.5';
         const term = document.createElement('p');
-        term.className = 'text-xs font-semibold text-[#5A6D62] mb-0.5';
+        term.className = 'text-xs font-semibold text-[#61756B] mb-0.5';
         term.textContent = label;
         const detail = document.createElement('p');
-        detail.className = 'text-sm font-medium text-[#17231C] leading-snug whitespace-pre-line';
+        detail.className = 'text-sm font-medium text-[#212825] leading-snug whitespace-pre-line';
         detail.textContent = value;
         block.append(term, detail);
         metaGrid.append(block);
@@ -355,9 +355,9 @@ function showScreeningExplanation(vent) {
     panel.append(metaGrid);
 
     const note = document.createElement('p');
-    note.className = 'text-xs text-[#43544A] leading-relaxed border-t border-[#DCE4DE] pt-3 mt-1';
+    note.className = 'text-xs text-[#4D5D55] leading-relaxed border-t border-[#CFD9D4] pt-3 mt-1';
     const reminderLabel = document.createElement('strong');
-    reminderLabel.className = 'font-semibold text-[#123621]';
+    reminderLabel.className = 'font-semibold text-[#12331F]';
     reminderLabel.textContent = 'Clinical reminder: ';
     note.append(
         reminderLabel,

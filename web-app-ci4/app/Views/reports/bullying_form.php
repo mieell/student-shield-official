@@ -15,24 +15,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Nunito', 'system-ui', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif'],
-                        display: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Nunito', 'system-ui', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif'],
+                        display: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
-                            100: '#F1F4EF',
-                            200: '#DCE4DE',
-                            300: '#C2D0C6',
+                            50: '#F4F7F5',
+                            100: '#F4F7F5',
+                            200: '#CFD9D4',
+                            300: '#AAB8B1',
                             400: '#8DA094',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314238',
                             800: '#223128',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF3EF',
@@ -44,7 +44,7 @@
                             700: '#8B2D1F',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E5BC54', bright: '#FDF6E2', dark: '#9A7214' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#B5881D' },
                         calm: {
                             50: '#F2F7F3',
                             100: '#E2EFE6',
@@ -53,7 +53,7 @@
                             400: '#6BA27F',
                             500: '#3D7D56',
                             600: '#27633F',
-                            700: '#1B4D30',
+                            700: '#235D3A',
                             800: '#143B24',
                             900: '#0E2919',
                         }
@@ -231,8 +231,8 @@
 
     <!-- Empathy Modal -->
     <div id="empathyModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-[#17231C]/45 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
-        <div class="bg-[#FFFEFC] border border-[#DCE4DE] p-8 sm:p-10 max-w-md w-[90%] rounded-[22px] text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
+        <div class="absolute inset-0 bg-[#212825]/45 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
+        <div class="bg-[#FFFFFF] border border-[#CFD9D4] p-8 sm:p-10 max-w-md w-[90%] rounded-[22px] text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
             <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-calm-50 to-calm-100 border border-calm-200 mb-5">
                 <svg class="h-8 w-8 text-calm-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
             </div>

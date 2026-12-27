@@ -16,12 +16,12 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Inter', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E3B94C', dark: '#9B7212' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#E3B94C', dark: '#9B7212' },
                     }
                 }
             }
@@ -32,42 +32,42 @@
         @media (max-width: 1280px) { html { font-size: 14px; } }
         @media (max-width: 768px) { html { font-size: 16px; } } /* Reset for mobile */
         body {
-            background-color: var(--ss-canvas, #F6F5F0);
-            color: var(--ss-ink, #17231C);
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+            background-color: var(--ss-canvas, #F4F7F5);
+            color: var(--ss-ink, #212825);
+            font-family: var(--ss-font-sans, 'Inter', sans-serif);
         }
         h1, .registration-dialog-title, #manualConsentModalTitle {
-            font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+            font-family: var(--ss-font-display, 'Nunito', sans-serif);
         }
-        h2, h3, h4 { font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif); }
+        h2, h3, h4 { font-family: var(--ss-font-sans, 'Inter', sans-serif); }
         .glass-header {
-            background: linear-gradient(160deg, var(--ss-forest, #1B4D30) 0%, var(--ss-forest-deep, #123621) 100%);
-            border-bottom: 3px solid var(--ss-gold, #C8961E);
-            box-shadow: 0 4px 20px -2px rgba(18, 54, 33, 0.35);
+            background: linear-gradient(160deg, var(--ss-forest, #235D3A) 0%, var(--ss-forest-deep, #12331F) 100%);
+            border-bottom: 3px solid var(--ss-gold, #D9AA2E);
+            box-shadow: 0 4px 20px -2px rgba(18, 51, 31, 0.35);
         }
         .dashboard-card {
-            background: var(--ss-surface, #FFFEFC);
-            border: 1px solid var(--ss-border, #DCE4DE);
+            background: var(--ss-surface, #FFFFFF);
+            border: 1px solid var(--ss-border, #CFD9D4);
             border-radius: var(--ss-radius-md, 16px);
             box-shadow: var(--ss-shadow-md, 0 2px 4px -2px rgba(23, 35, 28, 0.05), 0 12px 28px -16px rgba(23, 35, 28, 0.1));
         }
         .section-header {
-            background: var(--ss-surface, #FFFEFC);
-            color: var(--ss-ink, #17231C);
+            background: var(--ss-surface, #FFFFFF);
+            color: var(--ss-ink, #212825);
             padding: 18px 24px;
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
             border-left: 0;
         }
         .staff-layout #staffMain .registration-table thead tr,
         .thead-green {
-            background: var(--ss-surface-soft, #F1F4EF);
-            color: var(--ss-ink-secondary, #43544A);
+            background: var(--ss-surface-soft, #F4F7F5);
+            color: var(--ss-ink-secondary, #4D5D55);
         }
         .staff-layout #staffMain .registration-table thead th,
         .thead-green th {
-            color: var(--ss-ink-secondary, #43544A);
-            background: var(--ss-surface-soft, #F1F4EF);
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            color: var(--ss-ink-secondary, #4D5D55);
+            background: var(--ss-surface-soft, #F4F7F5);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.02em;
@@ -76,7 +76,7 @@
             padding-bottom: 13px;
         }
         .badge-pending {
-            background: var(--ss-gold-soft, #FDF6E2);
+            background: var(--ss-gold-soft, #FFF4C7);
             color: #825605;
             border: 1px solid #E8D5A3;
         }
@@ -92,24 +92,24 @@
         .animate-modal-pop { animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
         #manualConsentModal[hidden], #manualConsentBanner[hidden] { display: none !important; }
         .approve-btn {
-            background: var(--ss-forest, #1B4D30);
+            background: var(--ss-forest, #235D3A);
             color: #fff;
             transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
         }
         .approve-btn:hover {
-            background: var(--ss-forest-deep, #123621);
+            background: var(--ss-forest-deep, #12331F);
             transform: translateY(-1px);
-            box-shadow: 0 5px 14px -4px rgba(18, 54, 33, 0.38);
+            box-shadow: 0 5px 14px -4px rgba(18, 51, 31, 0.38);
         }
         .custom-scrollbar {
             scrollbar-width: thin;
-            scrollbar-color: var(--ss-border-strong, #C2D0C6) var(--ss-surface-soft, #F1F4EF);
+            scrollbar-color: var(--ss-border-strong, #AAB8B1) var(--ss-surface-soft, #F4F7F5);
         }
         @supports not (scrollbar-color: auto) {
             .custom-scrollbar { scrollbar-width: auto; }
             .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
-            .custom-scrollbar::-webkit-scrollbar-track { background: var(--ss-surface-soft, #F1F4EF); border-radius: 10px; }
-            .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--ss-border-strong, #C2D0C6); border-radius: 10px; }
+            .custom-scrollbar::-webkit-scrollbar-track { background: var(--ss-surface-soft, #F4F7F5); border-radius: 10px; }
+            .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--ss-border-strong, #AAB8B1); border-radius: 10px; }
         }
         .live-dot { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
@@ -126,31 +126,31 @@
         }
         .registration-contact > div { max-width: 15rem; overflow-wrap: break-word; }
         .registration-contact svg { flex-shrink: 0; }
-        .guardian-verification { min-width: 0; max-width: none; margin: 0; padding: 1rem; background: var(--ss-surface-soft, #F1F4EF); border: 1px solid var(--ss-border, #DCE4DE); border-radius: var(--ss-radius-sm, 10px); text-align: left; }
+        .guardian-verification { min-width: 0; max-width: none; margin: 0; padding: 1rem; background: var(--ss-surface-soft, #F4F7F5); border: 1px solid var(--ss-border, #CFD9D4); border-radius: var(--ss-radius-sm, 10px); text-align: left; }
         .registration-manage { display: inline-flex; flex-direction: column; align-items: center; gap: .375rem; text-align: center; }
-        .registration-dialog { position: fixed; inset: 0; margin: auto; width: min(35rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: hidden; padding: 0; border: 1px solid var(--ss-border, #DCE4DE); border-radius: var(--ss-radius-lg, 22px); background: var(--ss-surface, #FFFEFC); box-shadow: var(--ss-shadow-lg, 0 24px 64px -16px rgba(18, 36, 25, 0.36)); text-align: left; }
+        .registration-dialog { position: fixed; inset: 0; margin: auto; width: min(35rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: hidden; padding: 0; border: 1px solid var(--ss-border, #CFD9D4); border-radius: var(--ss-radius-lg, 22px); background: var(--ss-surface, #FFFFFF); box-shadow: var(--ss-shadow-lg, 0 24px 64px -16px rgba(18, 36, 25, 0.36)); text-align: left; }
         .registration-dialog[open] { animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
         .registration-dialog::backdrop { background: rgba(18, 36, 25, 0.48); backdrop-filter: blur(5px); }
         .registration-actions .consent-action { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .55rem .95rem; border-radius: var(--ss-radius-sm, 10px); font-size: .8rem; cursor: pointer; }
-        .registration-actions .secondary-consent-btn { border: 1px solid var(--ss-border-strong, #C2D0C6); background: var(--ss-surface, #FFFEFC); color: var(--ss-forest, #1B4D30); transition: background-color 0.18s ease, border-color 0.18s ease; }
-        .registration-actions .secondary-consent-btn:hover { background: var(--ss-forest-soft, #E9F2EC); border-color: var(--ss-forest, #1B4D30); }
-        .registration-actions .archive-action { min-height: 38px; padding: .45rem .85rem; color: #A63232; border: 1px solid #F0C7C5; background: var(--ss-surface, #FFFEFC); transition: background-color 0.18s ease, border-color 0.18s ease; }
+        .registration-actions .secondary-consent-btn { border: 1px solid var(--ss-border-strong, #AAB8B1); background: var(--ss-surface, #FFFFFF); color: var(--ss-forest, #235D3A); transition: background-color 0.18s ease, border-color 0.18s ease; }
+        .registration-actions .secondary-consent-btn:hover { background: var(--ss-forest-soft, #E9F2EC); border-color: var(--ss-forest, #235D3A); }
+        .registration-actions .archive-action { min-height: 38px; padding: .45rem .85rem; color: #A63232; border: 1px solid #F0C7C5; background: var(--ss-surface, #FFFFFF); transition: background-color 0.18s ease, border-color 0.18s ease; }
         .registration-actions .archive-action:hover { background: #FDF1F0; border-color: #E2A29E; }
-        .registration-dialog details summary { cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--ss-forest, #1B4D30); padding: .2rem 0; user-select: none; }
+        .registration-dialog details summary { cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--ss-forest, #235D3A); padding: .2rem 0; user-select: none; }
         .registration-dialog details .guardian-verification { border: 0; background: transparent; padding: .75rem 0 .15rem; }
-        .guardian-verification h3 { color: var(--ss-ink, #17231C); font-size: .95rem; font-weight: 700; }
-        .guardian-verification p { margin-top: .25rem; color: var(--ss-ink-muted, #5A6D62); font-size: .75rem; line-height: 1.5; }
+        .guardian-verification h3 { color: var(--ss-ink, #212825); font-size: .95rem; font-weight: 700; }
+        .guardian-verification p { margin-top: .25rem; color: var(--ss-ink-muted, #61756B); font-size: .75rem; line-height: 1.5; }
         .guardian-verification .guardian-field { margin-top: .75rem; }
-        .guardian-verification label { display: block; color: var(--ss-ink-secondary, #43544A); font-size: .75rem; font-weight: 600; }
-        .guardian-verification input[type='text'], .guardian-verification input[type='tel'], .guardian-verification input[type='email'] { display: block; width: 100%; min-height: 42px; margin-top: .3rem; padding: .55rem .75rem; border: 1px solid var(--ss-border-strong, #C2D0C6); border-radius: var(--ss-radius-sm, 10px); background: var(--ss-surface, #FFFEFC); color: var(--ss-ink, #17231C); }
-        .guardian-verification input:focus-visible { outline: 2.5px solid var(--ss-gold, #C8961E); outline-offset: 2px; border-color: var(--ss-forest, #1B4D30); }
+        .guardian-verification label { display: block; color: var(--ss-ink-secondary, #4D5D55); font-size: .75rem; font-weight: 600; }
+        .guardian-verification input[type='text'], .guardian-verification input[type='tel'], .guardian-verification input[type='email'] { display: block; width: 100%; min-height: 42px; margin-top: .3rem; padding: .55rem .75rem; border: 1px solid var(--ss-border-strong, #AAB8B1); border-radius: var(--ss-radius-sm, 10px); background: var(--ss-surface, #FFFFFF); color: var(--ss-ink, #212825); }
+        .guardian-verification input:focus-visible { outline: 2.5px solid var(--ss-gold, #D9AA2E); outline-offset: 2px; border-color: var(--ss-forest, #235D3A); }
         .guardian-verification .guardian-check { display: flex; align-items: flex-start; gap: .55rem; margin: .85rem 0 1rem; font-weight: 400; line-height: 1.45; cursor: pointer; }
-        .guardian-verification .guardian-check input { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; accent-color: var(--ss-forest, #1B4D30); }
+        .guardian-verification .guardian-check input { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; accent-color: var(--ss-forest, #235D3A); }
         .guardian-verification .guardian-actions { display: flex; flex-wrap: wrap; gap: .625rem; }
         .guardian-verification .guardian-actions > button { flex: 1 1 11rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 42px; padding: .55rem .9rem; border-radius: var(--ss-radius-sm, 10px); font-size: .8rem; line-height: 1.25; cursor: pointer; }
         .registration-page-header {
             padding-bottom: 18px;
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
         }
         .registration-page-symbol {
             width: 48px;
@@ -158,7 +158,7 @@
             border-radius: 14px;
             background: var(--ss-forest-soft, #E9F2EC);
             border: 1px solid #C8DDD0;
-            color: var(--ss-forest, #1B4D30);
+            color: var(--ss-forest, #235D3A);
             display: grid;
             place-items: center;
             flex-shrink: 0;
@@ -211,16 +211,16 @@
                     </svg>
                 </span>
                 <div class="min-w-0">
-                    <h1 class="text-[clamp(26px,2.4vw,32px)] font-bold text-[#17231C] leading-tight tracking-tight">Student Registrations</h1>
-                    <p class="text-[#43544A] text-sm mt-1"><?= $canVerifyContact
+                    <h1 class="text-[clamp(26px,2.4vw,32px)] font-bold text-[#212825] leading-tight tracking-tight">Student Registrations</h1>
+                    <p class="text-[#4D5D55] text-sm mt-1"><?= $canVerifyContact
                         ? 'Check guardian contacts against school records and send the consent form.'
                         : 'Review guardian responses and decide which registrations to approve.' ?></p>
                 </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
                 <?php
-                    $hdrBadge = $registrationStatus === 'approved' ? 'bg-[#E9F2EC] text-[#1B4D30] border-[#C2D9CA]' : ($registrationStatus === 'rejected' ? 'bg-[#FDF1F0] text-[#9E2B25] border-[#F0C7C5]' : 'bg-[#FDF6E2] text-[#825605] border-[#E8D5A3]');
-                    $hdrDot = $registrationStatus === 'approved' ? 'bg-[#1B4D30]' : ($registrationStatus === 'rejected' ? 'bg-[#C9413B]' : 'bg-[#C8961E]');
+                    $hdrBadge = $registrationStatus === 'approved' ? 'bg-[#E9F2EC] text-[#235D3A] border-[#C2D9CA]' : ($registrationStatus === 'rejected' ? 'bg-[#FDF1F0] text-[#9E2B25] border-[#F0C7C5]' : 'bg-[#FFF4C7] text-[#825605] border-[#E8D5A3]');
+                    $hdrDot = $registrationStatus === 'approved' ? 'bg-[#235D3A]' : ($registrationStatus === 'rejected' ? 'bg-[#C9413B]' : 'bg-[#D9AA2E]');
                 ?>
                 <div class="flex items-center gap-2 <?= $hdrBadge ?> px-4 py-2 rounded-full border shadow-2xs">
                     <span class="w-2 h-2 rounded-full <?= $hdrDot ?> live-dot"></span>
@@ -284,28 +284,28 @@
         <!-- Table Card -->
         <div class="dashboard-card overflow-hidden animate-slide-up" style="animation-delay: 0.1s">
             <div class="registration-section-header section-header flex justify-between items-center gap-4">
-                <h2 class="text-base font-bold text-[#17231C] flex items-center gap-2.5">
-                    <svg class="h-5 w-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <h2 class="text-base font-bold text-[#212825] flex items-center gap-2.5">
+                    <svg class="h-5 w-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                     </svg>
                     <?= esc(ucfirst($registrationStatus)) ?> Student Registrations
                 </h2>
-                <span class="text-xs text-[#5A6D62] font-medium">Accounts remain inactive until approved</span>
+                <span class="text-xs text-[#61756B] font-medium">Accounts remain inactive until approved</span>
             </div>
 
-            <div class="staff-filter-bar registration-filter-bar px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center bg-[#FFFEFC] border-b border-[#DCE4DE] gap-3">
+            <div class="staff-filter-bar registration-filter-bar px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center bg-[#FFFFFF] border-b border-[#CFD9D4] gap-3">
                 <form method="get" class="flex gap-2.5 items-center flex-wrap w-full sm:w-auto">
-                    <label for="registrationStatus" class="text-xs font-semibold text-[#43544A] shrink-0">Status:</label>
-                    <select id="registrationStatus" name="status" class="flex-1 sm:flex-initial min-w-[170px] min-h-[42px] text-sm px-3 py-1.5 border border-[#C2D0C6] rounded-[10px] outline-none focus:border-[#1B4D30] bg-[#FFFEFC] text-[#17231C] font-medium cursor-pointer transition-all">
+                    <label for="registrationStatus" class="text-xs font-semibold text-[#4D5D55] shrink-0">Status:</label>
+                    <select id="registrationStatus" name="status" class="flex-1 sm:flex-initial min-w-[170px] min-h-[42px] text-sm px-3 py-1.5 border border-[#AAB8B1] rounded-[10px] outline-none focus:border-[#235D3A] bg-[#FFFFFF] text-[#212825] font-medium cursor-pointer transition-all">
                         <?php foreach (['pending' => 'Pending Review', 'approved' => 'Approved Accounts', 'rejected' => 'Rejected Requests', 'archived' => 'Archived Requests'] as $statusVal => $statusLabel): ?>
                             <option value="<?= $statusVal ?>" <?= $registrationStatus === $statusVal ? 'selected' : '' ?>><?= esc($statusLabel) ?></option>
                         <?php endforeach; ?>
                     </select>
-                    <noscript><button type="submit" class="text-xs font-semibold text-white bg-[#1B4D30] px-3.5 py-1.5 min-h-[38px] rounded-[10px]">View</button></noscript>
+                    <noscript><button type="submit" class="text-xs font-semibold text-white bg-[#235D3A] px-3.5 py-1.5 min-h-[38px] rounded-[10px]">View</button></noscript>
                 </form>
                 <div class="flex items-center gap-2 w-full sm:w-auto sm:flex-1 sm:min-w-[230px] sm:max-w-xs relative sm:ml-auto">
-                    <svg class="w-4 h-4 text-[#5A6D62] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                    <input type="text" id="searchRegistrations" aria-label="Search registrations" placeholder="Filter by name, ID, section..." class="w-full min-h-[42px] pl-9 pr-4 py-1.5 text-sm border border-[#C2D0C6] rounded-[10px] bg-[#FFFEFC] text-[#17231C] outline-none focus:border-[#1B4D30] transition-all">
+                    <svg class="w-4 h-4 text-[#61756B] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    <input type="text" id="searchRegistrations" aria-label="Search registrations" placeholder="Filter by name, ID, section..." class="w-full min-h-[42px] pl-9 pr-4 py-1.5 text-sm border border-[#AAB8B1] rounded-[10px] bg-[#FFFFFF] text-[#212825] outline-none focus:border-[#235D3A] transition-all">
                 </div>
             </div>
             <div class="overflow-x-auto custom-scrollbar">
@@ -338,15 +338,15 @@
                                 $uid = (int)($student['user_id'] ?? $student['id']);
                             ?>
                             <tr id="row-user-<?= $uid ?>" class="hover:bg-[#F8FAF7] transition-colors duration-200">
-                                <td class="registration-number px-6 py-4 text-sm text-[#5A6D62] font-medium"><?= $i + 1 ?></td>
+                                <td class="registration-number px-6 py-4 text-sm text-[#61756B] font-medium"><?= $i + 1 ?></td>
                                 <td data-label="Student Name" class="registration-name px-6 py-4">
                                     <div class="flex items-center gap-3">
                                         <div class="w-9 h-9 rounded-full bg-[#E9F2EC] border border-[#C8DDD0] flex items-center justify-center flex-shrink-0">
-                                            <span class="text-sm font-bold text-[#1B4D30]">
+                                            <span class="text-sm font-bold text-[#235D3A]">
                                                 <?= esc(strtoupper(mb_substr((string) ($student['name'] ?? ''), 0, 1))) ?>
                                             </span>
                                         </div>
-                                        <span class="text-sm font-semibold text-[#17231C]"><?= esc($student['name']) ?></span>
+                                        <span class="text-sm font-semibold text-[#212825]"><?= esc($student['name']) ?></span>
                                     </div>
                                 </td>
                                 <td data-label="Student ID" class="px-6 py-4">
@@ -406,10 +406,10 @@
                                             default => 'Consent delivery unsuccessful',
                                         };
                                         $statusTone = match ($consentStatus) {
-                                            'Approved', 'Ready for counselor approval' => 'bg-[#E9F2EC] text-[#1B4D30] border-[#C2D9CA]',
+                                            'Approved', 'Ready for counselor approval' => 'bg-[#E9F2EC] text-[#235D3A] border-[#C2D9CA]',
                                             'Rejected', 'Consent declined', 'Consent request expired', 'Consent delivery unsuccessful' => 'bg-[#FDF1F0] text-[#9E2B25] border-[#F0C7C5]',
-                                            'Archived' => 'bg-[#F1F4EF] text-[#43544A] border-[#DCE4DE]',
-                                            default => 'bg-[#FDF6E2] text-[#825605] border-[#E8D5A3]',
+                                            'Archived' => 'bg-[#F4F7F5] text-[#4D5D55] border-[#CFD9D4]',
+                                            default => 'bg-[#FFF4C7] text-[#825605] border-[#E8D5A3]',
                                         };
                                         $nextStep = match ($consentStatus) {
                                             'Waiting for guardian contact verification' => 'Super Admin checks the guardian name and mobile number against school records.',
@@ -429,21 +429,21 @@
                                 <td data-label="Action" class="registration-actions px-6 py-4 text-center">
                                     <?php if ($registrationStatus === 'pending'): ?>
                                     <div class="registration-manage">
-                                        <button type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-[10px] border border-[#C2D0C6] bg-[#FFFEFC] hover:bg-[#E9F2EC] hover:border-[#1B4D30] text-[#1B4D30] text-xs font-bold shadow-2xs transition-colors cursor-pointer whitespace-nowrap" aria-haspopup="dialog" aria-controls="registration-dialog-<?= $uid ?>" onclick="document.getElementById(this.getAttribute('aria-controls')).showModal()">
+                                        <button type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#E9F2EC] hover:border-[#235D3A] text-[#235D3A] text-xs font-bold shadow-2xs transition-colors cursor-pointer whitespace-nowrap" aria-haspopup="dialog" aria-controls="registration-dialog-<?= $uid ?>" onclick="document.getElementById(this.getAttribute('aria-controls')).showModal()">
                                             <span>Manage</span>
-                                            <svg class="w-3.5 h-3.5 text-[#43544A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                            <svg class="w-3.5 h-3.5 text-[#4D5D55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                         </button>
                                         <dialog class="registration-dialog" id="registration-dialog-<?= $uid ?>" aria-labelledby="registration-title-<?= $uid ?>" onclick="if (event.target === this) this.close()">
                                             <div class="flex flex-col max-h-[calc(100dvh-2rem)]">
-                                                <div class="h-1 w-full bg-gradient-to-r from-[#1B4D30] via-[#2B6B44] to-[#C8961E] flex-shrink-0"></div>
-                                                <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-[#DCE4DE] flex-shrink-0 bg-[#FFFEFC]">
+                                                <div class="h-1 w-full bg-gradient-to-r from-[#235D3A] via-[#2B6B44] to-[#D9AA2E] flex-shrink-0"></div>
+                                                <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-[#CFD9D4] flex-shrink-0 bg-[#FFFFFF]">
                                                     <div class="flex items-start justify-between gap-3">
                                                         <span class="<?= $statusTone ?> inline-flex rounded-full border px-3 py-1 text-xs font-semibold leading-snug"><?= esc($consentStatus) ?></span>
-                                                        <button type="button" autofocus onclick="this.closest('dialog').close()" aria-label="Close modal" title="Close" class="dialog-close-btn w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F1F4EF] hover:bg-[#E9F2EC] border border-[#DCE4DE] text-[#43544A] flex items-center justify-center transition-colors cursor-pointer">
+                                                        <button type="button" autofocus onclick="this.closest('dialog').close()" aria-label="Close modal" title="Close" class="dialog-close-btn w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F4F7F5] hover:bg-[#E9F2EC] border border-[#CFD9D4] text-[#4D5D55] flex items-center justify-center transition-colors cursor-pointer">
                                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                                         </button>
                                                     </div>
-                                                    <h2 class="registration-dialog-title text-lg sm:text-xl font-bold text-[#17231C] mt-3 leading-snug break-words" id="registration-title-<?= $uid ?>">Manage registration · <?= esc($student['name']) ?></h2>
+                                                    <h2 class="registration-dialog-title text-lg sm:text-xl font-bold text-[#212825] mt-3 leading-snug break-words" id="registration-title-<?= $uid ?>">Manage registration · <?= esc($student['name']) ?></h2>
                                                     <?php if (!empty($student['student_id']) || !empty($student['grade_level'])): ?>
                                                         <p class="text-xs text-[#526b5b] mt-0.5 tabular-nums">
                                                             <?php if (!empty($student['student_id'])): ?><?= esc($student['student_id']) ?><?php endif; ?>
@@ -629,13 +629,13 @@
         <div id="toastContainer" class="fixed top-20 right-6 z-[1100] flex flex-col gap-2 pointer-events-none"></div>
 
         <!-- Info Note -->
-        <div class="mt-6 flex items-start gap-3.5 bg-[#F1F4EF] border border-[#DCE4DE] rounded-2xl p-4 animate-slide-up" style="animation-delay: 0.15s">
-            <svg class="w-5 h-5 text-[#1B4D30] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="mt-6 flex items-start gap-3.5 bg-[#F4F7F5] border border-[#CFD9D4] rounded-2xl p-4 animate-slide-up" style="animation-delay: 0.15s">
+            <svg class="w-5 h-5 text-[#235D3A] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
             <div>
-                <p class="text-[#17231C] text-sm font-semibold">Approval Policy</p>
-                <p class="text-[#43544A] text-xs mt-0.5 leading-relaxed">
+                <p class="text-[#212825] text-sm font-semibold">Approval Policy</p>
+                <p class="text-[#4D5D55] text-xs mt-0.5 leading-relaxed">
                     Super Admin verifies guardian contact details against school records. After the guardian gives consent, only a Guidance Counselor can approve the registration. Students who lack a safe guardian contact can ask the Guidance Office for help.
                 </p>
             </div>
@@ -644,89 +644,89 @@
         <?php if ($manualLink !== ''): ?>
             <!-- Generated Guardian Consent Link Modal -->
             <div id="manualConsentModal" role="dialog" aria-modal="true" aria-labelledby="manualConsentModalTitle" aria-hidden="false" tabindex="-1" onclick="if (event.target === this) closeManualConsentModal();" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[#122419]/50 backdrop-blur-sm">
-                <div class="relative w-full max-w-2xl bg-[#FFFEFC] rounded-[22px] border border-[#DCE4DE] shadow-[0_24px_64px_-16px_rgba(18,36,25,0.36)] overflow-hidden max-h-[90vh] flex flex-col animate-modal-pop">
-                    <div class="h-1 w-full bg-gradient-to-r from-[#1B4D30] via-[#2B6B44] to-[#C8961E] flex-shrink-0"></div>
+                <div class="relative w-full max-w-2xl bg-[#FFFFFF] rounded-[22px] border border-[#CFD9D4] shadow-[0_24px_64px_-16px_rgba(18,36,25,0.36)] overflow-hidden max-h-[90vh] flex flex-col animate-modal-pop">
+                    <div class="h-1 w-full bg-gradient-to-r from-[#235D3A] via-[#2B6B44] to-[#D9AA2E] flex-shrink-0"></div>
 
-                    <div class="px-6 pt-5 pb-4 border-b border-[#DCE4DE] flex-shrink-0">
+                    <div class="px-6 pt-5 pb-4 border-b border-[#CFD9D4] flex-shrink-0">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E9F2EC] border border-[#C2D9CA] text-[#1B4D30] text-[11px] font-bold uppercase tracking-wider">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#1B4D30]"></span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E9F2EC] border border-[#C2D9CA] text-[#235D3A] text-[11px] font-bold uppercase tracking-wider">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#235D3A]"></span>
                                     Private Share Link
                                 </span>
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FDF6E2] border border-[#E8D5A3] text-[#825605] text-[11px] font-semibold">
-                                    <svg class="w-3.5 h-3.5 text-[#C8961E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4C7] border border-[#E8D5A3] text-[#825605] text-[11px] font-semibold">
+                                    <svg class="w-3.5 h-3.5 text-[#D9AA2E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     Expires in 72 hours
                                 </span>
                             </div>
-                            <button type="button" onclick="closeManualConsentModal()" aria-label="Close modal" class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F1F4EF] hover:bg-[#E9F2EC] border border-[#DCE4DE] text-[#43544A] flex items-center justify-center transition-colors cursor-pointer">
+                            <button type="button" onclick="closeManualConsentModal()" aria-label="Close modal" class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F4F7F5] hover:bg-[#E9F2EC] border border-[#CFD9D4] text-[#4D5D55] flex items-center justify-center transition-colors cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>
                         </div>
-                        <h3 id="manualConsentModalTitle" class="text-xl font-bold text-[#17231C] mt-3 leading-snug">Guardian Consent Link Ready</h3>
-                        <p class="text-xs sm:text-sm text-[#43544A] mt-1 leading-relaxed">Copy this private URL or ready-to-send message to share directly with the verified guardian.</p>
+                        <h3 id="manualConsentModalTitle" class="text-xl font-bold text-[#212825] mt-3 leading-snug">Guardian Consent Link Ready</h3>
+                        <p class="text-xs sm:text-sm text-[#4D5D55] mt-1 leading-relaxed">Copy this private URL or ready-to-send message to share directly with the verified guardian.</p>
                     </div>
 
                     <div class="px-6 py-5 space-y-4 overflow-y-auto custom-scrollbar">
                         <?php if ($hasManualContext): ?>
-                            <div class="rounded-xl bg-[#F1F4EF] border border-[#DCE4DE] p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="rounded-xl bg-[#F4F7F5] border border-[#CFD9D4] p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                 <?php if ($metaStudent !== ''): ?>
                                     <div>
-                                        <span class="block uppercase tracking-wider text-[10px] font-bold text-[#5A6D62]">Student</span>
-                                        <span class="block font-semibold text-[#17231C] text-sm mt-0.5 break-words"><?= esc($metaStudent) ?></span>
+                                        <span class="block uppercase tracking-wider text-[10px] font-bold text-[#61756B]">Student</span>
+                                        <span class="block font-semibold text-[#212825] text-sm mt-0.5 break-words"><?= esc($metaStudent) ?></span>
                                     </div>
                                 <?php endif; ?>
                                 <?php if ($metaGuardian !== '' || $metaPhone !== ''): ?>
                                     <div>
-                                        <span class="block uppercase tracking-wider text-[10px] font-bold text-[#5A6D62]">Verified Guardian</span>
-                                        <span class="block font-medium text-[#17231C] text-sm mt-0.5 break-words">
+                                        <span class="block uppercase tracking-wider text-[10px] font-bold text-[#61756B]">Verified Guardian</span>
+                                        <span class="block font-medium text-[#212825] text-sm mt-0.5 break-words">
                                             <?= esc($metaGuardian) ?>
                                             <?php if ($metaGuardian !== '' && $metaPhone !== ''): ?> · <?php endif; ?>
-                                            <?php if ($metaPhone !== ''): ?><span class="tabular-nums text-[#43544A]"><?= esc($metaPhone) ?></span><?php endif; ?>
+                                            <?php if ($metaPhone !== ''): ?><span class="tabular-nums text-[#4D5D55]"><?= esc($metaPhone) ?></span><?php endif; ?>
                                         </span>
                                     </div>
                                 <?php endif; ?>
                                 <?php if ($metaExpires !== ''): ?>
-                                    <div class="sm:col-span-2 pt-2 border-t border-[#DCE4DE] flex items-center gap-1.5 text-[#43544A]">
-                                        <svg class="w-3.5 h-3.5 text-[#1B4D30] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                        <span>Valid until <strong class="text-[#17231C] tabular-nums"><?= esc($metaExpires) ?></strong></span>
+                                    <div class="sm:col-span-2 pt-2 border-t border-[#CFD9D4] flex items-center gap-1.5 text-[#4D5D55]">
+                                        <svg class="w-3.5 h-3.5 text-[#235D3A] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        <span>Valid until <strong class="text-[#212825] tabular-nums"><?= esc($metaExpires) ?></strong></span>
                                     </div>
                                 <?php endif; ?>
                             </div>
                         <?php endif; ?>
 
-                        <div class="rounded-xl bg-[#F1F4EF] border border-[#C8DDD0] p-3.5 space-y-3 focus-within:border-[#1B4D30] transition-all">
+                        <div class="rounded-xl bg-[#F4F7F5] border border-[#C8DDD0] p-3.5 space-y-3 focus-within:border-[#235D3A] transition-all">
                             <div class="flex items-center justify-between gap-2">
-                                <label for="manual-consent-link" class="text-xs font-bold uppercase tracking-wider text-[#1B4D30]">New guardian consent link</label>
-                                <span class="text-[11px] text-[#5A6D62]">Tap URL to select all</span>
+                                <label for="manual-consent-link" class="text-xs font-bold uppercase tracking-wider text-[#235D3A]">New guardian consent link</label>
+                                <span class="text-[11px] text-[#61756B]">Tap URL to select all</span>
                             </div>
-                            <input type="text" id="manual-consent-link" readonly value="<?= esc($manualLink, 'attr') ?>" onclick="this.select()" class="w-full min-w-0 bg-[#FFFEFC] border border-[#DCE4DE] rounded-[10px] px-3.5 py-2.5 text-xs sm:text-[13px] font-mono text-[#17231C] focus:outline-none">
+                            <input type="text" id="manual-consent-link" readonly value="<?= esc($manualLink, 'attr') ?>" onclick="this.select()" class="w-full min-w-0 bg-[#FFFFFF] border border-[#CFD9D4] rounded-[10px] px-3.5 py-2.5 text-xs sm:text-[13px] font-mono text-[#212825] focus:outline-none">
                             <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-0.5">
                                 <button type="button" id="copyConsentLinkBtn" onclick="copyManualConsentField('link')" class="approve-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] text-sm font-bold whitespace-nowrap cursor-pointer shadow-sm">
                                     <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                     <span data-label>Copy Link</span>
                                 </button>
-                                <button type="button" id="copyConsentMessageBtn" data-message="<?= esc($inviteMessage, 'attr') ?>" onclick="copyManualConsentField('message')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] border border-[#C2D0C6] bg-[#FFFEFC] hover:bg-[#E9F2EC] hover:border-[#1B4D30] text-[#1B4D30] text-sm font-bold whitespace-nowrap transition-colors cursor-pointer">
+                                <button type="button" id="copyConsentMessageBtn" data-message="<?= esc($inviteMessage, 'attr') ?>" onclick="copyManualConsentField('message')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#E9F2EC] hover:border-[#235D3A] text-[#235D3A] text-sm font-bold whitespace-nowrap transition-colors cursor-pointer">
                                     <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                                     <span data-label>Copy Message</span>
                                 </button>
                             </div>
                         </div>
 
-                        <details class="rounded-xl border border-[#DCE4DE] bg-[#FFFEFC] px-3.5 py-2.5 text-xs text-[#43544A]">
-                            <summary class="cursor-pointer font-semibold text-[#17231C] select-none py-1">Preview ready-to-send message (Messenger / Viber / SMS)</summary>
-                            <p class="text-xs text-[#43544A] bg-[#F1F4EF] border border-[#DCE4DE] rounded-lg p-3 mt-2 leading-relaxed break-words select-all"><?= esc($inviteMessage) ?></p>
+                        <details class="rounded-xl border border-[#CFD9D4] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#4D5D55]">
+                            <summary class="cursor-pointer font-semibold text-[#212825] select-none py-1">Preview ready-to-send message (Messenger / Viber / SMS)</summary>
+                            <p class="text-xs text-[#4D5D55] bg-[#F4F7F5] border border-[#CFD9D4] rounded-lg p-3 mt-2 leading-relaxed break-words select-all"><?= esc($inviteMessage) ?></p>
                         </details>
 
-                        <div class="flex items-start gap-2.5 text-xs text-[#7A5406] bg-[#FDF6E2] border border-[#E8D5A3] rounded-xl px-3.5 py-2.5 leading-relaxed">
-                            <svg class="w-4 h-4 text-[#C8961E] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        <div class="flex items-start gap-2.5 text-xs text-[#7A5406] bg-[#FFF4C7] border border-[#E8D5A3] rounded-xl px-3.5 py-2.5 leading-relaxed">
+                            <svg class="w-4 h-4 text-[#D9AA2E] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             <span>Copy this link now and share it privately with the verified guardian only. Generating a replacement link immediately invalidates older links.</span>
                         </div>
                     </div>
 
-                    <div class="px-6 py-4 bg-[#F1F4EF] border-t border-[#DCE4DE] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 flex-shrink-0">
-                        <span class="text-[11px] text-[#5A6D62] text-center sm:text-left">Press <kbd class="px-1.5 py-0.5 rounded bg-[#FFFEFC] border border-[#C2D0C6] font-mono text-[10px]">Esc</kbd> to minimize and keep the recall banner</span>
-                        <button type="button" id="closeManualConsentBtn" onclick="closeManualConsentModal()" class="inline-flex items-center justify-center px-5 py-2.5 min-h-[42px] rounded-[10px] bg-[#FFFEFC] hover:bg-[#E9F2EC] text-[#1B4D30] border border-[#C2D0C6] text-sm font-bold transition-colors cursor-pointer">
+                    <div class="px-6 py-4 bg-[#F4F7F5] border-t border-[#CFD9D4] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 flex-shrink-0">
+                        <span class="text-[11px] text-[#61756B] text-center sm:text-left">Press <kbd class="px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#AAB8B1] font-mono text-[10px]">Esc</kbd> to minimize and keep the recall banner</span>
+                        <button type="button" id="closeManualConsentBtn" onclick="closeManualConsentModal()" class="inline-flex items-center justify-center px-5 py-2.5 min-h-[42px] rounded-[10px] bg-[#FFFFFF] hover:bg-[#E9F2EC] text-[#235D3A] border border-[#AAB8B1] text-sm font-bold transition-colors cursor-pointer">
                             Done & Close
                         </button>
                     </div>

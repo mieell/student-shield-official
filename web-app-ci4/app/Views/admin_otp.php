@@ -15,23 +15,23 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
+                            50: '#F4F7F5',
                             100: '#ECECE5',
-                            200: '#DCE4DE',
+                            200: '#CFD9D4',
                             300: '#B8C6BD',
                             400: '#889B90',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314037',
                             800: '#212D26',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF6F5',
@@ -42,8 +42,8 @@
                             700: '#912C2C',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E9C358', bright: '#F6DF93', dark: '#A37714' },
-                        calm: { 50: '#F0F7F2', 100: '#DCEEE2', 200: '#B8DEC6', 600: '#1B4D30' }
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#A37714' },
+                        calm: { 50: '#F0F7F2', 100: '#DCEEE2', 200: '#B8DEC6', 600: '#235D3A' }
                     }
                 }
             }
@@ -59,14 +59,13 @@
             font-size: 16px;
         }
         body.admin-otp-page {
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
-            background-color: var(--ss-forest-deep, #123621);
+            font-family: var(--ss-font-sans, 'Inter', sans-serif);
+            background-color: var(--ss-forest-deep, #12331F);
             min-height: 100dvh;
             isolation: isolate;
         }
         h1, h2, .font-heading {
-            font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-            font-variation-settings: "SOFT" 50;
+            font-family: var(--ss-font-display, 'Nunito', sans-serif);
         }
 
         /* Illustrated campus backdrop unified with Login & Registration */
@@ -94,12 +93,12 @@
         }
 
         .admin-card {
-            background: #0E4728;
+            background: #0B5F30;
             border: 1px solid rgba(217, 228, 200, 0.72);
             border-radius: var(--ss-radius-lg, 22px);
             box-shadow:
                 var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56)),
-                inset 0 1px 0 rgba(255, 254, 252, 0.16);
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
         .otp-crest {
@@ -110,7 +109,7 @@
         }
 
         .otp-badge {
-            background: #072B17;
+            background: #06401E;
             border: 1px solid rgba(217, 228, 200, 0.26);
             color: #E7F2EB;
         }
@@ -119,13 +118,13 @@
             width: 52px;
             height: 60px;
             text-align: center;
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+            font-family: var(--ss-font-sans, 'Inter', sans-serif);
             font-size: 24px;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
-            background: #08341C;
+            background: #064923;
             border: 1.5px solid rgba(217, 228, 200, 0.48);
-            color: #FFFEFC;
+            color: #FFFFFF;
             border-radius: var(--ss-radius-sm, 10px);
             box-shadow: inset 0 2px 4px rgba(5, 24, 13, 0.28);
             transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
@@ -140,21 +139,21 @@
 
         .otp-input:focus {
             background: #072F19;
-            border-color: #E9C358;
+            border-color: #EAC255;
             box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.34);
             outline: none;
         }
 
         .otp-trust-box {
-            background: #072B17;
+            background: #06401E;
             border: 1px solid rgba(217, 228, 200, 0.22);
             border-radius: var(--ss-radius-sm, 10px);
         }
 
         .otp-cta {
-            background: #E9C358;
+            background: #EAC255;
             border: 1px solid #F2D479;
-            color: #10331E;
+            color: #164C2C;
             border-radius: var(--ss-radius-sm, 10px);
             box-shadow: 0 2px 6px rgba(6, 26, 15, 0.28), inset 0 1px 0 rgba(255, 250, 230, 0.55);
             transition: background-color 160ms ease, border-color 160ms ease;
@@ -174,7 +173,7 @@
             padding: 13px 15px;
             margin-bottom: 20px;
             border-radius: var(--ss-radius-sm, 10px);
-            background: #072B17;
+            background: #06401E;
             text-align: left;
             font-size: 13.5px;
             line-height: 1.5;
@@ -194,16 +193,16 @@
             min-height: 44px;
             padding: 0 16px;
             border-radius: var(--ss-radius-sm, 10px);
-            background: #072B17;
+            background: #06401E;
             border: 1px solid rgba(233, 195, 88, 0.42);
-            color: #F6DF93;
+            color: #FFF4C7;
             font-size: 13.5px;
             font-weight: 700;
             transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
         }
         .otp-resend-btn:hover {
             background: rgba(233, 195, 88, 0.14);
-            border-color: #E9C358;
+            border-color: #EAC255;
             color: #FFF4C7;
         }
 
@@ -217,8 +216,8 @@
             transition: background-color 160ms ease, color 160ms ease;
         }
         .otp-back-link:hover {
-            background: rgba(255, 254, 252, 0.07);
-            color: #FFFEFC;
+            background: rgba(255, 255, 255, 0.07);
+            color: #FFFFFF;
         }
 
         @keyframes fadeInUp {
@@ -264,14 +263,14 @@
     <div class="admin-card p-6 sm:p-9 text-center">
 
         <!-- Header -->
-        <div class="mb-6 pb-5 border-b border-[#D9E4C8]/25">
+        <div class="mb-6 pb-5 border-b border-[#E1E8CA]/25">
             <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM Logo" class="otp-crest mx-auto mb-3"
                  onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'40\' fill=\'none\' stroke=\'%23E9C358\' stroke-width=\'6\'/></svg>';">
             <p class="text-[12.5px] font-semibold text-[#D6E6DC] tracking-wide mb-1">St. Vincent Blessed School of Manila, Inc.</p>
             <h1 class="text-[1.75rem] sm:text-[2rem] font-heading font-bold tracking-tight text-white mb-2 leading-tight">Security <span class="text-gold-light">Verification</span></h1>
-            <p class="text-[#CBE0D3] text-[14px] leading-relaxed font-medium">To protect student data, we've sent a 6-digit verification code to <span class="text-[#F6DF93] font-semibold"><?= esc(session()->get('otp_masked_email') ?? 'your registered counselor email') ?></span>.</p>
+            <p class="text-[#CBE0D3] text-[14px] leading-relaxed font-medium">To protect student data, we've sent a 6-digit verification code to <span class="text-[#FFF4C7] font-semibold"><?= esc(session()->get('otp_masked_email') ?? 'your registered counselor email') ?></span>.</p>
             <div class="otp-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full mt-3.5">
-                <svg class="w-3.5 h-3.5 text-[#E9C358] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="w-3.5 h-3.5 text-[#EAC255] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>
                 <span class="text-[11px] font-bold uppercase tracking-[0.11em]">Two-Factor Verification</span>
@@ -318,11 +317,11 @@
             <div class="otp-trust-box p-3 text-left">
                 <label for="trust_device" class="flex items-start gap-2.5 cursor-pointer select-none">
                     <input type="checkbox" id="trust_device" name="trust_device" value="1"
-                           class="mt-0.5 w-5 h-5 bg-[#08341C] border-2 border-[#D9E4C8]/65 rounded-[6px] focus:ring-gold-light/50 focus:ring-2 cursor-pointer appearance-none checked:bg-[#E9C358] checked:border-[#E9C358] relative before:content-['✓'] before:absolute before:text-[#10331E] before:text-xs before:font-extrabold before:opacity-0 checked:before:opacity-100 before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-opacity shrink-0">
+                           class="mt-0.5 w-5 h-5 bg-[#064923] border-2 border-[#E1E8CA]/65 rounded-[6px] focus:ring-gold-light/50 focus:ring-2 cursor-pointer appearance-none checked:bg-[#EAC255] checked:border-[#EAC255] relative before:content-['✓'] before:absolute before:text-[#164C2C] before:text-xs before:font-extrabold before:opacity-0 checked:before:opacity-100 before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-opacity shrink-0">
                     <div class="text-[13px] leading-snug">
                         <span class="font-semibold text-white block">Trust this device for 30 days</span>
                         <span class="flex items-start gap-1.5 text-[#C4DDD0] text-[12px] mt-1 font-normal leading-relaxed">
-                            <svg class="w-3.5 h-3.5 text-[#E9C358] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5 text-[#EAC255] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                                 <line x1="12" y1="9" x2="12" y2="13"></line>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -345,7 +344,7 @@
         </form>
 
         <!-- Footer -->
-        <div class="mt-6 pt-5 border-t border-[#D9E4C8]/22 text-center space-y-3">
+        <div class="mt-6 pt-5 border-t border-[#E1E8CA]/22 text-center space-y-3">
             <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
                 <form action="<?= base_url('admin/resend-otp') ?>" method="POST" id="resendForm" class="inline-flex">
                     <?= csrf_field() ?>

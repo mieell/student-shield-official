@@ -36,24 +36,24 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Nunito', 'system-ui', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif'],
-                        display: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Nunito', 'system-ui', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif'],
+                        display: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
-                            100: '#F1F4EF',
-                            200: '#DCE4DE',
-                            300: '#C2D0C6',
+                            50: '#F4F7F5',
+                            100: '#F4F7F5',
+                            200: '#CFD9D4',
+                            300: '#AAB8B1',
                             400: '#8DA094',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314238',
                             800: '#223128',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF3EF',
@@ -65,7 +65,7 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
                             700: '#8B2D1F',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E5BC54', bright: '#FDF6E2', dark: '#9A7214' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#B5881D' },
                         calm: {
                             50: '#F2F7F3',
                             100: '#E2EFE6',
@@ -74,7 +74,7 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
                             400: '#6BA27F',
                             500: '#3D7D56',
                             600: '#27633F',
-                            700: '#1B4D30',
+                            700: '#235D3A',
                             800: '#143B24',
                             900: '#0E2919',
                         }
@@ -354,24 +354,24 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
     <!-- Optional Follow-up Modal -->
     <div id="ventFollowUpModal" class="fixed inset-0 z-[105] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="followUpTitle">
-        <div class="absolute inset-0 bg-[#17231C]/45 backdrop-blur-sm transition-opacity duration-200" id="followUpBackdrop"></div>
+        <div class="absolute inset-0 bg-[#212825]/45 backdrop-blur-sm transition-opacity duration-200" id="followUpBackdrop"></div>
         <div class="followup-dialog p-6 sm:p-7 max-w-lg w-full relative z-10" id="followUpContent">
             <div class="flex items-start justify-between gap-3 mb-3">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#9A7214] mb-1">Optional check-in</p>
-                    <h2 id="followUpTitle" class="text-xl sm:text-2xl font-heading font-semibold text-[#17231C] leading-snug">Anything else you'd like to add?</h2>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#B5881D] mb-1">Optional check-in</p>
+                    <h2 id="followUpTitle" class="text-xl sm:text-2xl font-heading font-semibold text-[#212825] leading-snug">Anything else you'd like to add?</h2>
                 </div>
                 <button type="button" id="followUpCloseBtn" aria-label="Close and continue editing"
-                    class="min-w-[40px] min-h-[40px] rounded-[10px] text-gray-500 hover:text-gray-900 hover:bg-[#F1F4EF] flex items-center justify-center transition-colors shrink-0">
+                    class="min-w-[40px] min-h-[40px] rounded-[10px] text-gray-500 hover:text-gray-900 hover:bg-[#F4F7F5] flex items-center justify-center transition-colors shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <p class="text-sm text-[#43544A] leading-relaxed mb-4">
+            <p class="text-sm text-[#4D5D55] leading-relaxed mb-4">
                 Optional. Sharing what happened, how long you've felt this way, or whether you'd like a counselor to check in helps your counselor understand your message.
             </p>
 
             <div class="mb-4">
-                <p class="text-xs font-bold text-[#17231C] mb-2">Quick context (optional)</p>
+                <p class="text-xs font-bold text-[#212825] mb-2">Quick context (optional)</p>
                 <div class="followup-chips" id="followUpChips" role="group" aria-label="Optional quick context">
                     <button type="button" class="followup-chip" data-followup-chip="Just letting off steam / lighthearted" aria-pressed="false">Just letting off steam / lighthearted</button>
                     <button type="button" class="followup-chip" data-followup-chip="Been feeling this way for days" aria-pressed="false">Been feeling this way for days</button>
@@ -381,24 +381,24 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
             <div class="mb-4">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <label for="followUpText" class="text-xs font-bold text-[#17231C]">Add a short note (optional)</label>
-                    <span id="followUpCharCount" class="text-xs text-[#5A6D62] tabular-nums">0 / 600</span>
+                    <label for="followUpText" class="text-xs font-bold text-[#212825]">Add a short note (optional)</label>
+                    <span id="followUpCharCount" class="text-xs text-[#61756B] tabular-nums">0 / 600</span>
                 </div>
                 <textarea id="followUpText" rows="3" maxlength="600"
                     placeholder="For example: what happened, if it was a joke or exam rant, or how your counselor can support you…"
-                    class="w-full rounded-[10px] border border-[#C2D0C6] bg-[#FCFDFB] px-3.5 py-2.5 text-sm text-[#17231C] leading-relaxed focus:outline-none focus:border-[#1B4D30] focus:bg-[#FFFEFC] focus:ring-2 focus:ring-[#C8961E]/35 resize-none"></textarea>
+                    class="w-full rounded-[10px] border border-[#AAB8B1] bg-[#FCFDFB] px-3.5 py-2.5 text-sm text-[#212825] leading-relaxed focus:outline-none focus:border-[#235D3A] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#D9AA2E]/35 resize-none"></textarea>
                 <p id="followUpHint" class="text-xs font-semibold text-[#8A5700] mt-1.5 hidden" role="status">
                     Add a short note or select a quick option above, or choose Submit as is.
                 </p>
             </div>
 
-            <p class="text-xs text-[#5A6D62] mb-5">
+            <p class="text-xs text-[#61756B] mb-5">
                 Any note you add is included in your message so it is reviewed together by your counselor.
             </p>
 
             <div class="flex flex-col-reverse sm:flex-row gap-2.5 sm:justify-end">
                 <button type="button" id="followUpAsIsBtn"
-                    class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-[10px] border border-[#C2D0C6] bg-[#FFFEFC] hover:bg-[#F1F4EF] text-[#17231C] font-bold text-sm transition-colors">
+                    class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#F4F7F5] text-[#212825] font-bold text-sm transition-colors">
                     Submit as is
                 </button>
                 <button type="button" id="followUpAddBtn"
@@ -411,8 +411,8 @@ $initialScreeningStep = ($oldConsent && $phq9Complete && !$gad7Complete) ? 2 : 1
 
     <!-- Empathy Modal -->
     <div id="empathyModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-[#17231C]/45 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
-        <div class="bg-[#FFFEFC] border border-[#DCE4DE] p-8 sm:p-10 max-w-md w-[90%] rounded-[22px] text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
+        <div class="absolute inset-0 bg-[#212825]/45 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="empathyBackdrop"></div>
+        <div class="bg-[#FFFFFF] border border-[#CFD9D4] p-8 sm:p-10 max-w-md w-[90%] rounded-[22px] text-center shadow-2xl relative z-10 scale-95 opacity-0 transition-all duration-500" id="empathyContent">
             <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-calm-50 to-calm-100 border border-calm-200 mb-5">
                 <svg class="h-8 w-8 text-calm-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
             </div>

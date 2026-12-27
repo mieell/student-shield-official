@@ -1,17 +1,17 @@
 /* Principal Overview: Editorial Clinical Craft with symmetrical 2-row KPI hierarchy. */
 body.staff-layout #staffMain.principal-workspace {
-    --report-line: var(--ss-border, #DCE4DE);
-    --report-line-strong: var(--ss-border-strong, #C2D0C6);
-    --report-surface: var(--ss-surface, #FFFEFC);
-    --report-soft: var(--ss-surface-soft, #F1F4EF);
-    --report-forest: var(--ss-forest, #1B4D30);
-    --report-forest-deep: var(--ss-forest-deep, #123621);
+    --report-line: var(--ss-border, #CFD9D4);
+    --report-line-strong: var(--ss-border-strong, #AAB8B1);
+    --report-surface: var(--ss-surface, #FFFFFF);
+    --report-soft: var(--ss-surface-soft, #F4F7F5);
+    --report-forest: var(--ss-forest, #235D3A);
+    --report-forest-deep: var(--ss-forest-deep, #12331F);
     --report-forest-soft: var(--ss-forest-soft, #E9F2EC);
-    --report-gold: var(--ss-gold, #C8961E);
-    --report-gold-tint: #FDF6E2;
-    --report-ink: var(--ss-ink, #17231C);
-    --report-ink-secondary: var(--ss-ink-secondary, #43544A);
-    --report-ink-muted: var(--ss-ink-muted, #5A6D62);
+    --report-gold: var(--ss-gold, #D9AA2E);
+    --report-gold-tint: #FFF4C7;
+    --report-ink: var(--ss-ink, #212825);
+    --report-ink-secondary: var(--ss-ink-secondary, #4D5D55);
+    --report-ink-muted: var(--ss-ink-muted, #61756B);
 }
 
 body.staff-layout #staffMain.principal-workspace > header {
@@ -170,7 +170,7 @@ body.staff-layout #staffMain.principal-workspace .report-filter-heading {
     border-bottom: 1px solid var(--report-line);
 }
 body.staff-layout #staffMain.principal-workspace .report-filter-heading strong {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 18px;
     color: var(--report-ink);
 }
@@ -262,7 +262,7 @@ body.staff-layout #staffMain.principal-workspace .overview-metrics .metric--base
 
 /* Row 2: Soft sage-tinted period-scoped metrics for immediate visual separation. */
 body.staff-layout #staffMain.principal-workspace .overview-metrics .metric--period {
-    background: #F4F8F4;
+    background: #F4F7F5;
     border: 1px solid #D5E2D8;
     min-height: 112px;
     padding: 16px 20px;
@@ -300,14 +300,14 @@ body.staff-layout #staffMain.principal-workspace .overview-metrics .metric--peri
     border: 1px solid var(--report-line);
 }
 body.staff-layout #staffMain.principal-workspace .overview-metrics .metric--attention .metric-scope {
-    background: rgba(200, 150, 30, 0.16);
+    background: rgba(217, 170, 46, 0.16);
     color: #825605;
     border: 0;
 }
 
 /* Direct child > strong ONLY — never affects Registration Decisions <dl>. */
 body.staff-layout #staffMain.principal-workspace .overview-metrics .metric > strong {
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 32px;
     font-weight: 800;
     line-height: 1.1;
@@ -369,7 +369,7 @@ body.staff-layout #staffMain.principal-workspace .overview-metrics .registration
 }
 body.staff-layout #staffMain.principal-workspace .overview-metrics .registration-outcomes dd strong {
     display: block;
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 20px;
     font-weight: 800;
     line-height: 1.15;
@@ -449,7 +449,7 @@ body.staff-layout #staffMain.principal-workspace .analytics-charts .report-risk 
 }
 body.staff-layout #staffMain.principal-workspace .analytics-charts h2 {
     margin: 0 0 12px;
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 20px;
     font-weight: 700;
     color: var(--report-ink);
@@ -474,7 +474,7 @@ body.staff-layout #staffMain.principal-workspace .daily-trend-point::after {
 }
 body.staff-layout #staffMain.principal-workspace .daily-trend-point:is(:hover, [aria-pressed="true"])::after {
     background: var(--report-forest-deep);
-    box-shadow: 0 0 0 5px rgba(200, 150, 30, 0.28);
+    box-shadow: 0 0 0 5px rgba(217, 170, 46, 0.28);
 }
 body.staff-layout #staffMain.principal-workspace .daily-trend-value {
     color: var(--report-forest-deep);
@@ -584,7 +584,7 @@ body.staff-layout #staffMain.principal-workspace .risk-guide p { font-size: 11.5
 
 /* Breakdown section ("Where events are recorded"). */
 body.staff-layout #staffMain.principal-workspace .report-breakdown-title {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 21px;
     font-weight: 700;
     color: var(--report-ink);
@@ -611,7 +611,7 @@ body.staff-layout #staffMain.principal-workspace .analytics-grid > .role-panel {
 }
 body.staff-layout #staffMain.principal-workspace .analytics-grid > .role-panel:last-child { border-right: 0; }
 body.staff-layout #staffMain.principal-workspace .analytics-grid h2 {
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 15px;
     font-weight: 700;
     color: var(--report-ink);
@@ -678,7 +678,7 @@ body.staff-layout #staffMain.principal-workspace .report-information-heading > s
 }
 body.staff-layout #staffMain.principal-workspace .report-information h2 {
     margin: 0;
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 19px;
     font-weight: 700;
     color: var(--report-ink);

@@ -15,23 +15,23 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
+                            50: '#F4F7F5',
                             100: '#ECECE5',
-                            200: '#DCE4DE',
+                            200: '#CFD9D4',
                             300: '#B8C6BD',
                             400: '#889B90',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314037',
                             800: '#212D26',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF6F5',
@@ -42,8 +42,8 @@
                             700: '#912C2C',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E9C358', bright: '#F6DF93', dark: '#A37714' },
-                        calm: { 50: '#F0F7F2', 100: '#DCEEE2', 200: '#B8DEC6', 600: '#1B4D30' }
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#A37714' },
+                        calm: { 50: '#F0F7F2', 100: '#DCEEE2', 200: '#B8DEC6', 600: '#235D3A' }
                     }
                 }
             }
@@ -54,35 +54,34 @@
           crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         body {
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
-            background-color: var(--ss-forest-deep, #123621);
+            font-family: var(--ss-font-sans, 'Inter', sans-serif);
+            background-color: var(--ss-forest-deep, #12331F);
             overflow-x: hidden;
         }
         h1, h2, .font-heading {
-            font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-            font-variation-settings: "SOFT" 50;
+            font-family: var(--ss-font-display, 'Nunito', sans-serif);
         }
 
         .bg-student {
-            background: var(--school-header-background, linear-gradient(160deg, #1B4D30 0%, #123621 55%, #0A2214 100%));
+            background: var(--school-header-background, linear-gradient(160deg, #235D3A 0%, #12331F 55%, #0A1C11 100%));
         }
 
         .student-card {
-            background: #0E4728;
+            background: #0B5F30;
             border: 1px solid rgba(217, 228, 200, 0.72);
             box-shadow: var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56));
         }
 
         .input-dark {
-            background: #08341C;
+            background: #064923;
             border: 1.5px solid rgba(217, 228, 200, 0.46);
-            color: #FFFEFC;
+            color: #FFFFFF;
             transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
         }
         .input-dark:focus {
             background: #072F19;
             box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.30);
-            border-color: #E9C358;
+            border-color: #EAC255;
             outline: none;
         }
         .input-dark::placeholder,
@@ -92,8 +91,8 @@
         }
 
         .submit-btn {
-            background: #E9C358;
-            color: #10331E;
+            background: #EAC255;
+            color: #164C2C;
             border: 1px solid #F2D479;
             transition: background-color 0.16s ease, border-color 0.16s ease;
         }
@@ -172,7 +171,7 @@
             <?php if (session()->getFlashdata('registration_submitted')): ?>
                 <section role="status" aria-labelledby="registrationReceiptTitle" class="registration-handoff text-sm leading-relaxed">
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#E9C358] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg class="w-4 h-4 text-[#EAC255] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
                         </svg>
@@ -253,13 +252,13 @@
                 <div class="remember-box">
                     <label for="remember" class="flex items-start gap-3 p-2.5 rounded-[10px] cursor-pointer select-none hover:bg-white/5 transition-colors group">
                         <input id="remember" name="remember" type="checkbox"
-                               class="mt-0.5 w-5 h-5 border-2 rounded-[6px] focus:ring-gold-light/60 focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#072B17] focus-visible:outline-none cursor-pointer appearance-none relative before:content-['✓'] before:absolute before:text-[#10331E] before:text-xs before:font-extrabold before:opacity-0 checked:before:opacity-100 before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-opacity shrink-0">
+                               class="mt-0.5 w-5 h-5 border-2 rounded-[6px] focus:ring-gold-light/60 focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#06401E] focus-visible:outline-none cursor-pointer appearance-none relative before:content-['✓'] before:absolute before:text-[#164C2C] before:text-xs before:font-extrabold before:opacity-0 checked:before:opacity-100 before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:transition-opacity shrink-0">
                         <div class="text-[13px] leading-snug">
                             <span class="font-semibold group-hover:text-gold-bright transition-colors block">
                                 Remember me on this device
                             </span>
                             <span class="flex items-start gap-1.5 mt-1 font-normal">
-                                <svg class="w-3.5 h-3.5 text-[#E9C358] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="w-3.5 h-3.5 text-[#EAC255] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                                     <line x1="12" y1="9" x2="12" y2="13"></line>
                                     <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -304,7 +303,7 @@
         <form method="dialog" class="p-6 sm:p-7">
             <div class="flex items-start justify-between gap-3 mb-3">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-full bg-[#072B17] border border-[#D9E4C8]/30 flex items-center justify-center text-[#E9C358] shrink-0">
+                    <span class="w-8 h-8 rounded-full bg-[#06401E] border border-[#E1E8CA]/30 flex items-center justify-center text-[#EAC255] shrink-0">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"></circle>
                             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -319,10 +318,10 @@
                 For student safety and identity protection, StudentShield passwords are reset only after school verification:
             </p>
             <ul class="text-sm space-y-2.5 mb-5 p-4 pl-8 list-disc leading-relaxed">
-                <li><strong class="text-white">Students:</strong> Visit or contact the <strong class="text-[#F6DF93]">SVBSM Guidance Office</strong> with your Student ID or LRN.</li>
-                <li><strong class="text-white">Counselors &amp; Staff:</strong> Contact your <strong class="text-[#F6DF93]">System Administrator</strong> to reset your account password.</li>
+                <li><strong class="text-white">Students:</strong> Visit or contact the <strong class="text-[#FFF4C7]">SVBSM Guidance Office</strong> with your Student ID or LRN.</li>
+                <li><strong class="text-white">Counselors &amp; Staff:</strong> Contact your <strong class="text-[#FFF4C7]">System Administrator</strong> to reset your account password.</li>
             </ul>
-            <button type="submit" id="dismissForgotPasswordModal" class="w-full py-3 px-4 rounded-[10px] bg-[#E9C358] hover:bg-[#F2D06B] text-[#10331E] font-extrabold text-sm transition-colors cursor-pointer min-h-[44px] border border-[#F2D479]">Understood</button>
+            <button type="submit" id="dismissForgotPasswordModal" class="w-full py-3 px-4 rounded-[10px] bg-[#EAC255] hover:bg-[#F2D06B] text-[#164C2C] font-extrabold text-sm transition-colors cursor-pointer min-h-[44px] border border-[#F2D479]">Understood</button>
         </form>
     </dialog>
 

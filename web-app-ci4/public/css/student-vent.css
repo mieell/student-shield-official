@@ -1,21 +1,21 @@
 /* StudentShield Student Workspace Header, Layout, Support Rail & Mobile Bottom Tab Bar */
 .student-workspace-page {
-    --form-background: var(--ss-canvas, #F6F5F0);
-    --form-surface: var(--ss-surface, #FFFEFC);
-    --form-surface-soft: var(--ss-surface-soft, #F1F4EF);
-    --form-surface-warm: var(--ss-surface-warm, #FCF9F0);
-    --form-primary: var(--ss-forest, #1B4D30);
-    --form-primary-hover: var(--ss-forest-deep, #123621);
+    --form-background: var(--ss-canvas, #F4F7F5);
+    --form-surface: var(--ss-surface, #FFFFFF);
+    --form-surface-soft: var(--ss-surface-soft, #F4F7F5);
+    --form-surface-warm: var(--ss-surface-warm, #F6FAF7);
+    --form-primary: var(--ss-forest, #235D3A);
+    --form-primary-hover: var(--ss-forest-deep, #12331F);
     --form-mint: var(--ss-forest-soft, #E9F2EC);
-    --form-gold: var(--ss-gold, #C8961E);
-    --form-gold-soft: var(--ss-gold-soft, #FDF6E2);
-    --form-text: var(--ss-ink, #17231C);
-    --form-text-secondary: var(--ss-ink-secondary, #43544A);
-    --form-muted: var(--ss-ink-muted, #5A6D62);
-    --form-border: var(--ss-border-strong, #C2D0C6);
-    --form-divider: var(--ss-border, #DCE4DE);
-    --form-font-display: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    --form-font-sans: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    --form-gold: var(--ss-gold, #D9AA2E);
+    --form-gold-soft: var(--ss-gold-soft, #FFF4C7);
+    --form-text: var(--ss-ink, #212825);
+    --form-text-secondary: var(--ss-ink-secondary, #4D5D55);
+    --form-muted: var(--ss-ink-muted, #61756B);
+    --form-border: var(--ss-border-strong, #AAB8B1);
+    --form-divider: var(--ss-border, #CFD9D4);
+    --form-font-display: var(--ss-font-display, 'Nunito', sans-serif);
+    --form-font-sans: var(--ss-font-sans, 'Inter', sans-serif);
 }
 
 .student-workspace-page *,
@@ -37,10 +37,10 @@
    Important: do NOT set transform, filter, or backdrop-filter on .vent-header or .vent-header-inner
    so the fixed mobile bottom tab bar (.student-workspace-nav) anchors to the viewport cleanly. */
 .vent-header {
-    background: linear-gradient(135deg, var(--ss-forest, #1B4D30) 0%, var(--ss-forest-deep, #123621) 100%);
-    color: #FFFEFC;
-    border-bottom: 2px solid var(--ss-gold, #C8961E);
-    box-shadow: 0 4px 18px -10px rgba(18, 54, 33, 0.35);
+    background: linear-gradient(135deg, var(--ss-forest, #235D3A) 0%, var(--ss-forest-deep, #12331F) 100%);
+    color: #FFFFFF;
+    border-bottom: 2px solid var(--ss-gold, #D9AA2E);
+    box-shadow: 0 4px 18px -10px rgba(18, 51, 31, 0.35);
 }
 
 .vent-header-inner {
@@ -60,7 +60,7 @@
     margin-right: auto;
     min-width: 0;
     text-decoration: none;
-    color: #FFFEFC;
+    color: #FFFFFF;
     border-radius: 10px;
 }
 
@@ -75,7 +75,7 @@
     display: block;
     font: 600 22px/1.2 var(--form-font-display);
     letter-spacing: -0.02em;
-    color: #FFFEFC;
+    color: #FFFFFF;
 }
 
 .vent-brand > span > span {
@@ -108,7 +108,7 @@
     padding: 9px 15px;
     border: 1px solid transparent;
     border-radius: 10px;
-    color: rgba(255, 254, 252, 0.9);
+    color: rgba(255, 255, 255, 0.9);
     background: transparent;
     font: 600 14px/1.35 var(--form-font-sans);
     white-space: nowrap;
@@ -124,19 +124,19 @@
 
 .student-workspace-page .vent-header .student-workspace-nav .nav-control:hover {
     background: rgba(255, 255, 255, 0.13);
-    color: #FFFEFC;
+    color: #FFFFFF;
 }
 
 .student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] {
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-forest, #1B4D30);
-    border-color: var(--ss-surface, #FFFEFC);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-forest, #235D3A);
+    border-color: var(--ss-surface, #FFFFFF);
     font-weight: 700;
     box-shadow: 0 2px 8px -2px rgba(10, 30, 18, 0.25);
 }
 
 .student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] .student-nav-count {
-    background: var(--ss-gold-soft, #FDF6E2);
+    background: var(--ss-gold-soft, #FFF4C7);
     border-color: #E3CA86;
     color: #6B4C07;
 }
@@ -153,10 +153,10 @@
     gap: 8px;
     min-height: 44px;
     padding: 9px 16px;
-    border: 1px solid rgba(255, 254, 252, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.34);
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.06);
-    color: #FFFEFC;
+    color: #FFFFFF;
     font: 600 13.5px/1.3 var(--form-font-sans);
     cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease;
@@ -164,7 +164,7 @@
 
 .vent-sign-out button:hover {
     background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 254, 252, 0.55);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
 .vent-sign-out button svg {
@@ -175,9 +175,9 @@
 
 .student-workspace-page .vent-header a:focus-visible,
 .student-workspace-page .vent-header button:focus-visible {
-    outline: 2px solid var(--ss-gold, #C8961E);
+    outline: 2px solid var(--ss-gold, #D9AA2E);
     outline-offset: 2px;
-    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.42);
+    box-shadow: 0 0 0 3px rgba(217, 170, 46, 0.42);
 }
 
 /* Main workspace layout */
@@ -198,7 +198,7 @@ body.student-workspace-page .student-section-label {
     letter-spacing: 0.09em;
     text-transform: uppercase;
     margin-bottom: 8px;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
 }
 
 body.student-workspace-page .student-section-label svg {
@@ -256,7 +256,7 @@ body.student-workspace-page .textarea-field {
 body.student-workspace-page .textarea-field:focus {
     background: var(--form-surface);
     border-color: var(--form-primary);
-    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+    box-shadow: 0 0 0 3px rgba(217, 170, 46, 0.35);
 }
 
 body.student-workspace-page .char-count {
@@ -387,7 +387,7 @@ body.student-workspace-page .mood-toggle {
     border: 1px solid var(--form-primary);
     border-radius: 10px;
     background: var(--form-primary);
-    color: #FFFEFC;
+    color: #FFFFFF;
     font: 700 14px/1.3 var(--form-font-sans);
     cursor: pointer;
     transition: background-color 160ms ease;
@@ -857,7 +857,7 @@ body.student-workspace-page #btnText {
         padding-bottom: calc(82px + env(safe-area-inset-bottom));
     }
     .vent-header {
-        border-bottom: 2px solid var(--ss-gold, #C8961E);
+        border-bottom: 2px solid var(--ss-gold, #D9AA2E);
     }
     .vent-header-inner {
         display: flex;
@@ -911,11 +911,11 @@ body.student-workspace-page #btnText {
         width: 100%;
         margin: 0;
         padding: 8px 8px max(8px, env(safe-area-inset-bottom));
-        background: rgba(255, 254, 252, 0.96);
+        background: rgba(255, 255, 255, 0.96);
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
-        border-top: 1px solid var(--ss-border, #DCE4DE);
-        box-shadow: 0 -6px 24px -8px rgba(18, 54, 33, 0.14);
+        border-top: 1px solid var(--ss-border, #CFD9D4);
+        box-shadow: 0 -6px 24px -8px rgba(18, 51, 31, 0.14);
     }
     .student-workspace-page .vent-header .student-workspace-nav .nav-control {
         position: relative;
@@ -932,7 +932,7 @@ body.student-workspace-page #btnText {
         border: 1px solid transparent;
         border-radius: 12px;
         background: transparent;
-        color: var(--ss-ink-muted, #5A6D62);
+        color: var(--ss-ink-muted, #61756B);
         font: 600 11px/1.2 var(--form-font-sans);
         text-align: center;
         white-space: normal;
@@ -942,13 +942,13 @@ body.student-workspace-page #btnText {
         height: 20px;
     }
     .student-workspace-page .vent-header .student-workspace-nav .nav-control:hover {
-        background: var(--ss-surface-soft, #F1F4EF);
-        color: var(--ss-forest, #1B4D30);
+        background: var(--ss-surface-soft, #F4F7F5);
+        color: var(--ss-forest, #235D3A);
     }
     .student-workspace-page .vent-header .student-workspace-nav .nav-control[aria-current="page"] {
         background: var(--ss-forest-soft, #E9F2EC);
         border-color: #C2D8C9;
-        color: var(--ss-forest, #1B4D30);
+        color: var(--ss-forest, #235D3A);
         font-weight: 700;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
@@ -959,9 +959,9 @@ body.student-workspace-page #btnText {
         padding: 1px 5px;
         font-size: 10px;
         line-height: 1.3;
-        background: var(--ss-gold, #C8961E);
-        border-color: var(--ss-gold, #C8961E);
-        color: #FFFEFC;
+        background: var(--ss-gold, #D9AA2E);
+        border-color: var(--ss-gold, #D9AA2E);
+        color: #FFFFFF;
     }
 
     /* Lift fixed toast alerts clear of bottom tab bar */

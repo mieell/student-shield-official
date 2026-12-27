@@ -1,37 +1,37 @@
 /* Shared presentation for StudentShield student workspace pages ("Botanical Sanctuary"). */
 .student-form-page {
-    --form-background: var(--ss-canvas, #F6F5F0);
-    --form-surface: var(--ss-surface, #FFFEFC);
-    --form-surface-soft: var(--ss-surface-soft, #F1F4EF);
-    --form-surface-warm: var(--ss-surface-warm, #FCF9F0);
-    --form-primary: var(--ss-forest, #1B4D30);
-    --form-primary-hover: var(--ss-forest-deep, #123621);
+    --form-background: var(--ss-canvas, #F4F7F5);
+    --form-surface: var(--ss-surface, #FFFFFF);
+    --form-surface-soft: var(--ss-surface-soft, #F4F7F5);
+    --form-surface-warm: var(--ss-surface-warm, #F6FAF7);
+    --form-primary: var(--ss-forest, #235D3A);
+    --form-primary-hover: var(--ss-forest-deep, #12331F);
     --form-mint: var(--ss-forest-soft, #E9F2EC);
-    --form-gold: var(--ss-gold, #C8961E);
-    --form-gold-soft: var(--ss-gold-soft, #FDF6E2);
-    --form-text: var(--ss-ink, #17231C);
-    --form-text-secondary: var(--ss-ink-secondary, #43544A);
-    --form-muted: var(--ss-ink-muted, #5A6D62);
-    --form-border: var(--ss-border-strong, #C2D0C6);
-    --form-divider: var(--ss-border, #DCE4DE);
+    --form-gold: var(--ss-gold, #D9AA2E);
+    --form-gold-soft: var(--ss-gold-soft, #FFF4C7);
+    --form-text: var(--ss-ink, #212825);
+    --form-text-secondary: var(--ss-ink-secondary, #4D5D55);
+    --form-muted: var(--ss-ink-muted, #61756B);
+    --form-border: var(--ss-border-strong, #AAB8B1);
+    --form-divider: var(--ss-border, #CFD9D4);
     --form-report: #A83A28;
     --form-report-soft: #FDF3EF;
     --form-report-border: #E8C7BC;
-    --form-shadow: 0 2px 4px -1px rgba(18, 54, 33, .05), 0 12px 28px -12px rgba(18, 54, 33, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
-    --form-shadow-raised: 0 4px 10px -2px rgba(18, 54, 33, .07), 0 20px 38px -14px rgba(18, 54, 33, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
-    --form-focus-ring: 0 0 0 3px rgba(200, 150, 30, 0.35);
+    --form-shadow: 0 2px 4px -1px rgba(18, 51, 31, .05), 0 12px 28px -12px rgba(18, 51, 31, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
+    --form-shadow-raised: 0 4px 10px -2px rgba(18, 51, 31, .07), 0 20px 38px -14px rgba(18, 51, 31, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
+    --form-focus-ring: 0 0 0 3px rgba(217, 170, 46, 0.35);
     --form-radius-control: 10px;
     --form-radius-card: 16px;
     --form-radius-shell: 22px;
-    --form-font-display: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    --form-font-sans: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    --form-font-display: var(--ss-font-display, 'Nunito', sans-serif);
+    --form-font-sans: var(--ss-font-sans, 'Inter', sans-serif);
     --form-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
     margin: 0;
     background-color: var(--form-background);
     background-image:
-        radial-gradient(ellipse 65% 40% at 12% 0%, rgba(27, 77, 48, 0.045) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 35% at 88% 4%, rgba(200, 150, 30, 0.05) 0%, transparent 55%);
+        radial-gradient(ellipse 65% 40% at 12% 0%, rgba(35, 93, 58, 0.045) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 88% 4%, rgba(217, 170, 46, 0.05) 0%, transparent 55%);
     color: var(--form-text);
     font: 400 16px/1.6 var(--form-font-sans);
     -webkit-font-smoothing: antialiased;
@@ -135,7 +135,6 @@
     line-height: 1.18;
     font-weight: 600;
     letter-spacing: -0.025em;
-    font-variation-settings: "SOFT" 50, "opsz" 36;
 }
 
 .student-page-header p {
@@ -222,7 +221,7 @@
     background: var(--form-surface);
     color: var(--form-text);
     font: 400 16px/1.65 var(--form-font-sans);
-    box-shadow: inset 0 1px 2px rgba(18, 54, 33, 0.03);
+    box-shadow: inset 0 1px 2px rgba(18, 51, 31, 0.03);
     transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
@@ -312,7 +311,7 @@
     background: var(--form-surface);
     color: var(--form-text);
     font: 600 13.5px/1.35 var(--form-font-sans);
-    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.03);
+    box-shadow: 0 1px 2px rgba(18, 51, 31, 0.03);
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms var(--form-ease);
     cursor: pointer;
     user-select: none;
@@ -332,7 +331,7 @@
     border-color: var(--form-primary);
     color: var(--form-primary);
     transform: translateY(-1px);
-    box-shadow: 0 3px 8px -2px rgba(27, 77, 48, 0.12);
+    box-shadow: 0 3px 8px -2px rgba(35, 93, 58, 0.12);
 }
 
 .student-form-page .mood-btn.active {
@@ -352,7 +351,7 @@
     background: var(--form-surface);
     color: var(--form-text-secondary);
     font: 600 14px/1.45 var(--form-font-sans);
-    box-shadow: 0 1px 2px rgba(18, 54, 33, 0.03);
+    box-shadow: 0 1px 2px rgba(18, 51, 31, 0.03);
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -425,14 +424,14 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--form-radius-control);
     background: var(--form-primary);
-    color: #FFFEFC;
-    box-shadow: 0 2px 6px -1px rgba(18, 54, 33, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px -1px rgba(18, 51, 31, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     transition: background-color 160ms ease, box-shadow 180ms ease, transform 160ms var(--form-ease);
 }
 
 .student-form-page .submit-btn:hover:not(:disabled) {
     background: var(--form-primary-hover);
-    box-shadow: 0 6px 16px -4px rgba(18, 54, 33, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 16px -4px rgba(18, 51, 31, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transform: translateY(-1px);
 }
 
@@ -669,6 +668,6 @@
 
 .student-mark-read:hover {
     background: var(--form-primary);
-    color: #FFFEFC;
-    box-shadow: 0 3px 10px -3px rgba(18, 54, 33, 0.28);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px -3px rgba(18, 51, 31, 0.28);
 }

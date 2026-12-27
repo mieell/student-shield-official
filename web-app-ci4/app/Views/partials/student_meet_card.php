@@ -7,7 +7,7 @@
             <?php if ($ventStyle ?? false): ?>
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m17 9 5-3v12l-5-3z"/></svg>
             <?php else: ?>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="14" height="14" rx="4" fill="#C8961E"/><path d="M17 9 22 6v12l-5-3V9Z" fill="#1B4D30"/><path d="M2 14h5v5H6a4 4 0 0 1-4-4v-1Z" fill="#3D7D56"/></svg>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="14" height="14" rx="4" fill="#D9AA2E"/><path d="M17 9 22 6v12l-5-3V9Z" fill="#235D3A"/><path d="M2 14h5v5H6a4 4 0 0 1-4-4v-1Z" fill="#3D7D56"/></svg>
             <?php endif; ?>
         </div>
         <div>
@@ -36,12 +36,12 @@
     width: 100%;
     margin: 0;
     padding: 18px 20px;
-    border: 1px solid var(--ss-border, #DCE4DE);
+    border: 1px solid var(--ss-border, #CFD9D4);
     border-radius: 16px;
-    background: var(--ss-surface, #FFFEFC);
-    color: var(--ss-ink, #17231C);
+    background: var(--ss-surface, #FFFFFF);
+    color: var(--ss-ink, #212825);
     text-align: left;
-    font: 400 14px/1.5 var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font: 400 14px/1.5 var(--ss-font-sans, 'Inter', sans-serif);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -58,7 +58,7 @@
     border-radius: 12px;
     background: var(--ss-forest-soft, #E9F2EC);
     border: 1px solid #C6DEC9;
-    color: var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -66,13 +66,13 @@
 }
 .meet-card-title {
     margin: 0;
-    font: 700 15.5px/1.3 var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
-    color: var(--ss-ink, #17231C);
+    font: 700 15.5px/1.3 var(--ss-font-sans, 'Inter', sans-serif);
+    color: var(--ss-ink, #212825);
 }
 .meet-card-subtitle {
     margin: 2px 0 0;
     font-size: 13px;
-    color: var(--ss-ink-muted, #5A6D62);
+    color: var(--ss-ink-muted, #61756B);
 }
 .meet-card-body {
     display: flex;
@@ -82,7 +82,7 @@
 .meet-status-text {
     margin: 0;
     font-size: 13px;
-    color: var(--ss-ink-secondary, #43544A);
+    color: var(--ss-ink-secondary, #4D5D55);
     font-weight: 600;
 }
 .meet-btn {
@@ -94,7 +94,7 @@
     min-height: 44px;
     padding: 9px 18px;
     border-radius: 10px;
-    font: 700 14px/1.35 var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font: 700 14px/1.35 var(--ss-font-sans, 'Inter', sans-serif);
     text-decoration: none;
     cursor: pointer;
     box-sizing: border-box;
@@ -102,23 +102,23 @@
 }
 .meet-btn--request {
     background: var(--ss-forest-soft, #E9F2EC);
-    color: var(--ss-forest, #1B4D30);
-    border: 1px solid var(--ss-forest, #1B4D30);
+    color: var(--ss-forest, #235D3A);
+    border: 1px solid var(--ss-forest, #235D3A);
 }
 .meet-btn--request:hover {
-    background: var(--ss-forest, #1B4D30);
-    color: #FFFEFC;
-    box-shadow: 0 4px 12px -4px rgba(18, 54, 33, 0.3);
+    background: var(--ss-forest, #235D3A);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px -4px rgba(18, 51, 31, 0.3);
 }
 .meet-btn--join {
-    background: var(--ss-forest, #1B4D30);
-    color: #FFFEFC;
-    border: 1px solid var(--ss-forest, #1B4D30);
-    box-shadow: 0 3px 10px -3px rgba(18, 54, 33, 0.28);
+    background: var(--ss-forest, #235D3A);
+    color: #FFFFFF;
+    border: 1px solid var(--ss-forest, #235D3A);
+    box-shadow: 0 3px 10px -3px rgba(18, 51, 31, 0.28);
 }
 .meet-btn--join:hover {
-    background: var(--ss-forest-deep, #123621);
-    border-color: var(--ss-forest-deep, #123621);
+    background: var(--ss-forest-deep, #12331F);
+    border-color: var(--ss-forest-deep, #12331F);
 }
 .meet-btn--cancel {
     display: inline-flex;
@@ -128,7 +128,7 @@
     background: #FDF3F2;
     border: 1px solid #EBC5C1;
     color: #96281F;
-    font: 600 13.5px/1.35 var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font: 600 13.5px/1.35 var(--ss-font-sans, 'Inter', sans-serif);
     padding: 8px 16px;
     border-radius: 10px;
     cursor: pointer;
@@ -142,9 +142,9 @@
     border-color: #DDA8A2;
 }
 .student-meet-card :is(a, button):focus-visible {
-    outline: 2px solid var(--ss-gold, #C8961E);
+    outline: 2px solid var(--ss-gold, #D9AA2E);
     outline-offset: 2px;
-    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.35);
+    box-shadow: 0 0 0 3px rgba(217, 170, 46, 0.35);
 }
 .meet-error-text {
     margin: 0;

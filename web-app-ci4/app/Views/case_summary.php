@@ -16,24 +16,24 @@
             theme: {
                 extend: {
                     fontFamily: { 
-                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'], 
-                        heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                        display: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Inter', 'system-ui', 'sans-serif'], 
+                        heading: ['Inter', 'Inter', 'system-ui', 'sans-serif'],
+                        display: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC', 
-                        black: '#17231C', 
+                        white: '#FFFFFF', 
+                        black: '#212825', 
                         gray: {
-                            50: '#F6F5F0',
+                            50: '#F4F7F5',
                             100: '#ECEFEA',
-                            200: '#DCE4DE',
-                            300: '#C2D0C6',
+                            200: '#CFD9D4',
+                            300: '#AAB8B1',
                             400: '#7B8F83',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314238',
                             800: '#24332A',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF1F0',
@@ -44,7 +44,7 @@
                             700: '#9A211B',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E9C358', bright: '#FBF1CF', dark: '#9B7112' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FBF1CF', dark: '#9B7112' },
                         calm: { 50: '#ECF7F0', 100: '#D6EFE0', 200: '#BFE2CC', 600: '#1B6B3D' }
                     }
                 }
@@ -53,36 +53,36 @@
     </script>
     <style>
         body.school-staff-page {
-            background-color: var(--ss-canvas, #F6F5F0);
+            background-color: var(--ss-canvas, #F4F7F5);
             background-image: none;
-            color: var(--ss-ink, #17231C);
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+            color: var(--ss-ink, #212825);
+            font-family: var(--ss-font-sans, 'Inter', 'Inter', system-ui, sans-serif);
         }
         body.school-staff-page .glass-header {
-            background: linear-gradient(160deg, #164128 0%, #0E2B1A 100%);
-            border-bottom: 3px solid var(--ss-gold, #C8961E);
+            background: linear-gradient(160deg, #128F42 0%, #0E2B1A 100%);
+            border-bottom: 3px solid var(--ss-gold, #D9AA2E);
             box-shadow: 0 4px 20px -6px rgba(10, 28, 17, 0.35);
         }
         body.school-staff-page .school-case-banner {
-            background: linear-gradient(155deg, #164128 0%, #0E2B1A 100%);
-            border-bottom: 3px solid var(--ss-gold, #C8961E);
+            background: linear-gradient(155deg, #128F42 0%, #0E2B1A 100%);
+            border-bottom: 3px solid var(--ss-gold, #D9AA2E);
             box-shadow: 0 12px 34px -16px rgba(10, 28, 17, 0.42);
         }
         .case-dossier-title {
-            font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+            font-family: var(--ss-font-display, 'Nunito', sans-serif);
             font-weight: 600;
             letter-spacing: -0.02em;
         }
         .dashboard-card {
-            background: var(--ss-surface, #FFFEFC);
-            border: 1px solid var(--ss-border, #DCE4DE);
+            background: var(--ss-surface, #FFFFFF);
+            border: 1px solid var(--ss-border, #CFD9D4);
             border-radius: 16px;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 1px 3px rgba(18, 54, 33, 0.04), 0 10px 26px -20px rgba(18, 54, 33, 0.16);
+            box-shadow: 0 1px 3px rgba(18, 51, 31, 0.04), 0 10px 26px -20px rgba(18, 51, 31, 0.16);
         }
         .dashboard-card:hover {
-            border-color: var(--ss-border-strong, #C2D0C6);
-            box-shadow: 0 4px 14px -6px rgba(18, 54, 33, 0.14);
+            border-color: var(--ss-border-strong, #AAB8B1);
+            box-shadow: 0 4px 14px -6px rgba(18, 51, 31, 0.14);
         }
         .case-table-head th {
             background: #F1F5F2;
@@ -92,7 +92,7 @@
             letter-spacing: 0.01em;
             text-transform: none;
             padding: 12px 14px;
-            border-bottom: 1px solid var(--ss-border, #DCE4DE);
+            border-bottom: 1px solid var(--ss-border, #CFD9D4);
         }
         .case-scroll-top {
             position: fixed;
@@ -105,9 +105,9 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            border: 1px solid rgba(200, 150, 30, 0.45);
+            border: 1px solid rgba(217, 170, 46, 0.45);
             cursor: pointer;
-            background: var(--ss-forest, #1B4D30);
+            background: var(--ss-forest, #235D3A);
             color: #FBF1CF;
             box-shadow: 0 8px 24px -6px rgba(14, 43, 26, 0.42);
             opacity: 0;
@@ -121,8 +121,8 @@
             pointer-events: auto;
         }
         .case-scroll-top:hover {
-            background: var(--ss-forest-deep, #123621);
-            box-shadow: 0 12px 28px -6px rgba(14, 43, 26, 0.52), 0 0 0 3px rgba(200, 150, 30, 0.22);
+            background: var(--ss-forest-deep, #12331F);
+            box-shadow: 0 12px 28px -6px rgba(14, 43, 26, 0.52), 0 0 0 3px rgba(217, 170, 46, 0.22);
             transform: translateY(-2px) scale(1.04);
         }
         @media print {
@@ -130,7 +130,7 @@
             body.school-staff-page {
                 background: white !important;
                 background-image: none !important;
-                color: #17231C !important;
+                color: #212825 !important;
                 font-size: 11px !important;
             }
             .no-print {
@@ -154,7 +154,7 @@
             }
             .dashboard-card {
                 box-shadow: none !important;
-                border: 1px solid #C2D0C6 !important;
+                border: 1px solid #AAB8B1 !important;
                 border-radius: 10px !important;
                 margin-bottom: 14px !important;
                 background: #FFFFFF !important;
@@ -169,26 +169,26 @@
             /* Clean ink-saving editorial header for Student Banner under print */
             body.school-staff-page .school-case-banner,
             .bg-gradient-to-r {
-                background: #F6F5F0 !important;
+                background: #F4F7F5 !important;
                 background-image: none !important;
-                color: #17231C !important;
-                border: 1px solid #C2D0C6 !important;
-                border-bottom: 2px solid #1B4D30 !important;
+                color: #212825 !important;
+                border: 1px solid #AAB8B1 !important;
+                border-bottom: 2px solid #235D3A !important;
                 border-radius: 10px !important;
                 padding: 16px !important;
                 box-shadow: none !important;
             }
             body.school-staff-page .school-case-banner *,
             .bg-gradient-to-r * {
-                color: #17231C !important;
+                color: #212825 !important;
             }
             body.school-staff-page .school-case-banner .case-banner-avatar {
                 background: #FFFFFF !important;
-                border-color: #C2D0C6 !important;
+                border-color: #AAB8B1 !important;
             }
             .case-table-head th {
                 background: #F1F5F2 !important;
-                color: #17231C !important;
+                color: #212825 !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -222,21 +222,21 @@
     <!-- Header Navigation (Non-print) -->
     <header class="glass-header no-print text-white py-3.5 px-4 sm:px-6 md:px-8 flex flex-wrap justify-between items-center gap-3">
         <div class="flex items-center gap-3 min-w-0 flex-1">
-            <a href="<?= esc(base_url('admin/dashboard'), 'attr') ?>" aria-label="Back to counselor workspace" class="text-white/90 hover:text-[#E9C358] transition-colors flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/15 shrink-0">
+            <a href="<?= esc(base_url('admin/dashboard'), 'attr') ?>" aria-label="Back to counselor workspace" class="text-white/90 hover:text-[#EAC255] transition-colors flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/15 shrink-0">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
             </a>
             <div class="flex items-center gap-3 min-w-0">
-                <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM Logo" class="h-9 w-9 p-0.5 bg-[#FFFEFC] rounded-full object-contain shrink-0">
+                <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM Logo" class="h-9 w-9 p-0.5 bg-[#FFFFFF] rounded-full object-contain shrink-0">
                 <div class="min-w-0">
-                    <h1 class="font-semibold text-xs sm:text-sm tracking-wide uppercase leading-tight text-[#FFFEFC] truncate">St. Vincent Blessed School of Manila</h1>
-                    <p class="text-xs text-[#E9C358] font-semibold tracking-wider mt-0.5">StudentShield · Clinical Case Dossier</p>
+                    <h1 class="font-semibold text-xs sm:text-sm tracking-wide uppercase leading-tight text-[#FFFFFF] truncate">St. Vincent Blessed School of Manila</h1>
+                    <p class="text-xs text-[#EAC255] font-semibold tracking-wider mt-0.5">StudentShield · Clinical Case Dossier</p>
                 </div>
             </div>
         </div>
         <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end shrink-0">
-            <button type="button" onclick="window.print()" class="bg-[#E9C358] hover:bg-[#D8AF3F] text-[#123621] font-bold px-4 py-2 min-h-[40px] rounded-xl text-xs transition-colors flex items-center gap-2 shadow-sm cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="window.print()" class="bg-[#EAC255] hover:bg-[#D8AF3F] text-[#12331F] font-bold px-4 py-2 min-h-[40px] rounded-xl text-xs transition-colors flex items-center gap-2 shadow-sm cursor-pointer whitespace-nowrap">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                 </svg>
@@ -244,7 +244,7 @@
             </button>
             <form action="<?= base_url('logout') ?>" method="POST" class="inline">
                 <?= csrf_field() ?>
-                <button type="submit" class="flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-white/10 hover:bg-white/20 text-[#FFFEFC] rounded-xl border border-white/20 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap">
+                <button type="submit" class="flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-white/10 hover:bg-white/20 text-[#FFFFFF] rounded-xl border border-white/20 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                     </svg>
@@ -255,18 +255,18 @@
     </header>
 
     <!-- Print-only official header -->
-    <div class="hidden print:flex items-center justify-between border-b-2 border-[#1B4D30] pb-3 mb-6">
+    <div class="hidden print:flex items-center justify-between border-b-2 border-[#235D3A] pb-3 mb-6">
         <div class="flex items-center gap-4">
             <img src="<?= base_url('images/logo.png?v=6') ?>" alt="SVBSM Logo" class="h-14 w-14 object-contain">
             <div class="text-left">
-                <h1 class="text-base font-bold uppercase text-[#17231C] tracking-wider" style="font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);">St. Vincent Blessed School of Manila</h1>
-                <p class="text-xs text-[#1B4D30] font-bold tracking-wider mt-0.5">STUDENTSHIELD CASE MANAGEMENT PORTAL</p>
-                <p class="text-xs text-[#43544A] font-mono mt-0.5">CONFIDENTIAL STUDENT WELLNESS &amp; COUNSELING DOSSIER</p>
+                <h1 class="text-base font-bold uppercase text-[#212825] tracking-wider" style="font-family: var(--ss-font-display, 'Nunito', sans-serif);">St. Vincent Blessed School of Manila</h1>
+                <p class="text-xs text-[#235D3A] font-bold tracking-wider mt-0.5">STUDENTSHIELD CASE MANAGEMENT PORTAL</p>
+                <p class="text-xs text-[#4D5D55] font-mono mt-0.5">CONFIDENTIAL STUDENT WELLNESS &amp; COUNSELING DOSSIER</p>
             </div>
         </div>
         <div class="text-right">
             <span class="text-xs font-bold text-[#A62620] border border-[#F1C4C1] bg-[#FDF1F0] px-2.5 py-0.5 rounded font-mono uppercase tracking-widest">CONFIDENTIAL</span>
-            <p class="text-xs text-[#43544A] font-mono mt-1">Printed: <span class="print-date"></span></p>
+            <p class="text-xs text-[#4D5D55] font-mono mt-1">Printed: <span class="print-date"></span></p>
         </div>
     </div>
 
@@ -300,15 +300,15 @@
             <!-- Student Profile Summary Banner -->
             <div class="school-case-banner text-white p-6 md:p-8 rounded-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                 <div class="flex gap-4 items-center min-w-0">
-                    <div class="case-banner-avatar h-16 w-16 bg-white/10 rounded-2xl flex items-center justify-center border border-[#E9C358]/45 text-2xl font-bold text-[#FBF1CF] shadow-inner shrink-0">
+                    <div class="case-banner-avatar h-16 w-16 bg-white/10 rounded-2xl flex items-center justify-center border border-[#EAC255]/45 text-2xl font-bold text-[#FBF1CF] shadow-inner shrink-0">
                         <span id="stInitials">ST</span>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-xs font-semibold uppercase tracking-widest text-[#E9C358] mb-1">Student Case Dossier</p>
-                        <h2 class="case-dossier-title text-2xl md:text-3xl text-[#FFFEFC] flex flex-wrap items-center gap-3">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-[#EAC255] mb-1">Student Case Dossier</p>
+                        <h2 class="case-dossier-title text-2xl md:text-3xl text-[#FFFFFF] flex flex-wrap items-center gap-3">
                             <span id="stName">Name</span>
                             <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">LOW RISK</span>
-                            <span id="stReportingLockedBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E9C358]/20 text-[#FBF1CF] border border-[#E9C358]/45">Reporting Locked</span>
+                            <span id="stReportingLockedBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EAC255]/20 text-[#FBF1CF] border border-[#EAC255]/45">Reporting Locked</span>
                         </h2>
                         <div class="flex flex-wrap gap-2.5 mt-3 text-xs font-medium text-[#ECF5EF]">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 tabular-nums">ID: <strong id="stId" class="text-white font-semibold"></strong></span>
@@ -321,11 +321,11 @@
                 <!-- Case Actions & Session Control Panel -->
                 <div class="no-print bg-white/[0.08] backdrop-blur-sm border border-white/15 p-3.5 rounded-xl flex flex-col gap-2 w-full lg:w-auto lg:min-w-[232px] shrink-0">
                     <!-- Student Pending Request Badge -->
-                    <div id="pendingRequestBadge" class="hidden bg-[#E9C358]/20 border border-[#E9C358]/50 text-[#FBF1CF] text-xs font-bold px-3 py-2 rounded-lg items-center gap-1.5">
+                    <div id="pendingRequestBadge" class="hidden bg-[#EAC255]/20 border border-[#EAC255]/50 text-[#FBF1CF] text-xs font-bold px-3 py-2 rounded-lg items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
                         <span>Student requested a session</span>
                     </div>
-                    <button type="button" id="btnStartVideoMeeting" onclick="startVideoMeeting()" class="w-full min-h-[38px] bg-[#E9C358] hover:bg-[#D8AF3F] text-[#123621] font-bold px-3.5 py-2 rounded-lg text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                    <button type="button" id="btnStartVideoMeeting" onclick="startVideoMeeting()" class="w-full min-h-[38px] bg-[#EAC255] hover:bg-[#D8AF3F] text-[#12331F] font-bold px-3.5 py-2 rounded-lg text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
@@ -340,8 +340,8 @@
                         </svg>
                         Close session access
                     </button>
-                    <a href="<?= base_url('admin/incidents') ?>" class="w-full min-h-[38px] bg-[#FFFEFC] hover:bg-[#F1F4EF] text-[#123621] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-center text-center">Review incident reports</a>
-                    <button type="button" id="btnUnlockReporting" onclick="unlockStudentReporting()" class="hidden w-full min-h-[38px] bg-[#ECF7F0] hover:bg-[#D6EFE0] text-[#123621] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors cursor-pointer">
+                    <a href="<?= base_url('admin/incidents') ?>" class="w-full min-h-[38px] bg-[#FFFFFF] hover:bg-[#F4F7F5] text-[#12331F] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-center text-center">Review incident reports</a>
+                    <button type="button" id="btnUnlockReporting" onclick="unlockStudentReporting()" class="hidden w-full min-h-[38px] bg-[#ECF7F0] hover:bg-[#D6EFE0] text-[#12331F] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors cursor-pointer">
                         Unlock incident reporting
                     </button>
                 </div>
@@ -352,26 +352,26 @@
 
             <!-- Parent Contacts mini-info block -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-[#FFFEFC] p-4 rounded-xl border border-[#DCE4DE] shadow-[0_1px_2px_rgba(18,54,33,0.04)] flex items-center gap-3.5">
-                    <div class="p-2.5 bg-[#F1F4EF] border border-[#DCE4DE] rounded-xl text-[#1B4D30]">
+                <div class="bg-[#FFFFFF] p-4 rounded-xl border border-[#CFD9D4] shadow-[0_1px_2px_rgba(18, 51, 31,0.04)] flex items-center gap-3.5">
+                    <div class="p-2.5 bg-[#F4F7F5] border border-[#CFD9D4] rounded-xl text-[#235D3A]">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-xs text-[#43544A] font-semibold">Parent/Guardian Email</p>
-                        <p id="stParentEmail" class="text-sm font-semibold text-[#17231C] truncate">Loading...</p>
+                        <p class="text-xs text-[#4D5D55] font-semibold">Parent/Guardian Email</p>
+                        <p id="stParentEmail" class="text-sm font-semibold text-[#212825] truncate">Loading...</p>
                     </div>
                 </div>
-                <div class="bg-[#FFFEFC] p-4 rounded-xl border border-[#DCE4DE] shadow-[0_1px_2px_rgba(18,54,33,0.04)] flex items-center gap-3.5">
-                    <div class="p-2.5 bg-[#F1F4EF] border border-[#DCE4DE] rounded-xl text-[#1B4D30]">
+                <div class="bg-[#FFFFFF] p-4 rounded-xl border border-[#CFD9D4] shadow-[0_1px_2px_rgba(18, 51, 31,0.04)] flex items-center gap-3.5">
+                    <div class="p-2.5 bg-[#F4F7F5] border border-[#CFD9D4] rounded-xl text-[#235D3A]">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-xs text-[#43544A] font-semibold">Parent/Guardian Phone</p>
-                        <p id="stParentPhone" class="text-sm font-semibold text-[#17231C] tabular-nums">Loading...</p>
+                        <p class="text-xs text-[#4D5D55] font-semibold">Parent/Guardian Phone</p>
+                        <p id="stParentPhone" class="text-sm font-semibold text-[#212825] tabular-nums">Loading...</p>
                     </div>
                 </div>
             </div>
@@ -379,30 +379,30 @@
             <!-- Stats Overview Row -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
                 <div class="dashboard-card p-5 relative overflow-hidden">
-                    <p class="text-xs text-[#43544A] font-semibold">Total Safe Space Vents</p>
-                    <p id="statTotalVents" class="text-3xl font-extrabold text-[#17231C] tabular-nums mt-1.5">0</p>
-                    <span class="absolute right-4 bottom-4 text-[#DCE4DE]">
+                    <p class="text-xs text-[#4D5D55] font-semibold">Total Safe Space Vents</p>
+                    <p id="statTotalVents" class="text-3xl font-extrabold text-[#212825] tabular-nums mt-1.5">0</p>
+                    <span class="absolute right-4 bottom-4 text-[#CFD9D4]">
                         <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
                     </span>
                 </div>
                 <div class="dashboard-card p-5 relative overflow-hidden">
-                    <p class="text-xs text-[#43544A] font-semibold">Bullying Reports</p>
-                    <p id="statBullyReports" class="text-3xl font-extrabold text-[#17231C] tabular-nums mt-1.5">0</p>
-                    <span class="absolute right-4 bottom-4 text-[#DCE4DE]">
+                    <p class="text-xs text-[#4D5D55] font-semibold">Bullying Reports</p>
+                    <p id="statBullyReports" class="text-3xl font-extrabold text-[#212825] tabular-nums mt-1.5">0</p>
+                    <span class="absolute right-4 bottom-4 text-[#CFD9D4]">
                         <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                     </span>
                 </div>
                 <div class="dashboard-card p-5 relative overflow-hidden">
-                    <p class="text-xs text-[#43544A] font-semibold">Alert Notifications Sent</p>
-                    <p id="statNotifications" class="text-3xl font-extrabold text-[#17231C] tabular-nums mt-1.5">0</p>
-                    <span class="absolute right-4 bottom-4 text-[#DCE4DE]">
+                    <p class="text-xs text-[#4D5D55] font-semibold">Alert Notifications Sent</p>
+                    <p id="statNotifications" class="text-3xl font-extrabold text-[#212825] tabular-nums mt-1.5">0</p>
+                    <span class="absolute right-4 bottom-4 text-[#CFD9D4]">
                         <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
                     </span>
                 </div>
                 <div class="dashboard-card p-5 relative overflow-hidden">
-                    <p class="text-xs text-[#43544A] font-semibold">Highest Risk Level</p>
+                    <p class="text-xs text-[#4D5D55] font-semibold">Highest Risk Level</p>
                     <p id="statHighestRisk" class="text-3xl font-extrabold text-[#1B6B3D] mt-1.5">LOW</p>
-                    <span id="statHighestRiskDate" class="text-xs text-[#5A6D62] block mt-1 tabular-nums">No recorded risk</span>
+                    <span id="statHighestRiskDate" class="text-xs text-[#61756B] block mt-1 tabular-nums">No recorded risk</span>
                 </div>
             </div>
 
@@ -410,34 +410,34 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 print-break">
                 <!-- Trend Chart -->
                 <div class="dashboard-card p-6 relative overflow-hidden">
-                    <h3 class="text-base font-bold text-[#17231C] mb-1 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <h3 class="text-base font-bold text-[#212825] mb-1 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
                         </svg>
                         Student Wellness Trend
                     </h3>
-                    <p class="text-xs text-[#5A6D62] font-medium mb-4">Stepped risk mapping over time</p>
+                    <p class="text-xs text-[#61756B] font-medium mb-4">Stepped risk mapping over time</p>
                     <div id="mainRiskChart" style="width: 100%; min-height: 280px; height: 280px;"></div>
                 </div>
 
                 <!-- Emotion Distribution -->
                 <div class="dashboard-card p-6 relative overflow-hidden">
-                    <h3 class="text-base font-bold text-[#17231C] mb-1 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <h3 class="text-base font-bold text-[#212825] mb-1 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         Emotion Analysis Distribution
                     </h3>
-                    <p class="text-xs text-[#5A6D62] font-medium mb-4">Breakdown of emotions flagged from student entries</p>
+                    <p class="text-xs text-[#61756B] font-medium mb-4">Breakdown of emotions flagged from student entries</p>
                     <div id="emotionsChart" style="width: 100%; min-height: 280px; height: 280px;"></div>
                 </div>
             </div>
 
             <!-- Bullying Incidents Table -->
             <div class="dashboard-card overflow-hidden print-break">
-                <div class="px-5 sm:px-6 py-4 border-b border-[#DCE4DE]">
-                    <h3 class="text-base font-bold text-[#17231C] flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div class="px-5 sm:px-6 py-4 border-b border-[#CFD9D4]">
+                    <h3 class="text-base font-bold text-[#212825] flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
                         Bullying &amp; Harassment Incident Record
@@ -463,9 +463,9 @@
 
             <!-- Combined Alerts & Notification Logs -->
             <div class="dashboard-card overflow-hidden">
-                <div class="px-5 sm:px-6 py-4 border-b border-[#DCE4DE]">
-                    <h3 class="text-base font-bold text-[#17231C] flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div class="px-5 sm:px-6 py-4 border-b border-[#CFD9D4]">
+                    <h3 class="text-base font-bold text-[#212825] flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                         </svg>
                         Crisis Notification Logs (SMS &amp; Email alerts)
@@ -491,13 +491,13 @@
 
             <!-- Case Timeline & Logs -->
             <div class="dashboard-card p-6 print-break">
-                <h3 class="text-base font-bold text-[#17231C] mb-6 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <h3 class="text-base font-bold text-[#212825] mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     Chronological Case Event Feed
                 </h3>
-                <div id="chronTimeline" class="space-y-6 relative border-l-2 border-[#DCE4DE] ml-4 pl-6">
+                <div id="chronTimeline" class="space-y-6 relative border-l-2 border-[#CFD9D4] ml-4 pl-6">
                     <!-- Timeline items go here -->
                 </div>
             </div>
@@ -506,8 +506,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 print-break">
                 <!-- Notes Feed -->
                 <div class="dashboard-card p-6 lg:col-span-2">
-                    <h3 class="text-base font-bold text-[#17231C] mb-4 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <h3 class="text-base font-bold text-[#212825] mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                         Clinical Counselor Notes
@@ -519,16 +519,16 @@
 
                 <!-- Add Note Form (hidden in print) -->
                 <div class="dashboard-card p-6 no-print self-start">
-                    <h3 class="text-base font-bold text-[#17231C] mb-4 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <h3 class="text-base font-bold text-[#212825] mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                         Counselor notes
                     </h3>
                     <form id="noteForm" onsubmit="submitNote(event)" class="space-y-4">
                         <div>
-                            <label for="noteType" class="block text-xs text-[#43544A] font-semibold mb-1">Note Type</label>
-                            <select id="noteType" class="w-full bg-[#FFFEFC] border border-[#C2D0C6] rounded-xl p-2.5 text-sm text-[#17231C] focus:ring-2 focus:ring-[#1B4D30]/20 focus:border-[#1B4D30] outline-none">
+                            <label for="noteType" class="block text-xs text-[#4D5D55] font-semibold mb-1">Note Type</label>
+                            <select id="noteType" class="w-full bg-[#FFFFFF] border border-[#AAB8B1] rounded-xl p-2.5 text-sm text-[#212825] focus:ring-2 focus:ring-[#235D3A]/20 focus:border-[#235D3A] outline-none">
                                 <option value="general">General note</option>
                                 <option value="observation">Observation</option>
                                 <option value="intervention">Action taken</option>
@@ -537,10 +537,10 @@
                             </select>
                         </div>
                         <div>
-                            <label for="noteContent" class="block text-xs text-[#43544A] font-semibold mb-1">Note Content</label>
-                            <textarea id="noteContent" rows="5" placeholder="Enter clinical assessment, guidance note, or meeting summary..." required class="w-full bg-[#FFFEFC] border border-[#C2D0C6] rounded-xl p-2.5 text-sm text-[#17231C] focus:ring-2 focus:ring-[#1B4D30]/20 focus:border-[#1B4D30] outline-none resize-none"></textarea>
+                            <label for="noteContent" class="block text-xs text-[#4D5D55] font-semibold mb-1">Note Content</label>
+                            <textarea id="noteContent" rows="5" placeholder="Enter clinical assessment, guidance note, or meeting summary..." required class="w-full bg-[#FFFFFF] border border-[#AAB8B1] rounded-xl p-2.5 text-sm text-[#212825] focus:ring-2 focus:ring-[#235D3A]/20 focus:border-[#235D3A] outline-none resize-none"></textarea>
                         </div>
-                        <button type="submit" class="w-full min-h-[42px] bg-[#1B4D30] hover:bg-[#123621] text-white font-semibold py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
+                        <button type="submit" class="w-full min-h-[42px] bg-[#235D3A] hover:bg-[#12331F] text-white font-semibold py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
                             Save note
                         </button>
                     </form>
@@ -549,9 +549,9 @@
 
             <!-- Case status changes history table -->
             <div class="dashboard-card overflow-hidden">
-                <div class="px-5 sm:px-6 py-4 border-b border-[#DCE4DE]">
-                    <h3 class="text-base font-bold text-[#17231C] flex items-center gap-2">
-                        <svg class="w-5 h-5 text-[#1B4D30]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div class="px-5 sm:px-6 py-4 border-b border-[#CFD9D4]">
+                    <h3 class="text-base font-bold text-[#212825] flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
                         </svg>
                         Previous case status history (read-only)
@@ -579,16 +579,16 @@
     </main>
 
     <!-- Print Only Confidential Footer -->
-    <div class="hidden print:block fixed bottom-0 left-0 right-0 text-center text-xs text-[#43544A] font-mono border-t border-[#C2D0C6] pt-2">
+    <div class="hidden print:block fixed bottom-0 left-0 right-0 text-center text-xs text-[#4D5D55] font-mono border-t border-[#AAB8B1] pt-2">
         StudentShield Wellness Report • Prepared on <span class="print-date"></span> • STRICTLY CONFIDENTIAL
     </div>
 
     <!-- Google Meet publication dialog -->
     <div id="googleMeetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-[#0E2418]/55 backdrop-blur-sm p-4">
-        <div class="bg-[#FFFEFC] rounded-2xl w-full max-w-xl border border-[#DCE4DE] shadow-2xl max-h-[90vh] overflow-y-auto overflow-hidden" role="dialog" aria-modal="true" aria-label="Publish Google Meet">
-            <div class="bg-[#123621] text-white px-5 py-4 border-b-2 border-[#C8961E] flex justify-between items-center">
-                <h3 class="text-lg font-semibold flex items-center gap-2" style="font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);">
-                    <svg class="w-5 h-5 text-[#E9C358]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="bg-[#FFFFFF] rounded-2xl w-full max-w-xl border border-[#CFD9D4] shadow-2xl max-h-[90vh] overflow-y-auto overflow-hidden" role="dialog" aria-modal="true" aria-label="Publish Google Meet">
+            <div class="bg-[#12331F] text-white px-5 py-4 border-b-2 border-[#D9AA2E] flex justify-between items-center">
+                <h3 class="text-lg font-semibold flex items-center gap-2" style="font-family: var(--ss-font-display, 'Nunito', sans-serif);">
+                    <svg class="w-5 h-5 text-[#EAC255]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                     Open a Google Meet session
@@ -598,18 +598,18 @@
                 </button>
             </div>
             <form id="googleMeetForm" class="p-6 space-y-4" onsubmit="publishGoogleMeet(event)">
-                <p class="text-sm text-[#43544A] leading-relaxed">Create a <a href="https://meet.google.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1B4D30] underline">new Google Meet</a> using your school Workspace account. Invite only the intended student, select Restricted access, disable requests to join from uninvited people, and enable Host must join. If these controls are unavailable, do not publish the meeting.</p>
-                <label class="block text-xs font-bold uppercase tracking-wider text-[#43544A]" for="googleMeetLink">Google Meet link</label>
-                <input id="googleMeetLink" name="meet_link" required pattern="https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}" placeholder="https://meet.google.com/abc-defg-hij" class="w-full rounded-xl border border-[#C2D0C6] bg-[#FFFEFC] px-3.5 py-2.5 text-sm text-[#17231C] focus:border-[#1B4D30] focus:ring-2 focus:ring-[#1B4D30]/15 outline-none">
-                <label class="flex items-start gap-2.5 text-sm text-[#17231C]">
-                    <input id="googleMeetConfirmed" name="host_confirmed" type="checkbox" value="1" required class="mt-1 accent-[#1B4D30]">
+                <p class="text-sm text-[#4D5D55] leading-relaxed">Create a <a href="https://meet.google.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#235D3A] underline">new Google Meet</a> using your school Workspace account. Invite only the intended student, select Restricted access, disable requests to join from uninvited people, and enable Host must join. If these controls are unavailable, do not publish the meeting.</p>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#4D5D55]" for="googleMeetLink">Google Meet link</label>
+                <input id="googleMeetLink" name="meet_link" required pattern="https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}" placeholder="https://meet.google.com/abc-defg-hij" class="w-full rounded-xl border border-[#AAB8B1] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#212825] focus:border-[#235D3A] focus:ring-2 focus:ring-[#235D3A]/15 outline-none">
+                <label class="flex items-start gap-2.5 text-sm text-[#212825]">
+                    <input id="googleMeetConfirmed" name="host_confirmed" type="checkbox" value="1" required class="mt-1 accent-[#235D3A]">
                     <span>I am the meeting host and have verified these settings in Google Meet. This is a new link for this student's session.</span>
                 </label>
-                <p class="text-xs text-[#5A6D62]">StudentShield access lasts two hours from publication. Closing access here does not end the Google call; use End meeting for all in Google Meet too.</p>
+                <p class="text-xs text-[#61756B]">StudentShield access lasts two hours from publication. Closing access here does not end the Google call; use End meeting for all in Google Meet too.</p>
                 <p id="googleMeetError" class="hidden text-sm font-medium text-[#A62620]" role="alert"></p>
-                <div class="flex justify-end gap-2.5 pt-2 border-t border-[#DCE4DE]">
-                    <button type="button" onclick="hideGoogleMeetDialog()" class="rounded-xl border border-[#C2D0C6] bg-[#FFFEFC] hover:bg-[#ECEFEA] px-4 py-2 text-sm font-semibold text-[#43544A] cursor-pointer">Cancel</button>
-                    <button id="publishGoogleMeetButton" type="submit" class="rounded-xl bg-[#1B4D30] hover:bg-[#123621] px-4 py-2 text-sm font-semibold text-white cursor-pointer">Publish for this student</button>
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-[#CFD9D4]">
+                    <button type="button" onclick="hideGoogleMeetDialog()" class="rounded-xl border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#ECEFEA] px-4 py-2 text-sm font-semibold text-[#4D5D55] cursor-pointer">Cancel</button>
+                    <button id="publishGoogleMeetButton" type="submit" class="rounded-xl bg-[#235D3A] hover:bg-[#12331F] px-4 py-2 text-sm font-semibold text-white cursor-pointer">Publish for this student</button>
                 </div>
             </form>
         </div>
@@ -839,7 +839,7 @@
 
             const chartEl = document.getElementById('mainRiskChart');
             if (!timelineData || timelineData.length === 0) {
-                chartEl.innerHTML = '<div style="height:280px;" class="w-full flex items-center justify-center text-[#5A6D62] text-sm font-medium">No Safe Space entries yet.</div>';
+                chartEl.innerHTML = '<div style="height:280px;" class="w-full flex items-center justify-center text-[#61756B] text-sm font-medium">No Safe Space entries yet.</div>';
                 return;
             }
 
@@ -850,19 +850,19 @@
                 chart: {
                     type: 'area',
                     height: 280,
-                    fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                    fontFamily: "'Inter', 'Inter', system-ui, sans-serif",
                     toolbar: { show: false },
                     zoom: { enabled: false }
                 },
-                colors: ['#1B4D30'],
+                colors: ['#235D3A'],
                 fill: {
                     type: 'gradient',
                     gradient: { shadeIntensity: 1, gradientToColors: ['#2F855A'], opacityFrom: 0.28, opacityTo: 0.03, stops: [0, 100] }
                 },
                 markers: {
                     size: 6,
-                    colors: ['#FFFEFC'],
-                    strokeColors: '#1B4D30',
+                    colors: ['#FFFFFF'],
+                    strokeColors: '#235D3A',
                     strokeWidth: 3,
                     hover: { size: 8 }
                 },
@@ -871,7 +871,7 @@
                 xaxis: {
                     type: 'datetime',
                     labels: {
-                        style: { colors: '#5A6D62', fontSize: '11px', fontWeight: 500 },
+                        style: { colors: '#61756B', fontSize: '11px', fontWeight: 500 },
                         formatter: function(value, timestamp) {
                             const ts = typeof timestamp === 'number' ? timestamp : value;
                             return formatPHDate(ts, { month: 'short', day: 'numeric' }, 'en-US');
@@ -883,7 +883,7 @@
                     max: 110,
                     tickAmount: 4,
                     labels: {
-                        style: { colors: '#43544A', fontSize: '11px', fontWeight: 600 },
+                        style: { colors: '#4D5D55', fontSize: '11px', fontWeight: 600 },
                         formatter: function(val) {
                             if (Math.abs(val - 100) < 5) return 'CRITICAL';
                             if (Math.abs(val - 75) < 5) return 'HIGH';
@@ -924,7 +924,7 @@
             const seriesData = Object.values(emotionCounts);
 
             if (categories.length === 0) {
-                chartEl.innerHTML = '<div style="height:280px;" class="w-full flex items-center justify-center text-[#5A6D62] text-sm font-medium">No emotion analysis metrics recorded.</div>';
+                chartEl.innerHTML = '<div style="height:280px;" class="w-full flex items-center justify-center text-[#61756B] text-sm font-medium">No emotion analysis metrics recorded.</div>';
                 return;
             }
 
@@ -935,10 +935,10 @@
                 chart: {
                     type: 'bar',
                     height: 280,
-                    fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+                    fontFamily: "'Inter', 'Inter', system-ui, sans-serif",
                     toolbar: { show: false }
                 },
-                colors: ['#C8961E'],
+                colors: ['#D9AA2E'],
                 plotOptions: {
                     bar: {
                         borderRadius: 6,
@@ -949,7 +949,7 @@
                 dataLabels: { enabled: false },
                 xaxis: {
                     categories: categories,
-                    labels: { style: { colors: '#5A6D62', fontSize: '11px' } }
+                    labels: { style: { colors: '#61756B', fontSize: '11px' } }
                 },
                 yaxis: {
                     labels: { style: { colors: '#314238', fontWeight: 600, fontSize: '12px' } }
@@ -967,13 +967,13 @@
             tbody.replaceChildren();
 
             if (!reports || reports.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-left sm:text-center text-[#5A6D62] text-xs font-medium">No incident involvement recorded.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-left sm:text-center text-[#61756B] text-xs font-medium">No incident involvement recorded.</td></tr>';
                 return;
             }
 
             reports.forEach(r => {
                 let role = 'Involved';
-                let roleBadge = 'bg-[#F1F4EF] text-[#314238] border border-[#DCE4DE]';
+                let roleBadge = 'bg-[#F4F7F5] text-[#314238] border border-[#CFD9D4]';
                 if (r.reporter_student_id == studentId) {
                     role = 'Reporter';
                     roleBadge = 'bg-[#EFF5FC] text-[#1F4B91] border border-[#C3D7F2]';
@@ -988,7 +988,7 @@
                 const dateStr = formatPHDate(r.created_at, {month: 'short', day: 'numeric', year: 'numeric'}, 'en-US');
                 
                 let statusBadge = '';
-                let reviewerInfo = r.reviewed_by_name ? `<span class="text-xs text-[#5A6D62] font-normal leading-tight mt-0.5">by ${escapeHtml(r.reviewed_by_name)}</span>` : '';
+                let reviewerInfo = r.reviewed_by_name ? `<span class="text-xs text-[#61756B] font-normal leading-tight mt-0.5">by ${escapeHtml(r.reviewed_by_name)}</span>` : '';
 
                 if (r.status === 'resolved' || r.status === 'Resolved') {
                     statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-[#ECF7F0] text-[#165932] font-semibold border border-[#BFE2CC] flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Closed / Resolved</div>${reviewerInfo}</span>`;
@@ -1003,11 +1003,11 @@
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-[#F7FAF8] transition-colors">
-                        <td class="py-3.5 px-3.5 font-semibold text-[#17231C] whitespace-nowrap">#${escapeHtml(r.id)}</td>
+                        <td class="py-3.5 px-3.5 font-semibold text-[#212825] whitespace-nowrap">#${escapeHtml(r.id)}</td>
                         <td class="py-3.5 px-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${roleBadge}">${escapeHtml(role)}</span></td>
                         <td class="py-3.5 px-3.5 max-w-[220px] sm:max-w-xs truncate text-[#314238]">${escapeHtml(r.incident_details || '')}</td>
                         <td class="py-3.5 px-3.5 text-xs whitespace-nowrap">${statusBadge}</td>
-                        <td class="py-3.5 px-3.5 text-[#5A6D62] text-xs font-medium whitespace-nowrap">${escapeHtml(dateStr)}</td>
+                        <td class="py-3.5 px-3.5 text-[#61756B] text-xs font-medium whitespace-nowrap">${escapeHtml(dateStr)}</td>
                     </tr>
                 `;
             });
@@ -1025,7 +1025,7 @@
             allNotifs.sort((a, b) => parsePHDate(b.timestamp) - parsePHDate(a.timestamp));
 
             if (allNotifs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-left sm:text-center text-[#5A6D62] text-xs font-medium">No alerts generated or sent.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-left sm:text-center text-[#61756B] text-xs font-medium">No alerts generated or sent.</td></tr>';
                 return;
             }
 
@@ -1034,11 +1034,11 @@
                 const statusColor = n.sent_status === 'sent' || n.sent_status === 'delivered' || n.sent_status === 'success' ? 'text-[#1B6B3D]' : 'text-[#9A4D09]';
                 tbody.innerHTML += `
                     <tr class="hover:bg-[#F7FAF8] transition-colors">
-                        <td class="py-3.5 px-3.5 font-semibold text-[#17231C] whitespace-nowrap">${escapeHtml(n.alert_type || 'Critical Warning')}</td>
+                        <td class="py-3.5 px-3.5 font-semibold text-[#212825] whitespace-nowrap">${escapeHtml(n.alert_type || 'Critical Warning')}</td>
                         <td class="py-3.5 px-3.5 font-medium text-[#314238] whitespace-nowrap">${escapeHtml(n.type)}</td>
-                        <td class="py-3.5 px-3.5 text-[#43544A] font-mono text-xs">${escapeHtml(n.recipient || 'N/A')}</td>
+                        <td class="py-3.5 px-3.5 text-[#4D5D55] font-mono text-xs">${escapeHtml(n.recipient || 'N/A')}</td>
                         <td class="py-3.5 px-3.5 whitespace-nowrap"><span class="flex items-center gap-1.5 ${statusColor} font-bold text-xs uppercase">• ${escapeHtml(n.sent_status || 'pending')}</span></td>
-                        <td class="py-3.5 px-3.5 text-[#5A6D62] text-xs font-medium whitespace-nowrap">${escapeHtml(dateStr)}</td>
+                        <td class="py-3.5 px-3.5 text-[#61756B] text-xs font-medium whitespace-nowrap">${escapeHtml(dateStr)}</td>
                     </tr>
                 `;
             });
@@ -1050,14 +1050,14 @@
             feed.replaceChildren();
 
             if (!timeline || timeline.length === 0) {
-                feed.innerHTML = '<div class="text-center py-6 text-[#5A6D62] text-sm">No documented events.</div>';
+                feed.innerHTML = '<div class="text-center py-6 text-[#61756B] text-sm">No documented events.</div>';
                 return;
             }
 
             timeline.slice(0, 25).forEach(item => {
                 const dateStr = item.date ? formatPHDate(item.date, {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'}, 'en-US') : 'N/A';
                 
-                let iconBg = 'bg-[#DCE4DE] text-[#17231C]';
+                let iconBg = 'bg-[#CFD9D4] text-[#212825]';
                 let iconSvg = '';
 
                 if (item.type === 'vent') {
@@ -1071,7 +1071,7 @@
                     iconBg = 'bg-[#2558A8] text-white';
                     iconSvg = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>`;
                 } else if (item.type === 'note') {
-                    iconBg = 'bg-[#1B4D30] text-white';
+                    iconBg = 'bg-[#235D3A] text-white';
                     iconSvg = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`;
                 } else if (item.type === 'status_change') {
                     iconBg = 'bg-[#9B7112] text-white';
@@ -1080,16 +1080,16 @@
 
                 feed.innerHTML += `
                     <div class="relative pl-2 pb-2">
-                        <span class="absolute -left-[35px] top-1.5 w-8 h-8 rounded-full ${iconBg} flex items-center justify-center ring-4 ring-[#FFFEFC]">
+                        <span class="absolute -left-[35px] top-1.5 w-8 h-8 rounded-full ${iconBg} flex items-center justify-center ring-4 ring-[#FFFFFF]">
                             ${iconSvg}
                         </span>
                         <div>
                             <div class="flex flex-wrap justify-between items-baseline gap-2">
-                                <h4 class="font-bold text-sm text-[#17231C]">${escapeHtml(item.title || '')}</h4>
-                                <span class="text-xs text-[#5A6D62] font-medium tabular-nums">${escapeHtml(dateStr)}</span>
+                                <h4 class="font-bold text-sm text-[#212825]">${escapeHtml(item.title || '')}</h4>
+                                <span class="text-xs text-[#61756B] font-medium tabular-nums">${escapeHtml(dateStr)}</span>
                             </div>
-                            <p class="text-xs text-[#43544A] mt-1 leading-relaxed">${escapeHtml(item.description || '')}</p>
-                            ${item.counselor ? `<span class="text-xs font-semibold text-[#1B4D30] block mt-1">Logged by: ${escapeHtml(item.counselor)}</span>` : ''}
+                            <p class="text-xs text-[#4D5D55] mt-1 leading-relaxed">${escapeHtml(item.description || '')}</p>
+                            ${item.counselor ? `<span class="text-xs font-semibold text-[#235D3A] block mt-1">Logged by: ${escapeHtml(item.counselor)}</span>` : ''}
                         </div>
                     </div>
                 `;
@@ -1102,7 +1102,7 @@
             container.replaceChildren();
 
             if (!notes || notes.length === 0) {
-                container.innerHTML = '<div class="text-center py-8 text-[#5A6D62] text-xs font-medium">No counselor documentation logged.</div>';
+                container.innerHTML = '<div class="text-center py-8 text-[#61756B] text-xs font-medium">No counselor documentation logged.</div>';
                 return;
             }
 
@@ -1117,13 +1117,13 @@
                 };
                 
                 container.innerHTML += `
-                    <div class="p-4 rounded-xl border border-[#DCE4DE] bg-[#F6F5F0]/70 hover:bg-[#F1F4EF] transition relative group">
+                    <div class="p-4 rounded-xl border border-[#CFD9D4] bg-[#F4F7F5]/70 hover:bg-[#F4F7F5] transition relative group">
                         <div class="flex justify-between items-start gap-2">
                             <div>
                                 <span class="text-xs font-semibold text-[#165932] bg-[#ECF7F0] px-2.5 py-0.5 rounded-full border border-[#BFE2CC]">
                                     ${escapeHtml(typeLabels[n.note_type] || 'Note')}
                                 </span>
-                                <h4 class="font-medium text-xs text-[#5A6D62] mt-1.5 tabular-nums">
+                                <h4 class="font-medium text-xs text-[#61756B] mt-1.5 tabular-nums">
                                     Logged by ${escapeHtml(n.counselor_name || 'System Counselor')} on ${escapeHtml(dateStr)}
                                 </h4>
                             </div>
@@ -1131,7 +1131,7 @@
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                             </button>
                         </div>
-                        <p class="text-sm text-[#17231C] mt-3 whitespace-pre-line leading-relaxed">${escapeHtml(n.content || '')}</p>
+                        <p class="text-sm text-[#212825] mt-3 whitespace-pre-line leading-relaxed">${escapeHtml(n.content || '')}</p>
                     </div>
                 `;
             });
@@ -1143,7 +1143,7 @@
             tbody.replaceChildren();
 
             if (!history || history.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="py-6 px-4 text-center text-[#5A6D62] text-xs font-medium">No status change events logged.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="4" class="py-6 px-4 text-center text-[#61756B] text-xs font-medium">No status change events logged.</td></tr>';
                 return;
             }
 
@@ -1162,19 +1162,19 @@
                 'intervention_ongoing': 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]',
                 'parent_consultation_required': 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]',
                 'escalated': 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]',
-                'under_investigation': 'bg-[#F1F4EF] text-[#314238] border-[#C2D0C6]',
+                'under_investigation': 'bg-[#F4F7F5] text-[#314238] border-[#AAB8B1]',
                 'resolved': 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]',
-                'closed': 'bg-[#F1F4EF] text-[#43544A] border-[#C2D0C6]'
+                'closed': 'bg-[#F4F7F5] text-[#4D5D55] border-[#AAB8B1]'
             };
 
             history.forEach(h => {
                 const dateStr = h.created_at ? formatPHDate(h.created_at, {month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'}, 'en-US') : 'N/A';
                 tbody.innerHTML += `
                     <tr class="hover:bg-[#F7FAF8] transition-colors">
-                        <td class="py-3.5 px-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusBadges[h.status] || 'bg-[#F1F4EF] text-[#43544A] border-[#C2D0C6]'}">${escapeHtml(cleanStatus[h.status] || h.status || 'Unknown')}</span></td>
+                        <td class="py-3.5 px-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${statusBadges[h.status] || 'bg-[#F4F7F5] text-[#4D5D55] border-[#AAB8B1]'}">${escapeHtml(cleanStatus[h.status] || h.status || 'Unknown')}</span></td>
                         <td class="py-3.5 px-3.5 text-xs text-[#314238] max-w-sm whitespace-pre-line">${escapeHtml(h.remarks || 'No remarks provided')}</td>
-                        <td class="py-3.5 px-3.5 font-semibold text-xs text-[#17231C]">${escapeHtml(h.changed_by_name || 'System')}</td>
-                        <td class="py-3.5 px-3.5 text-[#5A6D62] text-xs font-medium">${escapeHtml(dateStr)}</td>
+                        <td class="py-3.5 px-3.5 font-semibold text-xs text-[#212825]">${escapeHtml(h.changed_by_name || 'System')}</td>
+                        <td class="py-3.5 px-3.5 text-[#61756B] text-xs font-medium">${escapeHtml(dateStr)}</td>
                     </tr>
                 `;
             });

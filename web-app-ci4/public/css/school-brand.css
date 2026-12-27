@@ -66,26 +66,26 @@ body.student-home .student-home-footer { margin-top: clamp(16px, 3vh, 32px); }
 
 /* Unified Botanical Sanctuary surface accents (tonal hierarchy preserved across white/* classes) */
 .school-student-page.bg-theme-glow {
-    background-color: var(--ss-forest, #1B4D30);
+    background-color: var(--ss-forest, #235D3A);
     background-image: none;
 }
 .school-student-page > .pointer-events-none { display: none; }
 
 .school-staff-page .glass-header {
-    background: var(--school-header-background, var(--ss-forest, #1B4D30));
-    border-color: var(--ss-gold, #C8961E);
+    background: var(--school-header-background, var(--ss-forest, #235D3A));
+    border-color: var(--ss-gold, #D9AA2E);
 }
-.school-staff-page .thead-green { background: var(--ss-forest, #1B4D30); }
-.school-staff-page .thead-green th { color: #FFFEFC; }
-.school-staff-page .section-header { color: var(--ss-forest, #1B4D30); border-left-color: var(--ss-forest, #1B4D30); }
-.school-staff-page .stat-card.green-accent { border-left-color: var(--ss-forest, #1B4D30); }
-.school-staff-page .footer-bar { background: var(--ss-forest, #1B4D30); color: #FFFEFC; }
+.school-staff-page .thead-green { background: var(--ss-forest, #235D3A); }
+.school-staff-page .thead-green th { color: #FFFFFF; }
+.school-staff-page .section-header { color: var(--ss-forest, #235D3A); border-left-color: var(--ss-forest, #235D3A); }
+.school-staff-page .stat-card.green-accent { border-left-color: var(--ss-forest, #235D3A); }
+.school-staff-page .footer-bar { background: var(--ss-forest, #235D3A); color: #FFFFFF; }
 .school-staff-page .glass-header [class~="bg-white/10"],
 .school-staff-page .glass-header a:hover,
-.school-staff-page .glass-header button:hover { background-color: var(--ss-forest-deep, #123621); }
-.school-staff-page #navMenuDropdown { background-color: var(--ss-forest-deep, #123621); }
+.school-staff-page .glass-header button:hover { background-color: var(--ss-forest-deep, #12331F); }
+.school-staff-page #navMenuDropdown { background-color: var(--ss-forest-deep, #12331F); }
 .school-case-banner,
-.school-profile-banner { background: var(--ss-forest, #1B4D30); }
+.school-profile-banner { background: var(--ss-forest, #235D3A); }
 
 /* Mobile typography & touch readability floor */
 @media (max-width: 768px) {
@@ -116,24 +116,28 @@ body.student-home .student-home-footer { margin-top: clamp(16px, 3vh, 32px); }
     }
 }
 
-/* Editorial Clinical Craft typography: Fraunces display headings + Plus Jakarta Sans UI/body */
-body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) {
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+/* SVBSM StudentShield typography: Nunito headings & student/auth UI, Inter staff tables & controls */
+body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page) {
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
+    font-variant-numeric: tabular-nums;
+}
+
+body.school-staff-page {
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-variant-numeric: tabular-nums;
 }
 
 body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) :is(h1, h2, .font-display) {
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-    font-variation-settings: "SOFT" 50;
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
 }
 
-body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) :is(button, input, select, textarea, table, .font-sans) {
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+body.school-staff-page :is(button, input, select, textarea, table, .font-sans) {
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
 }
 
 /* Unified antique-gold focus ring */
 body:is(.school-student-page, .student-login, .student-registration, .admin-otp-page, .school-staff-page) :is(a, button, summary, input, select, textarea):focus-visible {
-    outline: 2px solid var(--ss-gold-bright, #E9C358);
+    outline: 2px solid var(--ss-gold-bright, #EAC255);
     outline-offset: 2px;
-    box-shadow: var(--ss-focus-ring, 0 0 0 3px rgba(200, 150, 30, 0.35));
+    box-shadow: var(--ss-focus-ring, 0 0 0 3px rgba(217, 170, 46, 0.35));
 }

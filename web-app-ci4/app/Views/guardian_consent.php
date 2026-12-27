@@ -10,27 +10,27 @@
     <link rel="shortcut icon" type="image/png" href="<?= base_url('images/logo.png?v=6') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ss-font-display: 'Fraunces', Georgia, serif;
-            --ss-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            --ss-canvas: #F6F5F0;
-            --ss-surface: #FFFEFC;
-            --ss-forest: #1B4D30;
-            --ss-forest-deep: #123621;
-            --ss-forest-night: #0A2214;
-            --ss-gold: #C8961E;
-            --ss-gold-bright: #E9C358;
-            --ss-border: #DCE4DE;
-            --ss-ink: #17231C;
-            --ss-ink-secondary: #43544A;
-            --ss-ink-muted: #5A6D62;
+            --ss-font-display: 'Nunito', sans-serif;
+            --ss-font-sans: 'Inter', sans-serif;
+            --ss-canvas: #F4F7F5;
+            --ss-surface: #FFFFFF;
+            --ss-forest: #235D3A;
+            --ss-forest-deep: #12331F;
+            --ss-forest-night: #0A1C11;
+            --ss-gold: #D9AA2E;
+            --ss-gold-bright: #EAC255;
+            --ss-border: #CFD9D4;
+            --ss-ink: #212825;
+            --ss-ink-secondary: #4D5D55;
+            --ss-ink-muted: #61756B;
             --ss-radius-sm: 10px;
             --ss-radius-md: 16px;
             --ss-radius-lg: 22px;
             --ss-shadow-lg: 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56);
-            --ss-focus-ring: 0 0 0 3px rgba(200, 150, 30, 0.35);
+            --ss-focus-ring: 0 0 0 3px rgba(217, 170, 46, 0.35);
         }
 
         * { box-sizing: border-box; }
@@ -70,7 +70,7 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse at 50% 10%, rgba(200, 150, 30, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 10%, rgba(217, 170, 46, 0.14) 0%, transparent 55%),
                 linear-gradient(180deg, rgba(10, 34, 20, 0.20) 0%, rgba(10, 34, 20, 0.48) 60%, rgba(10, 34, 20, 0.66) 100%);
         }
 
@@ -142,7 +142,6 @@
         }
         .brand {
             font-family: var(--ss-font-display);
-            font-variation-settings: "SOFT" 50;
             font-size: 1.18rem;
             font-weight: 700;
             letter-spacing: -0.02em;
@@ -153,7 +152,6 @@
         h1 {
             margin: 0 0 0.75rem;
             font-family: var(--ss-font-display);
-            font-variation-settings: "SOFT" 50;
             font-size: clamp(1.55rem, 3.2vw, 1.95rem);
             font-weight: 700;
             line-height: 1.18;

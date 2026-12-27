@@ -15,24 +15,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Nunito', 'system-ui', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif'],
-                        display: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'Nunito', 'system-ui', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif'],
+                        display: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
-                            100: '#F1F4EF',
-                            200: '#DCE4DE',
-                            300: '#C2D0C6',
+                            50: '#F4F7F5',
+                            100: '#F4F7F5',
+                            200: '#CFD9D4',
+                            300: '#AAB8B1',
                             400: '#8DA094',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314238',
                             800: '#223128',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF3EF',
@@ -44,7 +44,7 @@
                             700: '#8B2D1F',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E5BC54', bright: '#FDF6E2', dark: '#9A7214' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#B5881D' },
                         calm: {
                             50: '#F2F7F3',
                             100: '#E2EFE6',
@@ -53,7 +53,7 @@
                             400: '#6BA27F',
                             500: '#3D7D56',
                             600: '#27633F',
-                            700: '#1B4D30',
+                            700: '#235D3A',
                             800: '#143B24',
                             900: '#0E2919',
                         }

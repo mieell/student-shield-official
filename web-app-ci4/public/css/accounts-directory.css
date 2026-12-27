@@ -1,13 +1,13 @@
 /* Manage Accounts: unclipped filter popover, aligned search controls, widened 370px sticky inspector. */
 body.staff-layout #staffMain.accounts-workspace {
-    --directory-accent: var(--ss-forest, #1B4D30);
-    --directory-surface: var(--ss-surface, #FFFEFC);
-    --directory-soft: var(--ss-surface-soft, #F1F4EF);
-    --directory-border: var(--ss-border, #DCE4DE);
-    --directory-border-strong: var(--ss-border-strong, #C2D0C6);
-    --directory-ink: var(--ss-ink, #17231C);
-    --directory-ink-secondary: var(--ss-ink-secondary, #43544A);
-    --directory-ink-muted: var(--ss-ink-muted, #5A6D62);
+    --directory-accent: var(--ss-forest, #235D3A);
+    --directory-surface: var(--ss-surface, #FFFFFF);
+    --directory-soft: var(--ss-surface-soft, #F4F7F5);
+    --directory-border: var(--ss-border, #CFD9D4);
+    --directory-border-strong: var(--ss-border-strong, #AAB8B1);
+    --directory-ink: var(--ss-ink, #212825);
+    --directory-ink-secondary: var(--ss-ink-secondary, #4D5D55);
+    --directory-ink-muted: var(--ss-ink-muted, #61756B);
 }
 
 body.staff-layout #staffMain.accounts-workspace > header {
@@ -57,7 +57,7 @@ body.staff-layout #staffMain.accounts-workspace .accounts-directory-heading {
 }
 body.staff-layout #staffMain.accounts-workspace .accounts-directory-heading h2 {
     margin: 0;
-    font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-family: var(--ss-font-sans, 'Inter', sans-serif);
     font-size: 18px;
     font-weight: 700;
     color: var(--directory-ink);
@@ -122,7 +122,7 @@ body.staff-layout #staffMain.accounts-workspace .account-role-tabs button[aria-p
     left: 10px;
     right: 10px;
     height: 3px;
-    background: var(--ss-gold, #C8961E);
+    background: var(--ss-gold, #D9AA2E);
     border-radius: 3px 3px 0 0;
 }
 
@@ -284,7 +284,7 @@ body.staff-layout #staffMain.accounts-workspace .directory-avatar {
     box-shadow: 0 1px 4px rgba(23, 35, 28, 0.1);
 }
 body.staff-layout #staffMain.accounts-workspace .account-row[data-role="2"] .directory-avatar {
-    background: var(--ss-gold-tint, #FDF6E2);
+    background: var(--ss-gold-tint, #FFF4C7);
     color: #7A5406;
 }
 body.staff-layout #staffMain.accounts-workspace .account-row[data-role="1"] .directory-avatar {
@@ -384,7 +384,7 @@ body.staff-layout #staffMain.accounts-workspace .inspector-heading {
 }
 body.staff-layout #staffMain.accounts-workspace .inspector-heading h2 {
     margin: 0;
-    font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
+    font-family: var(--ss-font-display, 'Nunito', sans-serif);
     font-size: 20px;
     font-weight: 700;
     color: var(--directory-ink);
@@ -496,7 +496,7 @@ body.staff-layout #staffMain.accounts-workspace [data-contact-status] {
     padding: 2px 7px;
     border-radius: 999px;
     color: #7A5406;
-    background: var(--ss-gold-tint, #FDF6E2);
+    background: var(--ss-gold-tint, #FFF4C7);
     border: 1px solid #E8D5A3;
     font-size: 11px;
     font-weight: 700;

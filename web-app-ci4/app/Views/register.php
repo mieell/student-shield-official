@@ -21,23 +21,23 @@ $selectedSection = (string) set_value('section');
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
-                        heading: ['Fraunces', 'Georgia', 'serif']
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Nunito', 'Georgia', 'serif']
                     },
                     colors: {
-                        white: '#FFFEFC',
-                        black: '#17231C',
+                        white: '#FFFFFF',
+                        black: '#212825',
                         gray: {
-                            50: '#F6F5F0',
+                            50: '#F4F7F5',
                             100: '#ECECE5',
-                            200: '#DCE4DE',
+                            200: '#CFD9D4',
                             300: '#B8C6BD',
                             400: '#889B90',
-                            500: '#5A6D62',
-                            600: '#43544A',
+                            500: '#61756B',
+                            600: '#4D5D55',
                             700: '#314037',
                             800: '#212D26',
-                            900: '#17231C',
+                            900: '#212825',
                         },
                         red: {
                             50: '#FDF6F5',
@@ -48,7 +48,7 @@ $selectedSection = (string) set_value('section');
                             700: '#912C2C',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#C8961E', light: '#E9C358', bright: '#F6DF93', dark: '#A37714' },
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#A37714' },
                     }
                 }
             }
@@ -59,35 +59,34 @@ $selectedSection = (string) set_value('section');
           crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         body {
-            font-family: var(--ss-font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
-            background-color: var(--ss-forest-deep, #123621);
+            font-family: var(--ss-font-sans, 'Inter', sans-serif);
+            background-color: var(--ss-forest-deep, #12331F);
             overflow-x: hidden;
         }
         h1, h2, .font-heading {
-            font-family: var(--ss-font-display, 'Fraunces', Georgia, serif);
-            font-variation-settings: "SOFT" 50;
+            font-family: var(--ss-font-display, 'Nunito', sans-serif);
         }
 
         .bg-student {
-            background: var(--school-header-background, linear-gradient(160deg, #1B4D30 0%, #123621 55%, #0A2214 100%));
+            background: var(--school-header-background, linear-gradient(160deg, #235D3A 0%, #12331F 55%, #0A1C11 100%));
         }
 
         .student-card {
-            background: #0E4728;
+            background: #0B5F30;
             border: 1px solid rgba(217, 228, 200, 0.72);
             box-shadow: var(--ss-shadow-lg, 0 10px 24px -8px rgba(6, 26, 15, 0.34), 0 32px 72px -24px rgba(6, 26, 15, 0.56));
         }
 
         .input-dark {
-            background: #08341C;
+            background: #064923;
             border: 1.5px solid rgba(217, 228, 200, 0.46);
-            color: #FFFEFC;
+            color: #FFFFFF;
             transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
         }
         .input-dark:focus {
             background: #072F19;
             box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.30);
-            border-color: #E9C358;
+            border-color: #EAC255;
         }
         .input-dark::placeholder { color: #D8ECE0; opacity: 1; }
 
@@ -97,8 +96,8 @@ $selectedSection = (string) set_value('section');
         }
 
         .submit-btn {
-            background: #E9C358;
-            color: #10331E;
+            background: #EAC255;
+            color: #164C2C;
             border: 1px solid #F2D479;
             transition: background-color 0.16s ease, border-color 0.16s ease;
         }
@@ -316,7 +315,7 @@ $selectedSection = (string) set_value('section');
                         <div class="relative flex items-center justify-center shrink-0">
                             <input type="checkbox" name="terms" id="terms" value="1" required class="peer sr-only" <?= set_checkbox('terms', '1') ?>>
                             <div class="consent-checkbox-box"></div>
-                            <i class="fas fa-check absolute text-[11px] text-[#10331E] opacity-0 peer-checked:opacity-100 transition-opacity duration-200 pointer-events-none" aria-hidden="true"></i>
+                            <i class="fas fa-check absolute text-[11px] text-[#164C2C] opacity-0 peer-checked:opacity-100 transition-opacity duration-200 pointer-events-none" aria-hidden="true"></i>
                         </div>
                         <span class="text-sm sm:text-[14.5px] text-[#EEF5F0] leading-snug">
                             I agree to the <button type="button" onclick="openTermsModal('terms')" class="font-bold underline underline-offset-4 transition-colors py-1 bg-transparent border-0 cursor-pointer">Terms and Conditions</button> &amp; <button type="button" onclick="openTermsModal('privacy')" class="font-bold underline underline-offset-4 transition-colors py-1 bg-transparent border-0 cursor-pointer">Data Privacy Policy</button>.
@@ -326,9 +325,9 @@ $selectedSection = (string) set_value('section');
 
                 <p id="registrationFeedback" role="alert" class="registration-feedback" hidden></p>
                 <button type="submit" id="submitBtn" class="submit-btn w-full font-extrabold py-3.5 px-6 rounded-[10px] focus:outline-none focus:ring-4 focus:ring-gold-light/35 flex items-center justify-center gap-2.5 h-[52px] group/btn cursor-pointer">
-                    <span id="btnText" class="text-[16px] font-extrabold tracking-[0.01em] text-[#10331E]">Submit Registration</span>
-                    <i id="btnIcon" class="fas fa-paper-plane text-[#10331E] text-sm transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true"></i>
-                    <svg id="btnSpinner" class="animate-spin h-5 w-5 text-[#10331E] hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    <span id="btnText" class="text-[16px] font-extrabold tracking-[0.01em] text-[#164C2C]">Submit Registration</span>
+                    <i id="btnIcon" class="fas fa-paper-plane text-[#164C2C] text-sm transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true"></i>
+                    <svg id="btnSpinner" class="animate-spin h-5 w-5 text-[#164C2C] hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                 </button>
             </form>
 
@@ -342,14 +341,14 @@ $selectedSection = (string) set_value('section');
         </div>
     </div>
 
-    <!-- Terms and Conditions Modal (Harmonized Botanical #0E4728 + Antique Gold #E9C358) -->
+    <!-- Terms and Conditions Modal (Harmonized Botanical #0B5F30 + Antique Gold #EAC255) -->
     <div id="termsModal" role="dialog" aria-modal="true" aria-label="Terms and data privacy" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="absolute inset-0 bg-[#06180E]/75 backdrop-blur-sm transition-opacity opacity-0" id="termsBackdrop" onclick="closeTermsModal()"></div>
 
         <div class="reg-modal-box w-full max-w-2xl max-h-[90vh] flex flex-col relative z-10 transform scale-95 opacity-0 transition-all duration-200 overflow-hidden" id="termsContentBox">
             <div class="reg-modal-header p-4 sm:p-6 flex items-center justify-between sticky top-0 z-20 shrink-0">
                 <h2 class="text-lg sm:text-2xl font-heading font-bold flex items-center gap-2.5">
-                    <svg class="w-5 h-5 text-[#E9C358] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="w-5 h-5 text-[#EAC255] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     </svg>
                     <span>Terms &amp; Data Privacy</span>
@@ -382,14 +381,14 @@ $selectedSection = (string) set_value('section');
             </div>
 
             <div class="reg-modal-footer p-3.5 sm:p-5 sticky bottom-0 z-20 flex justify-end shrink-0">
-                <button type="button" onclick="closeTermsModal()" class="bg-[#E9C358] hover:bg-[#F2D06B] text-[#10331E] font-extrabold py-2.5 sm:py-3 px-6 sm:px-8 rounded-[10px] border border-[#F2D479] transition-colors min-h-[44px] cursor-pointer">
+                <button type="button" onclick="closeTermsModal()" class="bg-[#EAC255] hover:bg-[#F2D06B] text-[#164C2C] font-extrabold py-2.5 sm:py-3 px-6 sm:px-8 rounded-[10px] border border-[#F2D479] transition-colors min-h-[44px] cursor-pointer">
                     I Understand
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Review Registration Details Confirmation Modal (Harmonized Botanical #0E4728 + Antique Gold #E9C358) -->
+    <!-- Review Registration Details Confirmation Modal (Harmonized Botanical #0B5F30 + Antique Gold #EAC255) -->
     <div id="confirmRegistrationModal" role="dialog" aria-modal="true" aria-labelledby="confirmRegistrationTitle" class="fixed inset-0 z-[105] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="absolute inset-0 bg-[#06180E]/75 backdrop-blur-sm transition-opacity opacity-0" id="confirmRegistrationBackdrop"></div>
 
@@ -397,7 +396,7 @@ $selectedSection = (string) set_value('section');
             <div class="reg-modal-header p-4 sm:p-5 flex items-center justify-between gap-3 sticky top-0 z-20 shrink-0">
                 <div class="min-w-0">
                     <h2 id="confirmRegistrationTitle" class="text-[18px] sm:text-xl font-heading font-bold flex items-center gap-2.5">
-                        <svg class="w-5 h-5 text-[#E9C358] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg class="w-5 h-5 text-[#EAC255] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M9 11l3 3L22 4"></path>
                             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
                         </svg>
@@ -418,7 +417,7 @@ $selectedSection = (string) set_value('section');
                     </div>
                     <div class="confirm-summary-row">
                         <dt>12-Digit LRN</dt>
-                        <dd id="confirmLrn" class="tabular-nums font-bold tracking-wide text-[#F6DF93]">-</dd>
+                        <dd id="confirmLrn" class="tabular-nums font-bold tracking-wide text-[#FFF4C7]">-</dd>
                     </div>
                     <div class="confirm-summary-row">
                         <dt>Grade &amp; Section</dt>
@@ -426,16 +425,16 @@ $selectedSection = (string) set_value('section');
                     </div>
                     <div class="confirm-summary-row">
                         <dt>Parent / Guardian Mobile</dt>
-                        <dd id="confirmParentContact" class="tabular-nums font-bold text-[#F6DF93]">-</dd>
+                        <dd id="confirmParentContact" class="tabular-nums font-bold text-[#FFF4C7]">-</dd>
                     </div>
                     <div class="confirm-summary-row">
                         <dt>Parent / Guardian Email</dt>
-                        <dd id="confirmParentEmail" class="font-bold text-[#F6DF93] break-all">Not provided</dd>
+                        <dd id="confirmParentEmail" class="font-bold text-[#FFF4C7] break-all">Not provided</dd>
                     </div>
                 </dl>
 
                 <p class="confirm-modal-note">
-                    <svg class="w-4 h-4 text-[#E9C358] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="w-4 h-4 text-[#EAC255] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="12" y1="16" x2="12" y2="12"></line>
                         <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -448,7 +447,7 @@ $selectedSection = (string) set_value('section');
                 <button type="button" id="confirmCancelBtn" class="confirm-btn-secondary font-bold py-2.5 px-5 min-h-[44px] w-full sm:w-auto cursor-pointer">
                     Edit Details
                 </button>
-                <button type="button" id="confirmSubmitBtn" class="submit-btn font-extrabold py-2.5 px-6 flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto text-[#10331E] cursor-pointer">
+                <button type="button" id="confirmSubmitBtn" class="submit-btn font-extrabold py-2.5 px-6 flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto text-[#164C2C] cursor-pointer">
                     <span>Confirm &amp; Submit</span>
                     <i class="fas fa-check text-xs" aria-hidden="true"></i>
                 </button>
@@ -458,9 +457,9 @@ $selectedSection = (string) set_value('section');
 
     <style>
         #termsContentBox :is(button,a):focus-visible,
-        #confirmRegistrationBox :is(button,a):focus-visible { outline: 2px solid #E9C358; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.35); }
+        #confirmRegistrationBox :is(button,a):focus-visible { outline: 2px solid #EAC255; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(233, 195, 88, 0.35); }
         #termsContentBox .custom-scrollbar,
-        #confirmRegistrationBox .custom-scrollbar { scrollbar-color: rgba(217, 228, 200, 0.45) #0E4728; }
+        #confirmRegistrationBox .custom-scrollbar { scrollbar-color: rgba(217, 228, 200, 0.45) #0B5F30; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 10px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(217, 228, 200, 0.38); border-radius: 10px; }
