@@ -56,7 +56,7 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border: 1px solid #C6DEC9;
     color: var(--ss-forest, #235D3A);
     display: flex;
@@ -101,7 +101,7 @@
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .meet-btn--request {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     color: var(--ss-forest, #235D3A);
     border: 1px solid var(--ss-forest, #235D3A);
 }

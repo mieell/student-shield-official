@@ -317,7 +317,7 @@ body.staff-layout #staffMain .staff-review-button:hover {
 @media (pointer: coarse) { .staff-layout .principal-workspace .analytics-filters :is(input, select, button, .role-button) { min-height: 44px; } }
 .staff-layout .principal-workspace .metric-grid { gap: 12px; border: 0; border-radius: 0; background: transparent; overflow: visible; margin-top: 20px; }
 .staff-layout .principal-workspace .metric { border: 1px solid var(--workspace-line); border-radius: 14px; background: var(--ss-surface, #FFFFFF); min-height: 120px; padding: 18px 20px; }
-.staff-layout .principal-workspace .metric:nth-child(4) { background: #FDF9EB; border-color: #E7D49A; }
+.staff-layout .principal-workspace .metric:nth-child(4) { background: #FDF9EB; border-color: #E8D493; }
 .staff-layout .principal-workspace .metric strong { font-size: 34px; font-variant-numeric: tabular-nums; }
 .staff-layout .principal-workspace .metric > span:first-child { font-size: 13px; max-width: 26ch; color: var(--ss-ink-secondary, #4D5D55); }
 .staff-layout .principal-workspace .metric:nth-child(n+5) { min-height: 80px; padding: 12px 18px; background: var(--ss-surface-soft, #F4F7F5); border-color: transparent; }

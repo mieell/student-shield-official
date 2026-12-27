@@ -59,8 +59,8 @@ $pageDescriptions = [
                             700: '#9A211B',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FBF1CF', dark: '#9B7112' },
-                        calm: { 50: '#ECF7F0', 100: '#D6EFE0', 200: '#BFE2CC', 600: '#1B6B3D' }
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#9B7112' },
+                        calm: { 50: '#EDF6F0', 100: '#D6EFE0', 200: '#BFE2CC', 600: '#1B6B3D' }
                     }
                 }
             }
@@ -640,7 +640,7 @@ $pageDescriptions = [
                 <?php if ($dashboardPage === 'analytics'): ?>
                 <a href="<?= base_url('admin/sessions') ?>"
                     class="stat-card flex items-center gap-3.5 p-4 sm:p-5 col-span-2 sm:col-span-1 transition-all no-underline">
-                    <div class="h-11 w-11 rounded-xl bg-[#ECF7F0] border border-[#BFE2CC] flex items-center justify-center flex-shrink-0">
+                    <div class="h-11 w-11 rounded-xl bg-[#EDF6F0] border border-[#BFE2CC] flex items-center justify-center flex-shrink-0">
                         <svg class="w-5 h-5 text-[#1B6B3D]" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
@@ -757,7 +757,7 @@ $pageDescriptions = [
             style="animation-delay: 0.3s">
             <div class="section-header flex flex-wrap items-center justify-between gap-3">
                 <h2 class="text-lg font-bold flex items-center gap-3">
-                    <svg class="h-5 w-5 text-[#E04B3F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="h-5 w-5 text-[#C4322B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
@@ -808,7 +808,7 @@ $pageDescriptions = [
                     </div>
                     <div class="staff-filter-controls flex items-center gap-2 flex-wrap">
                         <select id="filterStatusIncidents" aria-label="Filter incident status"
-                            class="text-sm px-3 py-1.5 border border-gray-200 rounded-lg outline-none focus:border-[#E04B3F]">
+                            class="text-sm px-3 py-1.5 border border-gray-200 rounded-lg outline-none focus:border-[#C4322B]">
                             <option value="all">All Statuses</option>
                             <option value="unresolved">Action Required</option>
                             <option value="resolved">Resolved</option>
@@ -816,7 +816,7 @@ $pageDescriptions = [
                             <option value="archived">Archived Records</option>
                         </select>
                         <input type="date" id="filterDateIncidents" aria-label="Filter incident date"
-                            class="text-sm px-3 py-1.5 border border-gray-200 rounded-lg outline-none focus:border-[#E04B3F] text-gray-600">
+                            class="text-sm px-3 py-1.5 border border-gray-200 rounded-lg outline-none focus:border-[#C4322B] text-gray-600">
                     </div>
                     <button type="button" onclick="submitBulkDeleteIncidents()"
                         class="text-xs font-bold text-[#235D3A] bg-[#235D3A]/5 hover:bg-[#235D3A]/10 px-4 py-2 rounded-lg border border-[#235D3A]/20 transition-colors shadow-sm delete-btn-incidents hidden">
@@ -1562,7 +1562,7 @@ $pageDescriptions = [
 
                     // Status formatting
                     const isResolved = isVentResolvedStatus(vent.status);
-                    const statusColor = isResolved ? 'text-[#165932] bg-[#ECF7F0] border border-[#BFE2CC]' : 'text-[#4D5D55] bg-[#F4F7F5] border border-[#CFD9D4]';
+                    const statusColor = isResolved ? 'text-[#165932] bg-[#EDF6F0] border border-[#BFE2CC]' : 'text-[#4D5D55] bg-[#F4F7F5] border border-[#CFD9D4]';
                     const urgencyCue = getVentUrgencyCue(vent.risk_level, isResolved, vent.trajectory);
 
                     // Formatting dates with day name for Philippine context
@@ -1595,7 +1595,7 @@ $pageDescriptions = [
                             </td>
                             <td data-label="Student" class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center cursor-pointer group" onclick="event.stopPropagation(); openStudentProfile(${vent.user_id})">
-                                    <div class="h-8 w-8 rounded-full bg-[#ECF7F0] border border-[#AAB8B1] flex items-center justify-center text-[#235D3A] font-bold text-xs mr-3 group-hover:bg-[#235D3A] group-hover:text-white group-hover:border-[#235D3A] transition-colors">
+                                    <div class="h-8 w-8 rounded-full bg-[#EDF6F0] border border-[#AAB8B1] flex items-center justify-center text-[#235D3A] font-bold text-xs mr-3 group-hover:bg-[#235D3A] group-hover:text-white group-hover:border-[#235D3A] transition-colors">
                                         ${escapeHtml(studentInitial)}
                                     </div>
                                     <div>
@@ -1626,7 +1626,7 @@ $pageDescriptions = [
 
                                     // Align score pill styling with canonical clinical risk bands
                                     const level = (vent.risk_level || '').toUpperCase();
-                                    let c = 'text-[#165932] bg-[#ECF7F0] border-[#BFE2CC]';
+                                    let c = 'text-[#165932] bg-[#EDF6F0] border-[#BFE2CC]';
                                     if (level === 'CRITICAL' || (!level && s >= 86)) {
                                         c = 'text-[#A62620] bg-[#FDF1F0] border-[#F1C4C1]';
                                     } else if (level === 'HIGH' || (!level && s >= 61)) {
@@ -2206,7 +2206,7 @@ $pageDescriptions = [
                     ? 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]'
                     : (vent.risk_level === 'MEDIUM'
                         ? 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]'
-                        : 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]'));
+                        : 'bg-[#EDF6F0] text-[#165932] border-[#BFE2CC]'));
             openDetailModal('Safe Space Vent Entry', senderInfo, `${dateStr} ${timeStr} · ${elapsedNote}`, vent.raw_text, `Threat Level: ${vent.risk_level}`, badgeClass);
             showScreeningExplanation(vent);
         }
@@ -2653,14 +2653,14 @@ $pageDescriptions = [
                     return `<div class="bg-[#FFFFFF] rounded-xl border border-[#CFD9D4] p-4 sm:p-5 shadow-[0_1px_3px_rgba(18, 51, 31,0.05)] hover:border-[#AAB8B1] hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
                             <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-[#ECF7F0] border border-[#BFE2CC] flex items-center justify-center flex-shrink-0 text-[#235D3A] font-bold text-sm">
+                                <div class="w-10 h-10 rounded-xl bg-[#EDF6F0] border border-[#BFE2CC] flex items-center justify-center flex-shrink-0 text-[#235D3A] font-bold text-sm">
                                     ${escapeHtml(name.charAt(0))}
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <h4 class="text-sm font-bold text-[#212825] truncate">${escapeHtml(name)}</h4>
                                     <p class="text-xs text-[#61756B] truncate mt-0.5 tabular-nums">${escapeHtml(section)}${escapeHtml(sid)}</p>
                                     <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
-                                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#165932] bg-[#ECF7F0] px-2.5 py-0.5 rounded-full border border-[#BFE2CC]">
+                                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#165932] bg-[#EDF6F0] px-2.5 py-0.5 rounded-full border border-[#BFE2CC]">
                                             ⏱ Requested ${escapeHtml(ago)}
                                         </span>
                                         <span class="inline-flex items-center text-xs font-semibold text-[#1F4B91] bg-[#EFF5FC] px-2.5 py-0.5 rounded-full border border-[#C3D7F2]">

@@ -133,7 +133,7 @@
         .registration-dialog::backdrop { background: rgba(18, 36, 25, 0.48); backdrop-filter: blur(5px); }
         .registration-actions .consent-action { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .55rem .95rem; border-radius: var(--ss-radius-sm, 10px); font-size: .8rem; cursor: pointer; }
         .registration-actions .secondary-consent-btn { border: 1px solid var(--ss-border-strong, #AAB8B1); background: var(--ss-surface, #FFFFFF); color: var(--ss-forest, #235D3A); transition: background-color 0.18s ease, border-color 0.18s ease; }
-        .registration-actions .secondary-consent-btn:hover { background: var(--ss-forest-soft, #E9F2EC); border-color: var(--ss-forest, #235D3A); }
+        .registration-actions .secondary-consent-btn:hover { background: var(--ss-forest-soft, #EDF6F0); border-color: var(--ss-forest, #235D3A); }
         .registration-actions .archive-action { min-height: 38px; padding: .45rem .85rem; color: #A63232; border: 1px solid #F0C7C5; background: var(--ss-surface, #FFFFFF); transition: background-color 0.18s ease, border-color 0.18s ease; }
         .registration-actions .archive-action:hover { background: #FDF1F0; border-color: #E2A29E; }
         .registration-dialog details summary { cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--ss-forest, #235D3A); padding: .2rem 0; user-select: none; }
@@ -156,7 +156,7 @@
             width: 48px;
             height: 48px;
             border-radius: 14px;
-            background: var(--ss-forest-soft, #E9F2EC);
+            background: var(--ss-forest-soft, #EDF6F0);
             border: 1px solid #C8DDD0;
             color: var(--ss-forest, #235D3A);
             display: grid;
@@ -219,7 +219,7 @@
             </div>
             <div class="flex items-center gap-3 shrink-0">
                 <?php
-                    $hdrBadge = $registrationStatus === 'approved' ? 'bg-[#E9F2EC] text-[#235D3A] border-[#C2D9CA]' : ($registrationStatus === 'rejected' ? 'bg-[#FDF1F0] text-[#9E2B25] border-[#F0C7C5]' : 'bg-[#FFF4C7] text-[#825605] border-[#E8D5A3]');
+                    $hdrBadge = $registrationStatus === 'approved' ? 'bg-[#EDF6F0] text-[#235D3A] border-[#C2D9CA]' : ($registrationStatus === 'rejected' ? 'bg-[#FDF1F0] text-[#9E2B25] border-[#F0C7C5]' : 'bg-[#FFF4C7] text-[#825605] border-[#E8D5A3]');
                     $hdrDot = $registrationStatus === 'approved' ? 'bg-[#235D3A]' : ($registrationStatus === 'rejected' ? 'bg-[#C9413B]' : 'bg-[#D9AA2E]');
                 ?>
                 <div class="flex items-center gap-2 <?= $hdrBadge ?> px-4 py-2 rounded-full border shadow-2xs">
@@ -341,7 +341,7 @@
                                 <td class="registration-number px-6 py-4 text-sm text-[#61756B] font-medium"><?= $i + 1 ?></td>
                                 <td data-label="Student Name" class="registration-name px-6 py-4">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-9 h-9 rounded-full bg-[#E9F2EC] border border-[#C8DDD0] flex items-center justify-center flex-shrink-0">
+                                        <div class="w-9 h-9 rounded-full bg-[#EDF6F0] border border-[#C8DDD0] flex items-center justify-center flex-shrink-0">
                                             <span class="text-sm font-bold text-[#235D3A]">
                                                 <?= esc(strtoupper(mb_substr((string) ($student['name'] ?? ''), 0, 1))) ?>
                                             </span>
@@ -406,7 +406,7 @@
                                             default => 'Consent delivery unsuccessful',
                                         };
                                         $statusTone = match ($consentStatus) {
-                                            'Approved', 'Ready for counselor approval' => 'bg-[#E9F2EC] text-[#235D3A] border-[#C2D9CA]',
+                                            'Approved', 'Ready for counselor approval' => 'bg-[#EDF6F0] text-[#235D3A] border-[#C2D9CA]',
                                             'Rejected', 'Consent declined', 'Consent request expired', 'Consent delivery unsuccessful' => 'bg-[#FDF1F0] text-[#9E2B25] border-[#F0C7C5]',
                                             'Archived' => 'bg-[#F4F7F5] text-[#4D5D55] border-[#CFD9D4]',
                                             default => 'bg-[#FFF4C7] text-[#825605] border-[#E8D5A3]',
@@ -429,7 +429,7 @@
                                 <td data-label="Action" class="registration-actions px-6 py-4 text-center">
                                     <?php if ($registrationStatus === 'pending'): ?>
                                     <div class="registration-manage">
-                                        <button type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#E9F2EC] hover:border-[#235D3A] text-[#235D3A] text-xs font-bold shadow-2xs transition-colors cursor-pointer whitespace-nowrap" aria-haspopup="dialog" aria-controls="registration-dialog-<?= $uid ?>" onclick="document.getElementById(this.getAttribute('aria-controls')).showModal()">
+                                        <button type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#EDF6F0] hover:border-[#235D3A] text-[#235D3A] text-xs font-bold shadow-2xs transition-colors cursor-pointer whitespace-nowrap" aria-haspopup="dialog" aria-controls="registration-dialog-<?= $uid ?>" onclick="document.getElementById(this.getAttribute('aria-controls')).showModal()">
                                             <span>Manage</span>
                                             <svg class="w-3.5 h-3.5 text-[#4D5D55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                         </button>
@@ -439,7 +439,7 @@
                                                 <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-[#CFD9D4] flex-shrink-0 bg-[#FFFFFF]">
                                                     <div class="flex items-start justify-between gap-3">
                                                         <span class="<?= $statusTone ?> inline-flex rounded-full border px-3 py-1 text-xs font-semibold leading-snug"><?= esc($consentStatus) ?></span>
-                                                        <button type="button" autofocus onclick="this.closest('dialog').close()" aria-label="Close modal" title="Close" class="dialog-close-btn w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F4F7F5] hover:bg-[#E9F2EC] border border-[#CFD9D4] text-[#4D5D55] flex items-center justify-center transition-colors cursor-pointer">
+                                                        <button type="button" autofocus onclick="this.closest('dialog').close()" aria-label="Close modal" title="Close" class="dialog-close-btn w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F4F7F5] hover:bg-[#EDF6F0] border border-[#CFD9D4] text-[#4D5D55] flex items-center justify-center transition-colors cursor-pointer">
                                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                                         </button>
                                                     </div>
@@ -650,7 +650,7 @@
                     <div class="px-6 pt-5 pb-4 border-b border-[#CFD9D4] flex-shrink-0">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E9F2EC] border border-[#C2D9CA] text-[#235D3A] text-[11px] font-bold uppercase tracking-wider">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EDF6F0] border border-[#C2D9CA] text-[#235D3A] text-[11px] font-bold uppercase tracking-wider">
                                     <span class="w-1.5 h-1.5 rounded-full bg-[#235D3A]"></span>
                                     Private Share Link
                                 </span>
@@ -659,7 +659,7 @@
                                     Expires in 72 hours
                                 </span>
                             </div>
-                            <button type="button" onclick="closeManualConsentModal()" aria-label="Close modal" class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F4F7F5] hover:bg-[#E9F2EC] border border-[#CFD9D4] text-[#4D5D55] flex items-center justify-center transition-colors cursor-pointer">
+                            <button type="button" onclick="closeManualConsentModal()" aria-label="Close modal" class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full bg-[#F4F7F5] hover:bg-[#EDF6F0] border border-[#CFD9D4] text-[#4D5D55] flex items-center justify-center transition-colors cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>
                         </div>
@@ -706,7 +706,7 @@
                                     <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                     <span data-label>Copy Link</span>
                                 </button>
-                                <button type="button" id="copyConsentMessageBtn" data-message="<?= esc($inviteMessage, 'attr') ?>" onclick="copyManualConsentField('message')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#E9F2EC] hover:border-[#235D3A] text-[#235D3A] text-sm font-bold whitespace-nowrap transition-colors cursor-pointer">
+                                <button type="button" id="copyConsentMessageBtn" data-message="<?= esc($inviteMessage, 'attr') ?>" onclick="copyManualConsentField('message')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] hover:bg-[#EDF6F0] hover:border-[#235D3A] text-[#235D3A] text-sm font-bold whitespace-nowrap transition-colors cursor-pointer">
                                     <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                                     <span data-label>Copy Message</span>
                                 </button>
@@ -726,7 +726,7 @@
 
                     <div class="px-6 py-4 bg-[#F4F7F5] border-t border-[#CFD9D4] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 flex-shrink-0">
                         <span class="text-[11px] text-[#61756B] text-center sm:text-left">Press <kbd class="px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#AAB8B1] font-mono text-[10px]">Esc</kbd> to minimize and keep the recall banner</span>
-                        <button type="button" id="closeManualConsentBtn" onclick="closeManualConsentModal()" class="inline-flex items-center justify-center px-5 py-2.5 min-h-[42px] rounded-[10px] bg-[#FFFFFF] hover:bg-[#E9F2EC] text-[#235D3A] border border-[#AAB8B1] text-sm font-bold transition-colors cursor-pointer">
+                        <button type="button" id="closeManualConsentBtn" onclick="closeManualConsentModal()" class="inline-flex items-center justify-center px-5 py-2.5 min-h-[42px] rounded-[10px] bg-[#FFFFFF] hover:bg-[#EDF6F0] text-[#235D3A] border border-[#AAB8B1] text-sm font-bold transition-colors cursor-pointer">
                             Done & Close
                         </button>
                     </div>

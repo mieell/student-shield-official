@@ -132,7 +132,7 @@ function showScreeningExplanation(vent) {
         chipList.className = 'flex flex-wrap gap-2';
         parsedFeelings.forEach(({ label, emoji }) => {
             const chip = document.createElement('span');
-            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#212825] border border-[#E7D49A]';
+            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#212825] border border-[#E8D493]';
             if (emoji) {
                 const emojiSpan = document.createElement('span');
                 emojiSpan.setAttribute('aria-hidden', 'true');
@@ -253,7 +253,7 @@ function showScreeningExplanation(vent) {
         CRITICAL: { pill: 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]', dot: 'bg-[#C4322B]' },
         HIGH: { pill: 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]', dot: 'bg-[#D97706]' },
         MEDIUM: { pill: 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]', dot: 'bg-[#2558A8]' },
-        LOW: { pill: 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]', dot: 'bg-[#1B6B3D]' },
+        LOW: { pill: 'bg-[#EDF6F0] text-[#165932] border-[#BFE2CC]', dot: 'bg-[#1B6B3D]' },
     };
     const riskStyle = badgeStyles[riskLevel] || { pill: 'bg-[#FFFFFF] text-[#4D5D55] border-[#CFD9D4]', dot: 'bg-[#61756B]' };
 

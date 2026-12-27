@@ -64,7 +64,7 @@
             width: 48px;
             height: 48px;
             border-radius: 14px;
-            background: var(--ss-forest-soft, #E9F2EC);
+            background: var(--ss-forest-soft, #EDF6F0);
             border: 1px solid #C8DDD0;
             color: var(--ss-forest, #235D3A);
             display: grid;
@@ -85,7 +85,7 @@
             color: var(--ss-ink, #212825);
         }
         .export-cat-pill:has(:checked) {
-            background: var(--ss-forest-soft, #E9F2EC);
+            background: var(--ss-forest-soft, #EDF6F0);
             border-color: #B4CEBC;
             color: var(--ss-forest, #235D3A);
         }
@@ -142,9 +142,9 @@
                 <h2 class="text-base font-bold text-[#212825] flex items-center gap-2.5">
                     <svg class="h-5 w-5 text-[#235D3A]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span>Action History</span>
-                    <span id="visibleCount" class="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#E9F2EC] text-[#235D3A] border border-[#C8DDD0]"><?= count($logs) === 1 ? '1 entry' : count($logs) . ' entries' ?></span>
+                    <span id="visibleCount" class="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#EDF6F0] text-[#235D3A] border border-[#C8DDD0]"><?= count($logs) === 1 ? '1 entry' : count($logs) . ' entries' ?></span>
                 </h2>
-                <button type="button" id="toggleExportPanelBtn" aria-expanded="true" aria-controls="auditExportPanel" class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] text-[#235D3A] hover:bg-[#E9F2EC] hover:border-[#235D3A] transition-colors cursor-pointer">
+                <button type="button" id="toggleExportPanelBtn" aria-expanded="true" aria-controls="auditExportPanel" class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-[10px] border border-[#AAB8B1] bg-[#FFFFFF] text-[#235D3A] hover:bg-[#EDF6F0] hover:border-[#235D3A] transition-colors cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span>Export tray</span>
                 </button>
@@ -214,7 +214,7 @@
                     </select>
                     <input type="date" name="date" id="filterDateLogs" value="<?= esc($filterDate, 'attr') ?>" aria-label="Filter audit date" class="min-h-[40px] text-sm px-3 py-1.5 border border-[#AAB8B1] rounded-[10px] outline-none focus:border-[#235D3A] text-[#212825] bg-[#FFFFFF] cursor-pointer transition-all">
                     <button type="submit" id="applyFiltersLogs" class="text-xs font-bold text-white bg-[#235D3A] hover:bg-[#12331F] px-4 py-2 min-h-[40px] rounded-[10px] transition-colors cursor-pointer">Filter all pages</button>
-                    <a href="<?= esc(base_url('admin/audit-logs'), 'attr') ?>" id="clearFiltersLogs" class="inline-flex items-center justify-center text-xs font-semibold text-[#4D5D55] hover:text-[#212825] bg-[#F4F7F5] hover:bg-[#E9F2EC] px-3.5 py-2 min-h-[40px] rounded-[10px] border border-[#CFD9D4] transition-colors cursor-pointer">Clear</a>
+                    <a href="<?= esc(base_url('admin/audit-logs'), 'attr') ?>" id="clearFiltersLogs" class="inline-flex items-center justify-center text-xs font-semibold text-[#4D5D55] hover:text-[#212825] bg-[#F4F7F5] hover:bg-[#EDF6F0] px-3.5 py-2 min-h-[40px] rounded-[10px] border border-[#CFD9D4] transition-colors cursor-pointer">Clear</a>
                 </div>
             </form>
             
@@ -245,7 +245,7 @@
                             </td>
                             <td data-label="Actor" class="px-6 py-3.5">
                                 <div class="flex items-center gap-3">
-                                    <div class="h-8 w-8 rounded-full bg-[#E9F2EC] border border-[#C8DDD0] text-[#235D3A] flex items-center justify-center font-bold text-xs shrink-0">
+                                    <div class="h-8 w-8 rounded-full bg-[#EDF6F0] border border-[#C8DDD0] text-[#235D3A] flex items-center justify-center font-bold text-xs shrink-0">
                                         <?= strtoupper(substr($log['actor_name'] ?? 'U', 0, 1)) ?>
                                     </div>
                                     <div>
@@ -280,7 +280,7 @@
                                     } elseif ($entity == 'VENT') {
                                         $bgClass = 'bg-[#EBF2FC] text-[#1E4B85] border-[#C6DBF5]';
                                     } elseif ($entity == 'MEETING') {
-                                        $bgClass = 'bg-[#E9F2EC] text-[#235D3A] border-[#C2D9CA]';
+                                        $bgClass = 'bg-[#EDF6F0] text-[#235D3A] border-[#C2D9CA]';
                                     } elseif ($entity == 'COUNSELOR_NOTE') {
                                         $bgClass = 'bg-[#E8F6F4] text-[#135D56] border-[#BCE0DC]';
                                     } elseif ($entity == 'STUDENT' || $entity == 'USER') {
@@ -334,7 +334,7 @@
                     box-shadow: 0 3px 10px -4px rgba(35, 93, 58, 0.45);
                 }
                 .pagination > li:not(.active) > a:hover {
-                    background-color: var(--ss-forest-soft, #E9F2EC);
+                    background-color: var(--ss-forest-soft, #EDF6F0);
                     border-color: var(--ss-forest, #235D3A);
                     color: var(--ss-forest, #235D3A);
                 }

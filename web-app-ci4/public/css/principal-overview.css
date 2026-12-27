@@ -6,7 +6,7 @@ body.staff-layout #staffMain.principal-workspace {
     --report-soft: var(--ss-surface-soft, #F4F7F5);
     --report-forest: var(--ss-forest, #235D3A);
     --report-forest-deep: var(--ss-forest-deep, #12331F);
-    --report-forest-soft: var(--ss-forest-soft, #E9F2EC);
+    --report-forest-soft: var(--ss-forest-soft, #EDF6F0);
     --report-gold: var(--ss-gold, #D9AA2E);
     --report-gold-tint: #FFF4C7;
     --report-ink: var(--ss-ink, #212825);

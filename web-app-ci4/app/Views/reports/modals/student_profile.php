@@ -26,7 +26,7 @@
             class="school-profile-banner text-white px-5 sm:px-7 py-5 sm:py-6 flex shrink-0 flex-wrap justify-between items-start gap-4">
             <div class="flex gap-4 items-center min-w-0">
                 <div
-                    class="h-14 w-14 sm:h-16 sm:w-16 bg-white/10 rounded-2xl flex items-center justify-center border border-[#EAC255]/45 text-xl sm:text-2xl font-bold text-[#FBF1CF] shadow-inner shrink-0">
+                    class="h-14 w-14 sm:h-16 sm:w-16 bg-white/10 rounded-2xl flex items-center justify-center border border-[#EAC255]/45 text-xl sm:text-2xl font-bold text-[#FFF4C7] shadow-inner shrink-0">
                     <span id="spInitials">ST</span>
                 </div>
                 <div class="min-w-0">
@@ -36,7 +36,7 @@
                             class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FDF1F0]/15 text-[#FFD8D6] border border-[#F1C4C1]/45">High
                             Risk Pattern</span>
                         <span id="spReportingLockedBadge"
-                            class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EAC255]/20 text-[#FBF1CF] border border-[#EAC255]/45">Reporting
+                            class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EAC255]/20 text-[#FFF4C7] border border-[#EAC255]/45">Reporting
                             Locked</span>
                     </h2>
                     <div class="flex flex-wrap gap-2.5 mt-2.5 text-xs font-medium">
@@ -655,7 +655,7 @@
                 var rl = (v.risk_level || 'LOW').toUpperCase();
                 var riskColor = rl === 'CRITICAL' ? 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]' :
                     rl === 'HIGH' ? 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]' :
-                        rl === 'MEDIUM' ? 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]' : 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]';
+                        rl === 'MEDIUM' ? 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]' : 'bg-[#EDF6F0] text-[#165932] border-[#BFE2CC]';
 
                 var dotColor = rl === 'CRITICAL' ? 'bg-[#C4322B]' :
                     rl === 'HIGH' ? 'bg-[#D97706]' :
@@ -667,7 +667,7 @@
                     var feelingsList = parseStudentEmotions(v.emotions);
                     if (feelingsList.length > 0) {
                         feelingsHtml = '<div class="mt-2.5 flex flex-wrap gap-1.5">' + feelingsList.map(function (f) {
-                            return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#212825] border border-[#E7D49A]">' +
+                            return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCF5DE] text-[#212825] border border-[#E8D493]">' +
                                 (f.emoji ? '<span aria-hidden="true">' + f.emoji + '</span>' : '') +
                                 escapeProfileText(f.label) + '</span>';
                         }).join('') + '</div>';

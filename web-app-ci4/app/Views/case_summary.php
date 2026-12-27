@@ -44,8 +44,8 @@
                             700: '#9A211B',
                         },
                         primary: StudentShieldBrand.primary,
-                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FBF1CF', dark: '#9B7112' },
-                        calm: { 50: '#ECF7F0', 100: '#D6EFE0', 200: '#BFE2CC', 600: '#1B6B3D' }
+                        gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FFF4C7', dark: '#9B7112' },
+                        calm: { 50: '#EDF6F0', 100: '#D6EFE0', 200: '#BFE2CC', 600: '#1B6B3D' }
                     }
                 }
             }
@@ -108,7 +108,7 @@
             border: 1px solid rgba(217, 170, 46, 0.45);
             cursor: pointer;
             background: var(--ss-forest, #235D3A);
-            color: #FBF1CF;
+            color: #FFF4C7;
             box-shadow: 0 8px 24px -6px rgba(14, 43, 26, 0.42);
             opacity: 0;
             transform: translateY(14px) scale(0.9);
@@ -300,7 +300,7 @@
             <!-- Student Profile Summary Banner -->
             <div class="school-case-banner text-white p-6 md:p-8 rounded-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                 <div class="flex gap-4 items-center min-w-0">
-                    <div class="case-banner-avatar h-16 w-16 bg-white/10 rounded-2xl flex items-center justify-center border border-[#EAC255]/45 text-2xl font-bold text-[#FBF1CF] shadow-inner shrink-0">
+                    <div class="case-banner-avatar h-16 w-16 bg-white/10 rounded-2xl flex items-center justify-center border border-[#EAC255]/45 text-2xl font-bold text-[#FFF4C7] shadow-inner shrink-0">
                         <span id="stInitials">ST</span>
                     </div>
                     <div class="min-w-0">
@@ -308,7 +308,7 @@
                         <h2 class="case-dossier-title text-2xl md:text-3xl text-[#FFFFFF] flex flex-wrap items-center gap-3">
                             <span id="stName">Name</span>
                             <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">LOW RISK</span>
-                            <span id="stReportingLockedBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EAC255]/20 text-[#FBF1CF] border border-[#EAC255]/45">Reporting Locked</span>
+                            <span id="stReportingLockedBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EAC255]/20 text-[#FFF4C7] border border-[#EAC255]/45">Reporting Locked</span>
                         </h2>
                         <div class="flex flex-wrap gap-2.5 mt-3 text-xs font-medium text-[#ECF5EF]">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 tabular-nums">ID: <strong id="stId" class="text-white font-semibold"></strong></span>
@@ -321,7 +321,7 @@
                 <!-- Case Actions & Session Control Panel -->
                 <div class="no-print bg-white/[0.08] backdrop-blur-sm border border-white/15 p-3.5 rounded-xl flex flex-col gap-2 w-full lg:w-auto lg:min-w-[232px] shrink-0">
                     <!-- Student Pending Request Badge -->
-                    <div id="pendingRequestBadge" class="hidden bg-[#EAC255]/20 border border-[#EAC255]/50 text-[#FBF1CF] text-xs font-bold px-3 py-2 rounded-lg items-center gap-1.5">
+                    <div id="pendingRequestBadge" class="hidden bg-[#EAC255]/20 border border-[#EAC255]/50 text-[#FFF4C7] text-xs font-bold px-3 py-2 rounded-lg items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
                         <span>Student requested a session</span>
                     </div>
@@ -341,7 +341,7 @@
                         Close session access
                     </button>
                     <a href="<?= base_url('admin/incidents') ?>" class="w-full min-h-[38px] bg-[#FFFFFF] hover:bg-[#F4F7F5] text-[#12331F] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-center text-center">Review incident reports</a>
-                    <button type="button" id="btnUnlockReporting" onclick="unlockStudentReporting()" class="hidden w-full min-h-[38px] bg-[#ECF7F0] hover:bg-[#D6EFE0] text-[#12331F] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors cursor-pointer">
+                    <button type="button" id="btnUnlockReporting" onclick="unlockStudentReporting()" class="hidden w-full min-h-[38px] bg-[#EDF6F0] hover:bg-[#D6EFE0] text-[#12331F] font-semibold px-3.5 py-2 rounded-lg text-xs transition-colors cursor-pointer">
                         Unlock incident reporting
                     </button>
                 </div>
@@ -796,7 +796,7 @@
                     riskBadge.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
                         risk === 'CRITICAL' ? 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]' :
                         risk === 'HIGH' ? 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]' :
-                        risk === 'MEDIUM' ? 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]' : 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]'
+                        risk === 'MEDIUM' ? 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]' : 'bg-[#EDF6F0] text-[#165932] border-[#BFE2CC]'
                     }`;
 
                     // Summary Stats
@@ -991,9 +991,9 @@
                 let reviewerInfo = r.reviewed_by_name ? `<span class="text-xs text-[#61756B] font-normal leading-tight mt-0.5">by ${escapeHtml(r.reviewed_by_name)}</span>` : '';
 
                 if (r.status === 'resolved' || r.status === 'Resolved') {
-                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-[#ECF7F0] text-[#165932] font-semibold border border-[#BFE2CC] flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Closed / Resolved</div>${reviewerInfo}</span>`;
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-[#EDF6F0] text-[#165932] font-semibold border border-[#BFE2CC] flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Closed / Resolved</div>${reviewerInfo}</span>`;
                 } else if (r.status === 'verified') {
-                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-[#ECF7F0] text-[#165932] font-semibold border border-[#BFE2CC] flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Verified True</div>${reviewerInfo}</span>`;
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-[#EDF6F0] text-[#165932] font-semibold border border-[#BFE2CC] flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Verified True</div>${reviewerInfo}</span>`;
                 } else if (['closed_unverified', 'confirmed_false', 'rejected_fake'].includes(r.status)) {
                     const reviewLabel = r.status === 'confirmed_false' ? 'Confirmed false' : (r.status === 'closed_unverified' ? 'Closed as unverified' : 'Earlier rejection');
                     statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-[#FDF1F0] text-[#A62620] font-semibold border border-[#F1C4C1] flex flex-col w-max"><div class="flex items-center"><svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>${reviewLabel}</div>${reviewerInfo}</span>`;
@@ -1120,7 +1120,7 @@
                     <div class="p-4 rounded-xl border border-[#CFD9D4] bg-[#F4F7F5]/70 hover:bg-[#F4F7F5] transition relative group">
                         <div class="flex justify-between items-start gap-2">
                             <div>
-                                <span class="text-xs font-semibold text-[#165932] bg-[#ECF7F0] px-2.5 py-0.5 rounded-full border border-[#BFE2CC]">
+                                <span class="text-xs font-semibold text-[#165932] bg-[#EDF6F0] px-2.5 py-0.5 rounded-full border border-[#BFE2CC]">
                                     ${escapeHtml(typeLabels[n.note_type] || 'Note')}
                                 </span>
                                 <h4 class="font-medium text-xs text-[#61756B] mt-1.5 tabular-nums">
@@ -1158,12 +1158,12 @@
             };
 
             const statusBadges = {
-                'active_monitoring': 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]',
+                'active_monitoring': 'bg-[#EDF6F0] text-[#165932] border-[#BFE2CC]',
                 'intervention_ongoing': 'bg-[#EFF5FC] text-[#1F4B91] border-[#C3D7F2]',
                 'parent_consultation_required': 'bg-[#FEF5EB] text-[#9A4D09] border-[#F2D2AE]',
                 'escalated': 'bg-[#FDF1F0] text-[#A62620] border-[#F1C4C1]',
                 'under_investigation': 'bg-[#F4F7F5] text-[#314238] border-[#AAB8B1]',
-                'resolved': 'bg-[#ECF7F0] text-[#165932] border-[#BFE2CC]',
+                'resolved': 'bg-[#EDF6F0] text-[#165932] border-[#BFE2CC]',
                 'closed': 'bg-[#F4F7F5] text-[#4D5D55] border-[#AAB8B1]'
             };
 

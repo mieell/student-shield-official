@@ -156,7 +156,7 @@ body.staff-layout {
 .staff-nav-link svg, .staff-signout svg { width: 19px; height: 19px; flex-shrink: 0; }
 .staff-nav-count {
     margin-left: auto;
-    background: #FBF1CF;
+    background: #FFF4C7;
     color: #12331F;
     padding: 2px 8px;
     border-radius: 9999px;
@@ -184,7 +184,7 @@ body.staff-layout {
     font-size: 13px;
     font-weight: 700;
     background: rgba(233, 195, 88, 0.16);
-    color: #FBF1CF;
+    color: #FFF4C7;
     border: 1px solid rgba(233, 195, 88, 0.38);
 }
 .staff-account > div { min-width: 0; }
@@ -718,7 +718,7 @@ body.staff-layout {
 }
 .staff-risk-pill--medium::before { background: #2558A8; }
 .staff-risk-pill--low {
-    background: #ECF7F0;
+    background: #EDF6F0;
     color: #165932;
     border-color: #BFE2CC;
 }
@@ -760,7 +760,7 @@ body.staff-layout {
     border: 1px solid rgba(217, 170, 46, 0.45);
     cursor: pointer;
     background: var(--ss-forest, #235D3A);
-    color: #FBF1CF;
+    color: #FFF4C7;
     box-shadow: 0 8px 24px -6px rgba(14, 43, 26, 0.42);
     opacity: 0;
     transform: translateY(14px) scale(0.9);

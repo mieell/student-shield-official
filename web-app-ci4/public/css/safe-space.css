@@ -41,7 +41,7 @@ body.student-form-page--vent .vent-support {
 body.student-form-page--vent .vent-support-intro {
     padding: 20px;
     background: var(--ss-surface-warm, #F6FAF7);
-    border: 1px solid #E7D9B4;
+    border: 1px solid #E8D493;
     border-left: 4px solid var(--ss-gold, #D9AA2E);
     border-radius: 16px;
 }
@@ -93,7 +93,7 @@ body.student-form-page--vent .meet-icon-wrap {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border: 1px solid #C6DEC9;
     color: var(--ss-forest, #235D3A);
     flex-shrink: 0;
@@ -121,7 +121,7 @@ body.student-form-page--vent .meet-card-subtitle {
 body.student-form-page--vent .vent-urgent-support {
     margin-top: 0;
     padding: 20px;
-    border: 1px solid #E7D9B4;
+    border: 1px solid #E8D493;
     border-radius: 16px;
     background: var(--ss-surface-warm, #F6FAF7);
 }
@@ -156,7 +156,7 @@ body.student-form-page--vent .vent-submit-row {
     padding: 12px 16px;
     border-radius: 12px;
     background: var(--ss-surface-warm, #F6FAF7);
-    border: 1px solid #E7D9B4;
+    border: 1px solid #E8D493;
     border-left: 4px solid var(--ss-gold, #D9AA2E);
     color: var(--ss-ink, #212825);
     font-size: 13.5px;
@@ -351,8 +351,8 @@ body.student-form-page--vent .vent-submit-row {
     flex-shrink: 0;
     padding: 5px 12px;
     border-radius: 9999px;
-    background: var(--ss-forest-soft, #E9F2EC);
-    border: 1px solid #C2D8C9;
+    background: var(--ss-forest-soft, #EDF6F0);
+    border: 1px solid #BFE2CC;
     color: var(--ss-forest, #235D3A);
     font-size: 12px;
     font-weight: 700;
@@ -403,7 +403,7 @@ body.student-form-page--vent .vent-submit-row {
 }
 
 .screening-consent-label:has(input:checked) {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
     color: var(--ss-forest-deep, #12331F);
 }
@@ -571,7 +571,7 @@ body.student-form-page--vent .vent-submit-row {
 }
 
 .screening-option-pill:has(input:checked) {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
     color: var(--ss-forest-deep, #12331F);
     font-weight: 700;
@@ -629,7 +629,7 @@ body.student-form-page--vent .vent-submit-row {
 }
 
 .screening-nav-btn--secondary:hover {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
 }
 
@@ -676,7 +676,7 @@ body.student-form-page--vent .vent-submit-row {
 }
 
 .screening-urgent-links a:hover {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
 }
 
@@ -684,7 +684,7 @@ body.student-form-page--vent .vent-submit-row {
 .guardian-safety-section {
     padding: 18px 20px;
     background: var(--ss-surface-warm, #F6FAF7);
-    border: 1px solid #E7D9B4;
+    border: 1px solid #E8D493;
     border-radius: 16px;
 }
 
@@ -776,13 +776,13 @@ body.student-form-page--vent .vent-submit-row {
 }
 
 .followup-chip:hover {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
     color: var(--ss-forest, #235D3A);
 }
 
 .followup-chip.active {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
     color: var(--ss-forest-deep, #12331F);
     font-weight: 700;

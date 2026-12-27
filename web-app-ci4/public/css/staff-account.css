@@ -38,7 +38,7 @@ body.staff-layout #staffMain.account-page .account-back {
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 body.staff-layout #staffMain.account-page .account-back:hover {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
     color: var(--ss-forest-deep, #12331F);
     text-decoration: none;
@@ -93,7 +93,7 @@ body.staff-layout #staffMain.account-page .account-role-label {
     align-items: center;
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border: 1px solid #C8DDD0;
     font-size: 12px;
     color: var(--ss-forest, #235D3A);

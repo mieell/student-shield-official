@@ -38,23 +38,23 @@
                             50: '#FDF7F7',
                             100: '#FAEDED',
                             200: '#F4D6D6',
-                            500: '#D95A5A',
-                            600: '#C24545',
-                            700: '#A33535',
+                            500: '#C4322B',
+                            600: '#C4322B',
+                            700: '#A62620',
                         },
                         primary: StudentShieldBrand.primary,
                         gold: { DEFAULT: '#D9AA2E', light: '#EAC255', bright: '#FCEEA1', dark: '#B5881D' },
                         calm: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
+                            50: '#F2F7F3',
+                            100: '#E2EFE6',
+                            200: '#C5DFCD',
+                            300: '#9BC4A9',
+                            400: '#6BA27F',
+                            500: '#3D7D56',
+                            600: '#27633F',
+                            700: '#235D3A',
+                            800: '#143B24',
+                            900: '#0E2919',
                         }
                     }
                 }
@@ -264,10 +264,10 @@
             inset: 0 0 auto 0;
             height: 4px;
             border-radius: 22px 22px 0 0;
-            background: linear-gradient(90deg, #0F8A3A 0%, #249C4F 100%);
+            background: linear-gradient(90deg, #235D3A 0%, #2F754A 100%);
         }
         .glass-card--report::before {
-            background: linear-gradient(90deg, #C24545 0%, #D95A5A 100%);
+            background: linear-gradient(90deg, #C4322B 0%, #D9534F 100%);
         }
         .student-choice-icon {
             width: 56px;
@@ -285,14 +285,14 @@
             height: 28px;
         }
         .glass-card--vent .student-choice-icon {
-            background: #E9F7EE;
-            border-color: #C7E8D2;
-            color: #0F8A3A;
+            background: #EDF6F0;
+            border-color: #BFE2CC;
+            color: #235D3A;
         }
         .glass-card--report .student-choice-icon {
             background: #FDF1F0;
-            border-color: #F4D0CE;
-            color: #C24545;
+            border-color: #F1C4C1;
+            color: #C4322B;
         }
         .glass-card h2 {
             font-family: 'Nunito', sans-serif;
@@ -324,10 +324,10 @@
             text-transform: uppercase;
         }
         .glass-card--vent .student-choice-cta {
-            color: #0F8A3A;
+            color: #235D3A;
         }
         .glass-card--report .student-choice-cta {
-            color: #C24545;
+            color: #C4322B;
         }
         .student-choice-cta svg {
             transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -340,18 +340,18 @@
                 background: #FFFFFF;
             }
             a.glass-card--vent:hover .student-choice-icon {
-                background: #D5F0DF;
+                background: #DFEFE5;
                 transform: scale(1.06);
             }
             a.glass-card--vent:hover h2 {
-                color: #0F8A3A;
+                color: #235D3A;
             }
             a.glass-card--report:hover .student-choice-icon {
-                background: #FAE1DF;
+                background: #F9E1DF;
                 transform: scale(1.06);
             }
             a.glass-card--report:hover h2 {
-                color: #A33535;
+                color: #A62620;
             }
             a.glass-card:hover .student-choice-cta svg {
                 transform: translateX(4px);
@@ -577,11 +577,11 @@
         <div class="bg-white border border-[#CFD9D4] rounded-[22px] shadow-2xl max-w-md w-full p-8 text-center relative animate-[scaleIn_0.3s_ease-out]">
 
             <?php if ($strikes === 1): ?>
-            <div class="w-16 h-16 rounded-2xl bg-[#FFF4C7] text-[#8A6500] flex items-center justify-center mx-auto mb-5 border border-[#E7D49A]">
+            <div class="w-16 h-16 rounded-2xl bg-[#FFF4C7] text-[#7A5406] flex items-center justify-center mx-auto mb-5 border border-[#E8D493]">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 class="text-xl font-heading font-extrabold text-gray-900 mb-2">Accountability Notice</h3>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4C7] text-[#7A5900] text-xs font-bold mb-4 border border-[#E7D49A]">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4C7] text-[#7A5406] text-xs font-bold mb-4 border border-[#E8D493]">
                 <span class="w-2 h-2 rounded-full bg-[#D9AA2E]"></span> Strike 1 of 3
             </div>
             <p class="text-gray-600 text-sm leading-relaxed mb-6">
@@ -591,17 +591,17 @@
             <p class="text-gray-500 text-xs mb-6">Filing false reports wastes school resources and could put innocent people at risk.</p>
 
             <?php elseif ($strikes === 2): ?>
-            <div class="w-16 h-16 rounded-2xl bg-[#FDF1F0] text-[#C24545] flex items-center justify-center mx-auto mb-5 border border-[#F4D0CE]">
+            <div class="w-16 h-16 rounded-2xl bg-[#FDF1F0] text-[#C4322B] flex items-center justify-center mx-auto mb-5 border border-[#F1C4C1]">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 class="text-2xl font-heading font-extrabold text-red-700 mb-2">Final Warning</h3>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF1F0] text-red-700 text-xs font-bold mb-4 border border-[#F4D0CE]">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF1F0] text-red-700 text-xs font-bold mb-4 border border-[#F1C4C1]">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Strike 2 of 3
             </div>
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
                 You now have <strong class="text-red-600">2 reports flagged as false</strong>. Your parent/guardian has been notified of this behavior.
             </p>
-            <div class="bg-[#FDF1F0] border border-[#F4D0CE] rounded-2xl p-4 mb-6">
+            <div class="bg-[#FDF1F0] border border-[#F1C4C1] rounded-2xl p-4 mb-6">
                 <p class="text-red-700 text-xs font-bold leading-relaxed">
                     WARNING: One more false report will result in <strong>automatic suspension of your reporting privileges</strong>. You will need to physically visit the Guidance Office to restore access.
                 </p>
@@ -609,7 +609,7 @@
             <?php endif; ?>
 
             <button onclick="document.getElementById('strikeWarningModal').remove()"
-                    class="w-full min-h-[46px] bg-[#0F8A3A] hover:bg-[#09662C] text-white font-bold py-3 rounded-xl text-sm transition-colors shadow-sm cursor-pointer">
+                    class="w-full min-h-[46px] bg-[#235D3A] hover:bg-[#12331F] text-white font-bold py-3 rounded-xl text-sm transition-colors shadow-sm cursor-pointer">
                 I Understand
             </button>
         </div>
@@ -626,24 +626,24 @@
     <!-- STRIKE 3: FULL LOCK OVERLAY -->
     <div class="fixed inset-0 z-[9998] flex items-center justify-center p-4" style="background: rgba(10, 28, 17, 0.78); backdrop-filter: blur(8px);">
         <div class="bg-white border border-[#CFD9D4] rounded-[22px] shadow-2xl max-w-lg w-full p-6 sm:p-10 text-center">
-            <div class="w-20 h-20 rounded-2xl bg-[#FDF1F0] text-[#C24545] flex items-center justify-center mx-auto mb-5 border border-[#F4D0CE]">
+            <div class="w-20 h-20 rounded-2xl bg-[#FDF1F0] text-[#C4322B] flex items-center justify-center mx-auto mb-5 border border-[#F1C4C1]">
                 <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
             </div>
             <h3 class="text-2xl font-heading font-extrabold text-red-700 mb-3">Reporting Privileges Suspended</h3>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF1F0] text-red-700 text-xs font-bold mb-5 border border-[#F4D0CE]">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF1F0] text-red-700 text-xs font-bold mb-5 border border-[#F1C4C1]">
                 <span class="w-2 h-2 rounded-full bg-red-500"></span> Bullying reporting restricted
             </div>
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
                 Your incident reporting access has been <strong class="text-red-600">temporarily suspended</strong>.
                 This action was taken to protect other students and maintain the integrity of the reporting system.
             </p>
-            <div class="bg-[#FFF4C7] border border-[#E7D49A] rounded-2xl p-4 mb-6">
-                <p class="text-[#6B4C07] text-xs font-bold leading-relaxed">
+            <div class="bg-[#FFF4C7] border border-[#E8D493] rounded-2xl p-4 mb-6">
+                <p class="text-[#7A5406] text-xs font-bold leading-relaxed">
                     To restore your reporting privileges, please visit the <strong>Guidance Office</strong> for a disciplinary meeting.
                     You may still access the <strong>Safe Space (Vent)</strong> feature.
                 </p>
             </div>
-            <a href="<?= base_url('student/vent') ?>" class="block w-full min-h-[46px] bg-[#0F8A3A] hover:bg-[#09662C] text-white font-bold py-3.5 rounded-xl text-sm transition-colors shadow-sm mb-3 no-underline">
+            <a href="<?= base_url('student/vent') ?>" class="block w-full min-h-[46px] bg-[#235D3A] hover:bg-[#12331F] text-white font-bold py-3.5 rounded-xl text-sm transition-colors shadow-sm mb-3 no-underline">
                 Go to Safe Space Instead
             </a>
             <form action="<?= base_url('logout') ?>" method="POST" class="inline w-full"><?= csrf_field() ?>

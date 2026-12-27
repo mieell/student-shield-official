@@ -1,23 +1,15 @@
 <?php
-// Shared SVBSM StudentShield design tokens and school brand palette across every portal.
+// Shared SVBSM StudentShield design tokens and unified brand palette across every portal.
+// Vibrant emerald gradient (#128F42 -> #0E7C38 -> #09682D) anchors headers, sidebar, and student home wallpaper;
+// deep school sage (#235D3A) anchors buttons, active tabs, icons, and links on light surfaces for WCAG AAA balance.
 $schoolPrimary = [
-    'DEFAULT' => '#0F8A3A',
-    'light'   => '#249C4F',
-    'dark'    => '#0B7533',
-    'darker'  => '#09662C',
-    'darkest' => '#075223',
+    'DEFAULT' => '#235D3A',
+    'light'   => '#2F754A',
+    'dark'    => '#19452B',
+    'darker'  => '#12331F',
+    'darkest' => '#0A1C11',
 ];
 $studentPalette = $studentPalette ?? false;
-if ($studentPalette) {
-    // Match the student login's sage palette while preserving SVBSM banner green in headers/sidebar.
-    $schoolPrimary = [
-        'DEFAULT' => '#235D3A',
-        'light'   => '#2F754A',
-        'dark'    => '#19452B',
-        'darker'  => '#12331F',
-        'darkest' => '#0A1C11',
-    ];
-}
 ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +54,7 @@ if ($studentPalette) {
         --ss-medium: #2558A8;
         --ss-medium-soft: #EFF5FC;
         --ss-low: #1B6B3D;
-        --ss-low-soft: #ECF7F0;
+        --ss-low-soft: #EDF6F0;
 
         /* Disciplined 3-tier radii */
         --ss-radius-sm: 10px;
@@ -83,9 +75,7 @@ if ($studentPalette) {
         --school-gold: #D9AA2E;
         --school-gold-bright: #EAC255;
         --school-cream: #FFF4C7;
-        --school-header-background: <?= $studentPalette
-            ? 'radial-gradient(ellipse at 85% 85%, rgba(0, 0, 0, 0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 10%, rgba(217, 170, 46, 0.08) 0%, transparent 45%), linear-gradient(160deg, #128F42 0%, #0E7C38 55%, #09682D 100%)'
-            : '#0F8A3A' ?>;
+        --school-header-background: radial-gradient(ellipse at 85% 85%, rgba(0, 0, 0, 0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 10%, rgba(217, 170, 46, 0.08) 0%, transparent 45%), linear-gradient(160deg, #128F42 0%, #0E7C38 55%, #09682D 100%);
     }
 </style>
 <script>

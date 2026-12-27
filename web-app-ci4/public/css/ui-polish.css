@@ -38,7 +38,7 @@ body :is(.vent-header, .staff-topbar) {
 
 body:is(.student-workspace-page, .staff-layout) ::selection {
     color: var(--ss-forest-deep, #12331F);
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
 }
 
 body:is(.student-workspace-page, .staff-layout) :is(input, textarea) {
@@ -281,7 +281,7 @@ body.student-workspace-page .student-report-tracker-body > a {
     text-decoration: none;
 }
 body.student-workspace-page .student-report-tracker-body > a:hover {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-border-strong, #AAB8B1);
 }
 body.student-workspace-page .student-report-tracker-body > :is(ul, nav, .pagination, .student-report-pagination, .student-report-empty),
@@ -311,7 +311,7 @@ body.student-workspace-page .student-report-status {
     border: 1px solid transparent;
     font-weight: 700;
     font-size: 12.5px;
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     color: var(--ss-forest, #235D3A);
 }
 body.student-workspace-page .student-report-status.student-report-status--pending_review {
@@ -325,7 +325,7 @@ body.student-workspace-page .student-report-status.student-report-status--verifi
     color: #1D4B86;
 }
 body.student-workspace-page .student-report-status.student-report-status--resolved {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: #C2D9CA;
     color: var(--ss-forest, #235D3A);
 }

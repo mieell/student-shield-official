@@ -129,11 +129,11 @@
     border: 1px solid var(--ss-border-strong, #AAB8B1);
 }
 .role-main .secondary:hover {
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     border-color: var(--ss-forest, #235D3A);
     color: var(--ss-forest-deep, #12331F);
 }
-.role-main .secondary:active { background: var(--ss-forest-soft, #E9F2EC); }
+.role-main .secondary:active { background: var(--ss-forest-soft, #EDF6F0); }
 .role-main :focus-visible {
     outline: 2.5px solid var(--ss-gold, #D9AA2E);
     outline-offset: 2px;
@@ -154,7 +154,7 @@
 .role-notice--success {
     border-color: #C2D9CA;
     border-left-color: var(--ss-forest, #235D3A);
-    background: var(--ss-forest-soft, #E9F2EC);
+    background: var(--ss-forest-soft, #EDF6F0);
     color: var(--ss-forest-deep, #12331F);
 }
 .role-notice--error {
@@ -195,7 +195,7 @@
 .account-row > details { grid-column: auto; margin: 0; }
 .account-row > details[open] { grid-column: 1 / -1; width: 100%; background: var(--ss-surface-soft, #F4F7F5); border: 1px solid var(--ss-border, #CFD9D4); border-radius: var(--ss-radius-sm, 10px); padding: 16px; }
 .account-row details summary { font-size: 13px; color: var(--ss-forest, #235D3A); background: var(--ss-surface-soft, #F4F7F5); border: 1px solid var(--ss-border, #CFD9D4); border-radius: var(--ss-radius-sm, 10px); padding: 8px 14px; min-height: 40px; display: inline-flex; width: auto; }
-.account-row details summary:hover { background: var(--ss-forest-soft, #E9F2EC); border-color: var(--ss-forest, #235D3A); }
+.account-row details summary:hover { background: var(--ss-forest-soft, #EDF6F0); border-color: var(--ss-forest, #235D3A); }
 .account-row details[open] summary { margin-bottom: 12px; }
 .role-main .account-toolbar { display: grid; grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(130px, 1fr)); gap: 14px; align-items: end; }
 .role-main .account-create > summary { justify-content: flex-start; gap: 14px; color: var(--ss-forest, #235D3A); }
@@ -213,9 +213,9 @@
 }
 .badge-admin { background: var(--ss-gold-tint, #FFF4C7); color: #7A5406; border: 1px solid #E8D5A3; }
 .badge-principal { background: #FAF3DC; color: #734F0B; border: 1px solid #E6D08D; }
-.badge-counselor { background: var(--ss-forest-soft, #E9F2EC); color: var(--ss-forest, #235D3A); border: 1px solid #C2D9CA; }
+.badge-counselor { background: var(--ss-forest-soft, #EDF6F0); color: var(--ss-forest, #235D3A); border: 1px solid #C2D9CA; }
 .badge-student { background: #EBF2FC; color: #1E4B85; border: 1px solid #C6DBF5; }
-.badge-enabled, .badge-approved { background: var(--ss-forest-soft, #E9F2EC); color: var(--ss-forest, #235D3A); border: 1px solid #C2D9CA; }
+.badge-enabled, .badge-approved { background: var(--ss-forest-soft, #EDF6F0); color: var(--ss-forest, #235D3A); border: 1px solid #C2D9CA; }
 .badge-disabled, .badge-rejected { background: #FDF1F0; color: #9E2B25; border: 1px solid #F0C7C5; }
 .badge-pending { background: var(--ss-gold-tint, #FFF4C7); color: #8A5E08; border: 1px solid #E8D5A3; }
 

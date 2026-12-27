@@ -6,7 +6,7 @@
     --form-surface-warm: var(--ss-surface-warm, #F6FAF7);
     --form-primary: var(--ss-forest, #235D3A);
     --form-primary-hover: var(--ss-forest-deep, #12331F);
-    --form-mint: var(--ss-forest-soft, #E9F2EC);
+    --form-mint: var(--ss-forest-soft, #EDF6F0);
     --form-gold: var(--ss-gold, #D9AA2E);
     --form-gold-soft: var(--ss-gold-soft, #FFF4C7);
     --form-text: var(--ss-ink, #212825);
@@ -14,8 +14,8 @@
     --form-muted: var(--ss-ink-muted, #61756B);
     --form-border: var(--ss-border-strong, #AAB8B1);
     --form-divider: var(--ss-border, #CFD9D4);
-    --form-report: #A83A28;
-    --form-report-soft: #FDF3EF;
+    --form-report: #C4322B;
+    --form-report-soft: #FDF1F0;
     --form-report-border: #E8C7BC;
     --form-shadow: 0 2px 4px -1px rgba(18, 51, 31, .05), 0 12px 28px -12px rgba(18, 51, 31, .11), inset 0 1px 0 rgba(255, 255, 255, .85);
     --form-shadow-raised: 0 4px 10px -2px rgba(18, 51, 31, .07), 0 20px 38px -14px rgba(18, 51, 31, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
